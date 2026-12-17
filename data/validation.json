@@ -48,15 +48,45 @@
     "paisa": 400000
   },
   {
-    "branch": "lalqila",
-    "basket": "Adult dinner buffet",
+    "branch": "man-cave",
+    "basket": "Gaming PC · one hour, standard rate",
     "quantity": 5,
-    "paisa": 1945000
+    "paisa": 115000
   },
   {
     "branch": "rangoli",
     "basket": "Adult dinner buffet with one cold drink",
     "quantity": 4,
     "paisa": 1405556
+  },
+  {
+    "branch": "bbq-boat-basin",
+    "basket": "Chicken tikka, plain naan and small water",
+    "quantity": 5,
+    "paisa": 385000
+  },
+  {
+    "branch": "bbq-dolmen",
+    "basket": "Chicken tikka, plain naan and small water",
+    "quantity": 5,
+    "paisa": 380000
+  },
+  {
+    "branch": "coffee-bahadurabad",
+    "basket": "Black coffee",
+    "quantity": 3,
+    "paisa": 120000
+  },
+  {
+    "branch": "lalqila",
+    "basket": "Adult dinner buffet",
+    "quantity": 5,
+    "paisa": 1945000
+  },
+  {
+    "branch": "tdf-ghar",
+    "basket": "Heritage house admission · one visitor",
+    "quantity": 7,
+    "paisa": 105000
   }
 ]

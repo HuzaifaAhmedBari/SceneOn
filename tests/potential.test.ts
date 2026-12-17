@@ -4,7 +4,7 @@ import { potential } from "../server/potential.ts";
 import { plan } from "../core/planner.ts";
 import type { Reply, Venue } from "../core/types.ts";
 import catalogue from "../data/catalogue.json" with { type: "json" };
-const now = Date.parse("2026-12-17T23:00:00+05:00");
+const now = Date.parse("2026-12-18T12:00:00+05:00");
 const date = "2026-12-19";
 const r: Reply = {
 	id: "a",

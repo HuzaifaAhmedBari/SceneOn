@@ -24,7 +24,13 @@ export type Venue = {
   activity: Activity
   minutes: number
   checkedAt: string
-  items: { name: string; rupees: number }[]
+  items: { name: string; rupees: number; lines?: { name: string; paisa: number }[] }[]
+  rates?: { name: string; paisa: number }[]
+  taxBps?: { cash: number; card: number }
+  section?: string
+  channel?: string
+  menuUrl?: string
+  contact?: string
   chargesIncluded: boolean
   hours?: number[]
   notes: string

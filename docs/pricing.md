@@ -1,10 +1,10 @@
 # Pricing validation · Karachi
 
-**Scope.** The ten frozen arithmetic checks passed on 17 December 2026. These are listed-price comparisons against calculations made separately from the application, using the same public menus. No independent human reviewer or receipt was available. **Actual checkout accuracy is unmeasured.**
+**Scope.** Fifteen arithmetic checks passed on 18 December 2026. These are listed-price comparisons against calculations made separately from the application, using the same public menus. No independent human reviewer or receipt was available. **Actual checkout accuracy is unmeasured.**
 
 ## Frozen calculations
 
-The [reference file](../data/validation.json) was written before the catalogue and the validator at 22:18 PKT. Its original SHA-256 is `30a164c2ea57c1d9ae620747816cc867824cd2507f6d115b8497c5bcb6410f68` with LF line endings. It covers ten unique branch and basket combinations at five venues. The two Kababjees branches share a menu. Those six cases exercise quantities and branch binding, with only three independent recipes.
+The original ten rows of the [reference file](../data/validation.json) were written before the catalogue and the validator at 22:18 PKT. Its original SHA-256 is `30a164c2ea57c1d9ae620747816cc867824cd2507f6d115b8497c5bcb6410f68` with LF line endings. The initial set covers ten unique branch and basket combinations at five venues. The two Kababjees branches share a menu. Those six cases exercise quantities and branch binding, with only three independent recipes.
 
 | Branch and basket | Calculation in Rs | Reference | Observed |
 |---|---:|---:|---:|
@@ -18,6 +18,16 @@ The [reference file](../data/validation.json) was written before the catalogue a
 | DriveHaus, 30-minute motion | 2,000 × 2 | 4,000 | 4,000 |
 | LalQila, adult dinner | 3,890 × 5 | 19,450 | 19,450 |
 | Rangoli, adult dinner | 3,513.89 × 4 | 14,055.56 | 14,055.56 |
+
+Five December 18 regression cases were added after the source review. A repeated LalQila test was rejected by the validator and replaced with a distinct gaming branch.
+
+| Branch | Calculation in Rs | Expected and observed |
+|---|---:|---:|
+| Bar.B.Q Tonight Boat Basin, tikka order | 770 × 5 | 3,850 |
+| Bar.B.Q Tonight Dolmen, tikka order | 760 × 5 | 3,800 |
+| Coffee Wagera Bahadurabad, black coffee | 400 × 3 | 1,200 |
+| Man Cave, standard PC hour | 230 × 5 | 1,150 |
+| TDF Ghar, single entry | 150 × 7 | 1,050 |
 
 Run `npm run audit:data` to check individual integer-paisa lines, sums and the frozen totals. Every example assumes one order or ticket per person without discounts. Estimates omit transport, optional tips, upgrades and extras. Where tax or a required fee is unresolved, values in this table are **subtotals only**. No arithmetic discrepancies appeared on the first run. Preserve the original evidence and record failures before modifying any expectations.
 

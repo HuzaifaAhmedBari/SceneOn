@@ -47,6 +47,11 @@ const hash = async (s: string) =>
 		(n) => n.toString(16).padStart(2, "0"),
 	).join("");
 const int = (n = 0, m = 1440) => z.number().int().min(n).max(m);
+const quotePrice = z
+	.number()
+	.min(1)
+	.max(100000)
+	.refine((x) => Math.round(x * 100) / 100 === x);
 const date = z.iso.date();
 const label = (len: number) =>
 	z
@@ -71,14 +76,14 @@ const setupSchema = z.strictObject({
 		.array(
 			z.strictObject({
 				branchId: label(90),
-				quoteRupees: int(1, 100000),
+				quoteRupees: quotePrice,
 				quoteHours: z.tuple([int(), int(1, 2880)]).optional(),
 			}),
 		)
 		.max(2)
 		.optional(),
 	itemIndex: int(0, 50).optional(),
-	quoteRupees: int(1, 100000).optional(),
+	quoteRupees: quotePrice.optional(),
 	quoteHours: z.tuple([int(), int(1, 2880)]).optional(),
 });
 const responseSchema = z.strictObject({
@@ -125,6 +130,10 @@ function setup(value: unknown): Setup {
 	check(new Set([s.anchor, ...s.optional]).size === 1 + s.optional.length);
 	const v = venues.find((v) => v.id === s.branchId && v.activity === s.anchor);
 	check(!s.branchId || v, "Pick a branch for this activity.");
+	check(
+		s.itemIndex === undefined || !!v?.items[s.itemIndex],
+		"Pick a current menu item for this branch.",
+	);
 	check(
 		!(s.quoteRupees || s.quoteHours) || v,
 		"Choose a specific branch for your quote.",
@@ -202,6 +211,21 @@ function view(g: Group, rev: number, session: string, plans: Plan[]): State {
 		conflict: g.conflicts.includes(id),
 		plans: plans.map((p) => ({
 			...safe(p, id, g.approvals),
+			exampleSplit: g.demo
+				? g.replies.flatMap((r) =>
+						p.shares[r.id]
+							? [
+									{
+										name: r.id === id ? "You" : r.name,
+										total: p.shares[r.id].total,
+										stops: p.stops
+											.filter((stop) => stop.ids.includes(r.id))
+											.map((stop) => stop.venue.activity),
+									},
+								]
+							: [],
+					)
+				: undefined,
 			potential: g.demo
 				? undefined
 				: potential(

@@ -1,0 +1,220 @@
+.split-link {
+	color: var(--secondary);
+	margin-top: 10px;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.venue-search {
+	display: flex;
+	gap: 18px;
+	align-items: center;
+}
+.venue-search input[type="search"] {
+	margin: 0;
+	flex: 1;
+	background: white;
+}
+.place-card {
+	gap: 12px;
+}
+.place-card .chips {
+	margin-top: auto;
+}
+.place-card h2 {
+	font-size: 1.55rem;
+	line-height: 1.12;
+	margin: 0;
+}
+.place-card .info {
+	padding-bottom: 12px;
+}
+.price-tag {
+	font-size: 0.9rem;
+	color: var(--soft);
+}
+.price-tag b {
+	color: var(--ink);
+	font-size: 1.3rem;
+	margin-right: 5px;
+}
+.menu-lines {
+	margin: 14px 0;
+	background: var(--paper);
+	padding: 16px;
+	border-radius: 12px;
+	font-size: 0.94rem;
+}
+.menu-lines .row,
+.info .row,
+.split-page .row {
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0;
+}
+.menu-lines .row span,
+.info .row span,
+.split-page .bill .row span {
+	flex: 1;
+	min-width: 115px;
+}
+.menu-lines .row b,
+.info .row b {
+	white-space: nowrap;
+}
+.menu-lines .tally {
+	padding-top: 10px;
+	border-top: 1px dashed #b6a98f;
+}
+.menu-lines .source-note {
+	font-size: 0.875rem;
+	margin-top: 12px;
+}
+.source-note svg {
+	height: 15px;
+	width: 15px;
+}
+.source-note a {
+	color: var(--secondary);
+	font-weight: 700;
+}
+.share-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 11px 0;
+	border-bottom: 1px solid #ded7d1;
+}
+.share-row div {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.share-row strong {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.share-row p,
+.split-page .share-row p {
+	margin: 2px 0 0;
+	font-size: 0.875rem;
+}
+.share-row:last-child {
+	border: 0;
+}
+.bill .share-row {
+	border-color: #675973;
+}
+.bill .share-row strong {
+	color: var(--accent);
+}
+.bill .secondary {
+	color: var(--ink);
+}
+.split-page .bill .grand {
+	font-size: clamp(2rem, 4vw, 3.3rem);
+	color: var(--accent);
+	letter-spacing: -0.05em;
+	line-height: 1;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+.split-page .order-label {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	font-size: 1.4rem;
+	overflow-wrap: anywhere;
+	min-width: 0;
+}
+.order-label svg {
+	color: var(--secondary);
+	flex-shrink: 0;
+}
+.order-card .chips button {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+.order-card .row {
+	margin: 0;
+}
+.order-card .menu-lines .row {
+	margin: 8px 0;
+}
+.order-card label,
+.order-card fieldset {
+	min-width: 0;
+}
+.split-page .compact {
+	padding-block: 12px;
+	gap: 4px;
+}
+.split-page .bill {
+	gap: 13px;
+}
+.split-page h1 {
+	margin: 0;
+}
+.split-aside {
+	position: sticky;
+	top: 16px;
+}
+.jump-bill {
+	display: none;
+}
+@media (max-width: 900px) {
+	.split-page .plan-layout {
+		grid-template-columns: 1fr;
+	}
+	.split-aside {
+		position: static;
+	}
+	.jump-bill {
+		display: flex;
+		position: sticky;
+		bottom: 8px;
+		z-index: 2;
+		background: var(--ink);
+		color: white;
+		justify-content: space-between;
+		font-size: 0.9rem;
+		gap: 8px;
+		box-shadow: 0 0 0 5px var(--paper);
+		padding: 12px;
+	}
+	.jump-bill span {
+		color: var(--accent);
+		white-space: nowrap;
+	}
+	.split-page:has(input:focus) .jump-bill {
+		position: static;
+	}
+	.split-page .bill {
+		scroll-margin-top: 24px;
+	}
+}
+@media (max-width: 600px) {
+	.venue-search {
+		display: grid;
+		gap: 8px;
+	}
+	.split-link {
+		display: flex;
+		margin: 4px auto 0;
+		font-size: 0.91rem;
+	}
+	.split-page .row {
+		margin: 4px 0;
+	}
+	.split-page h1 {
+		font-size: 2.1rem;
+	}
+	.split-page .panel {
+		padding: 16px;
+	}
+	.split-page .chips button {
+		font-size: 0.88rem;
+	}
+	.menu-lines {
+		padding: 12px;
+	}
+}

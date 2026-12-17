@@ -41,6 +41,7 @@ export type SafePlan = Pick<
 		approved: number;
 	})[];
 	mine?: Share;
+	exampleSplit?: { name: string; total: number | null; stops: string[] }[];
 	potential?: ReturnType<typeof import("../server/potential.ts").potential>;
 };
 export type State = {

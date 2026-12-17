@@ -1,19 +1,19 @@
-# Karachi coverage · 17 December 2026
+# Karachi coverage · 18 December 2026
 
-## What the evidence supports
+The [source ledger](catalogue.md) covers **43 listings at 42 addresses**. Rangoli and Hit Zone share a site in Karsaz. A location can have several prices, and some branches share a menu. These are checks of published material by Codex. Availability, last orders, holidays and final bills require direct confirmation.
 
-The [source ledger](catalogue.md) covers **21 venue records at 20 addresses**. Rangoli and Hit Zone share a site in Karsaz, with separate prices and activities. The catalogue has seven records in DHA, six in Clifton and eight elsewhere. Its ten dinner listings include one explicitly labelled counter pickup. Other options include three dessert stops, two coffee shops, one bowling alley, one gaming lounge and four further activities. These are source checks by Codex, with no claims of human approval, confirmed inventory or visits.
+| Evidence | Coverage |
+|---|---|
+| Location supplied by the publisher | 43 of 43, including some approximate addresses |
+| Common opening window | 34 of 43 |
+| Per-person options | 33 of 43 |
+| Food | 172 orders across 27 listings |
+| Activities | 8 tickets or individual rates at 6 of 16 listings, plus 31 alternative or conditional rates |
+| Complete for automatic pricing | Free State Bank Museum admission only. Confirm group reservations. |
+| Discounts | Five comparisons, two rate and cap matches, zero active for real checkout |
+| Consented receipts | Zero. Checkout accuracy is unmeasured. |
 
-| Evidence checked | Numerator / denominator | Scope |
-|---|---:|---|
-| Published branch or site address | 21 / 21 | Includes broad addresses where that is all the venue publishes |
-| Conservative daily time window | 13 / 21 | Two further venues have date-specific windows. Last orders, holidays and availability need confirmation. |
-| Per-person menu or admission examples | 8 / 21 | 15 alternatives, including one counter-only meal and one free admission |
-| Complete for automatic planning | 1 / 21 | State Bank Museum entry only. Adult groups must reserve. |
-| Fully costed dine-in branches | 0 / 9 | Confirm tax, service, order and time at the branch before adding an all-in quote. |
-| Issuer and merchant terms compared | 5 / 5 leads | Two rate/cap pairs agree, one issuer rate remains unresolved and two historic merchant offers conflict. |
-| Usable automatic card offers | 0 / 5 leads | No card saving should be applied to real plans from this batch. |
-| Comparable, consented receipts | 0 | Actual-bill accuracy is unmeasured. See [pricing](pricing.md). |
+[See price checks](pricing.md) and [try the editable split](https://sceneon.shibi-4474.chatgpt.site/split).
 
 Nearby candidates include [Bar.B.Q Tonight](https://www.barbq-tonight.com/branches) and [Coffee Wagera](https://coffeewagera.com/locations/) at Boat Basin, and Bar.B.Q Tonight and [Ideas Cafe](https://ideascafe.com/pages/reservation) at Dolmen Mall Clifton. In DHA Phase 8, [DriveHaus](https://drivehaus.pk/) and [Nueplex](https://www.nueplex.com/contact.html) are candidates for a second stop. Location names do not establish walking times or accessible routes.
 

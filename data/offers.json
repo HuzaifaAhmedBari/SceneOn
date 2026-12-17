@@ -10,16 +10,16 @@
       "kababjees-highway"
     ],
     "issuerUrl": "https://www.bankalhabib.com/signature-discount/kababjees_restaurant_signature",
-    "merchantUrl": "https://kababjees.com/discount-images/karachi-hyderbad-discount.pdf",
-    "merchantSection": "Bank Al Habib, PDF page 1, row 1",
-    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "merchantUrl": "https://kababjees.com/images/Restaurant-new-Updated-KHI-HYD.pdf",
+    "merchantSection": "Karachi and Hyderabad PDF, page 1, Bank AL Habib row 1",
+    "checkedAt": "2026-12-18T04:15:28+05:00",
     "through": "2027-03-31",
     "issuerBps": 2000,
     "issuerCapPaisa": 200000,
-    "scope": "POS only, per card per transaction per day, four transactions per calendar month, no stacking",
+    "scope": "In-person card terminal only. One cap per card, transaction and day. Up to four uses per calendar month. Cannot combine promotions.",
     "merchantBps": 2000,
     "merchantCapPaisa": 200000,
-    "issues": "Confirm eligible items, minimum, tax order, day restrictions, maximum party and remaining allowances at the branch."
+    "issues": "Ask the branch about eligible items, minimum spend, taxes, applicable days and group size. Check how many uses you have left."
   },
   {
     "id": "bahl-kababjees-credit",
@@ -32,16 +32,16 @@
       "kababjees-highway"
     ],
     "issuerUrl": "https://www.bankalhabib.com/platinum-credit-discount/kababjees_restaurant_platinum_creditcard",
-    "merchantUrl": "https://kababjees.com/discount-images/karachi-hyderbad-discount.pdf",
-    "merchantSection": "Bank Al Habib, PDF page 1, row 3",
-    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "merchantUrl": "https://kababjees.com/images/Restaurant-new-Updated-KHI-HYD.pdf",
+    "merchantSection": "Karachi and Hyderabad PDF, page 1, Bank AL Habib row 3",
+    "checkedAt": "2026-12-18T04:15:28+05:00",
     "through": "2027-05-31",
     "issuerBps": 1500,
     "issuerCapPaisa": 150000,
-    "scope": "POS only, per card per transaction per day, four transactions per calendar month, no stacking",
+    "scope": "In-person card terminal only. One cap per card, transaction and day. Up to four uses per calendar month. Cannot combine promotions.",
     "merchantBps": 1500,
     "merchantCapPaisa": 150000,
-    "issues": "Confirm eligible items, minimum, tax order, day restrictions, maximum party and remaining allowances at the branch."
+    "issues": "Ask the branch about eligible items, minimum spend, taxes, applicable days and group size. Check how many uses you have left."
   },
   {
     "id": "bahl-kababjees-debit",
@@ -54,16 +54,16 @@
       "kababjees-highway"
     ],
     "issuerUrl": "https://www.bankalhabib.com/discounts-platinum/kababjees_restaurant",
-    "merchantUrl": "https://kababjees.com/discount-images/karachi-hyderbad-discount.pdf",
-    "merchantSection": "Bank Al Habib, PDF page 1, row 2",
-    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "merchantUrl": "https://kababjees.com/images/Restaurant-new-Updated-KHI-HYD.pdf",
+    "merchantSection": "Karachi and Hyderabad PDF, page 1, Bank AL Habib row 2",
+    "checkedAt": "2026-12-18T04:15:28+05:00",
     "through": "2027-03-31",
     "issuerBps": null,
     "issuerCapPaisa": 150000,
-    "scope": "Per card per day, four transactions per campaign",
+    "scope": "Up to Rs 1,500 per card each day, four transactions across the campaign",
     "merchantBps": 1500,
     "merchantCapPaisa": 150000,
-    "issues": "Issuer text gives cap only. Confirm eligible items, minimum, tax order, day restrictions, maximum party and remaining allowances at the branch."
+    "issues": "The merchant lists 15%. The issuer confirms the cap but omits the rate in its offer text. Confirm both before relying on a saving."
   },
   {
     "id": "bahl-bbq-signature",
@@ -76,15 +76,15 @@
     ],
     "issuerUrl": "https://www.bankalhabib.com/signature-discount/bar_bq_tonight_signature",
     "merchantUrl": "https://bbqtonight.com/wp-content/uploads/2025/01/KARACHI-DISCOUNT-SHEET-WITH-BRANCH-NAME-01-FEB-2025.pdf",
-    "merchantSection": "Bank Al-Habib rows, effective 2025-02-01",
-    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "merchantSection": "Bank AL-HABIB, February 2025 sheet. Friday to Sunday only in the historic listing.",
+    "checkedAt": "2026-12-18T04:15:28+05:00",
     "through": "2027-01-31",
     "issuerBps": 2000,
     "issuerCapPaisa": 200000,
-    "scope": "POS only, per card per transaction per day, four transactions per calendar month, no stacking",
+    "scope": "In-person card terminal only. One cap per card, transaction and day. Up to four uses per calendar month. Cannot combine promotions.",
     "merchantBps": 4000,
     "merchantCapPaisa": 500000,
-    "issues": "Conflicting historic merchant terms. Current merchant rate, channel, eligible base and tax order unresolved."
+    "issues": "Bank terms differ from the old restaurant sheet. Confirm the current rate, cap, valid days, eligible items and tax treatment."
   },
   {
     "id": "bahl-bbq-debit",
@@ -97,14 +97,14 @@
     ],
     "issuerUrl": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight",
     "merchantUrl": "https://bbqtonight.com/wp-content/uploads/2025/01/KARACHI-DISCOUNT-SHEET-WITH-BRANCH-NAME-01-FEB-2025.pdf",
-    "merchantSection": "Bank Al-Habib rows, effective 2025-02-01",
-    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "merchantSection": "Bank AL-HABIB, February 2025 sheet. Friday to Sunday only in the historic listing.",
+    "checkedAt": "2026-12-18T04:15:28+05:00",
     "through": "2027-01-31",
     "issuerBps": 1500,
     "issuerCapPaisa": 150000,
-    "scope": "Unknown",
+    "scope": "Issuer gives a Rs 1,500 cap. Confirm its frequency and payment channel.",
     "merchantBps": 3000,
     "merchantCapPaisa": 300000,
-    "issues": "Conflicting historic merchant terms. Current merchant rate, channel, eligible base and tax order unresolved."
+    "issues": "Bank terms differ from the old restaurant sheet. Confirm the current rate, cap, valid days, eligible items and tax treatment."
   }
 ]

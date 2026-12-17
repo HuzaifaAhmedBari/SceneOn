@@ -19,10 +19,13 @@ import {
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/bricolage-grotesque/index.css";
 import "./style.css";
+import "./prices.css";
 import type { Venue } from "../core/types.ts";
 import { type State, activities, dateText } from "./types.ts";
 import { PlanView, VenueInfo, wa } from "./plan.tsx";
 import { SetupForm, ResponseForm } from "./forms.tsx";
+import { Split } from "./prices.tsx";
+import { money } from "./types.ts";
 type Screen =
 	| "home"
 	| "start"
@@ -31,6 +34,7 @@ type Screen =
 	| "plan"
 	| "loading"
 	| "venues"
+	| "split"
 	| "edit"
 	| "privacy";
 const freshKey = () => crypto.randomUUID().replaceAll("-", "");
@@ -60,7 +64,13 @@ function recent() {
 }
 function App() {
 	const [screen, setScreen] = useState<Screen>(
-		location.hash || location.pathname === "/demo" ? "loading" : "home",
+		location.hash || location.pathname === "/demo"
+			? "loading"
+			: location.pathname === "/split"
+				? "split"
+				: location.pathname === "/venues"
+					? "venues"
+					: "home",
 	);
 	const [g, group] = useState<State>(),
 		[venues, store] = useState<Venue[]>([]),
@@ -71,12 +81,33 @@ function App() {
 		[filter, select] = useState("All");
 	const running = useRef(false),
 		statusTimer = useRef<number>(0);
+	const [search, find] = useState("");
+	const [priced, pricedOnly] = useState(false);
+	const [orders, setOrders] = useState<Record<string, number>>({});
+	const order = initial ? orders[initial.id] : undefined;
+	const matches = venues.filter(
+		(v) =>
+			(filter === "All" || v.activity === filter) &&
+			(!priced || v.items.length || v.rates?.length) &&
+			[
+				v.name,
+				v.area,
+				v.address,
+				...v.items.map((x) => x.name),
+				...(v.rates ?? []).map((x) => x.name),
+			]
+				.join(" ")
+				.toLowerCase()
+				.includes(search.toLowerCase().trim()),
+	);
 	const notify = useCallback((text: string) => {
 		say(text);
 		clearTimeout(statusTimer.current);
 		statusTimer.current = window.setTimeout(() => say(""), 3000);
 	}, []);
 	function go(next: Screen) {
+		if (next === "split" || next === "venues")
+			history.replaceState(null, "", "/" + next);
 		setScreen(next);
 		warn("");
 		window.scrollTo(0, 0);
@@ -277,7 +308,7 @@ function App() {
 				className={
 					screen === "home"
 						? "home"
-						: screen === "plan" || screen === "venues"
+						: screen === "plan" || screen === "venues" || screen === "split"
 							? "content"
 							: "narrow"
 				}
@@ -321,6 +352,18 @@ function App() {
 								<div className="note">
 									<LockKeyhole /> No sign-in. Your budget stays private.
 								</div>
+								<button
+									type="button"
+									className="text split-link"
+									data-testid="split"
+									onClick={() => {
+										pick(undefined);
+										go("split");
+									}}
+								>
+									<ReceiptText />
+									Check menu prices & split a bill
+								</button>
 							</div>
 							<div className="art">
 								<img
@@ -402,6 +445,7 @@ function App() {
 				{(screen === "start" || screen === "edit") && (
 					<SetupForm
 						initial={initial}
+						order={order}
 						existing={screen === "edit" ? g?.setup : undefined}
 						act={act}
 						venues={venues}
@@ -521,15 +565,43 @@ function App() {
 						</button>
 					</div>
 				)}
+				{screen === "split" &&
+					(venues.length ? (
+						<Split
+							venues={venues}
+							initial={initial}
+							order={order}
+							copy={copy}
+						/>
+					) : (
+						<p role="status">Loading menu prices…</p>
+					))}
 				{screen === "venues" && (
 					<section className="stack">
 						<div>
 							<small>Independent catalogue</small>
 							<h1>Karachi venues</h1>
 							<p>
-								{venues.length} branches. Listed amounts may exclude taxes and
+								{venues.length} listings. Published prices may exclude taxes and
 								fees. Check with the branch before booking.
 							</p>
+						</div>
+						<div className="venue-search">
+							<input
+								type="search"
+								aria-label="Search by venue, area or item"
+								placeholder="Search for a place, area or item"
+								value={search}
+								onChange={(e) => find(e.target.value)}
+							/>
+							<label className="check">
+								<input
+									type="checkbox"
+									checked={priced}
+									onChange={(e) => pricedOnly(e.target.checked)}
+								/>{" "}
+								With prices
+							</label>
 						</div>
 						<div className="chips">
 							{["All", ...activities].map((a) => (
@@ -543,21 +615,71 @@ function App() {
 								</button>
 							))}
 						</div>
+						<p role="status">
+							{matches.length
+								? matches.length === 1
+									? "1 matching place"
+									: matches.length + " matching places"
+								: "No matches. Try a different area or activity."}
+						</p>
 						<div className="cards">
-							{venues
-								.filter((v) => filter === "All" || v.activity === filter)
-								.map((v) => (
-									<article key={v.id} className="panel stack">
-										<small>
-											{v.activity} · {v.area}
-										</small>
-										<h2>{v.name}</h2>
-										<VenueInfo v={v} />
-										<button type="button" onClick={() => start(v)}>
+							{matches.map((v) => (
+								<article key={v.id} className="panel stack place-card">
+									<small>
+										{v.activity} · {v.area}
+									</small>
+									<h2>{v.name}</h2>
+									<p>{v.address}</p>
+									{v.items.length > 0 ? (
+										<div className="price-tag">
+											<b>
+												{money(
+													Math.min(
+														...v.items.map((a) => Math.round(a.rupees * 100)),
+													),
+												)}
+											</b>{" "}
+											{v.items.length > 1
+												? "lowest listed choice"
+												: "listed per person"}
+										</div>
+									) : (
+										<p>
+											{v.rates?.length
+												? "See conditional rates"
+												: "Request a price"}
+										</p>
+									)}
+									<details>
+										<summary>Menu, hours & sources</summary>
+										<VenueInfo
+											v={v}
+											initial={orders[v.id]}
+											onOrder={(index) =>
+												setOrders({ ...orders, [v.id]: index })
+											}
+										/>
+									</details>
+									<div className="chips">
+										<button
+											className="primary"
+											type="button"
+											onClick={() => start(v)}
+										>
 											Plan here
 										</button>
-									</article>
-								))}
+										<button
+											type="button"
+											onClick={() => {
+												pick(v);
+												go("split");
+											}}
+										>
+											Split bill
+										</button>
+									</div>
+								</article>
+							))}
 						</div>
 					</section>
 				)}

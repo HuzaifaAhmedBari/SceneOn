@@ -16,12 +16,23 @@ import {
 } from "lucide-react";
 import { dateText, human, money, type State, type SafePlan } from "./types.ts";
 import type { Venue } from "../core/types.ts";
+import { MenuChooser } from "./prices.tsx";
 export const route = (v: Venue) =>
 	"https://www.google.com/maps/dir/?api=1&destination=" +
 	encodeURIComponent(v.name + ", " + v.address);
 export const wa = (text: string) =>
 	"https://wa.me/?text=" + encodeURIComponent(text);
-export function VenueInfo({ v }: { v: Venue }) {
+export function VenueInfo({
+	v,
+	initial = 0,
+	count = 1,
+	onOrder,
+}: {
+	v: Venue;
+	initial?: number;
+	count?: number;
+	onOrder?: (i: number) => void;
+}) {
 	return (
 		<div className="info">
 			<p>{v.address}</p>
@@ -35,12 +46,32 @@ export function VenueInfo({ v }: { v: Venue }) {
 					)}
 				</p>
 			)}
-			{v.items.map((item) => (
-				<div className="row line" key={item.name}>
-					<span>{item.name}</span>
-					<strong>{money(item.rupees * 100)}</strong>
-				</div>
-			))}
+			{v.url ? (
+				<MenuChooser
+					key={v.id + initial}
+					v={v}
+					initial={initial}
+					count={count}
+					onOrder={onOrder}
+				/>
+			) : (
+				<p>
+					{v.items[0].name} · {money(v.items[0].rupees * 100)}
+				</p>
+			)}
+			{v.url && (
+				<p>
+					{v.hours
+						? v.hours[0] === 0 && v.hours[1] === 1440
+							? "Open 24 hours"
+							: "Planning window · " +
+								human(v.hours[0]) +
+								" – " +
+								human(v.hours[1] + (v.hours[1] < v.hours[0] ? 1440 : 0))
+						: "Confirm the hours directly"}{" "}
+					· {v.minutes} min planned
+				</p>
+			)}
 			<p>{v.notes}</p>
 			{v.url && (
 				<>
@@ -238,7 +269,8 @@ function QuickQuote({
 				<input
 					name="price"
 					type="number"
-					inputMode="numeric"
+					inputMode="decimal"
+					step="0.01"
 					min="1"
 					max="100000"
 					required
@@ -538,9 +570,49 @@ export function PlanView({
 						</p>
 					</details>
 				</section>
+				{g.demo && p.exampleSplit && (
+					<section
+						className="panel stack example-shares"
+						data-testid="example-split"
+					>
+						<div className="row">
+							<h2>Who pays what?</h2>
+							<small>Example</small>
+						</div>
+						<div>
+							{p.exampleSplit.map((row) => (
+								<div key={row.name} className="share-row">
+									<div>
+										<b>{row.name}</b>
+										<p>{row.stops.join(" + ")}</p>
+									</div>
+									<strong>{money(row.total)}</strong>
+								</div>
+							))}
+						</div>
+						<div className="row line">
+							<b>All shares</b>
+							<strong>{money(p.total)}</strong>
+						</div>
+						<p>
+							Real groups see only their own share. Private budgets stay hidden.
+						</p>
+					</section>
+				)}
 				{g.locked && !locked && (
-					<details className="panel">
+					<details className="panel" open>
 						<summary>Previous agreement · revision {g.lockedVersion}</summary>
+						{mine?.total != null && g.locked.mine?.total != null && (
+							<strong>
+								{mine.total === g.locked.mine.total
+									? "Your amount is unchanged"
+									: "Your share " +
+										(mine.total > g.locked.mine.total
+											? "increases by "
+											: "decreases by ") +
+										money(Math.abs(mine.total - g.locked.mine.total))}
+							</strong>
+						)}
 						<p>Changes need fresh approval. Recheck any offer.</p>
 						<p>
 							{g.locked.why} {money(g.locked.mine?.total)}
@@ -728,7 +800,13 @@ export function PlanView({
 							)}
 							<details>
 								<summary>Venue & pricing</summary>
-								<VenueInfo v={s.venue} />
+								<VenueInfo
+									v={s.venue}
+									initial={
+										s.venue.id === g.setup.branchId ? g.setup.itemIndex : 0
+									}
+									count={s.count}
+								/>
 							</details>
 						</article>
 					))}

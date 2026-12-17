@@ -1,5 +1,11 @@
 # SceneOn release ledger
 
+## December 18 · Menu and split release
+
+At 04:24 PKT, local Chrome checked the five-person split, a player dropping out, receipt changes, copying, invitations across separate sessions, offline recovery, approvals and calendar export. The price tests cover two shares of Rs 1,189 plus three shares of Rs 1,439. Two controllers instead of three change the total from Rs 6,695 to Rs 6,595. The first lint pass flagged two list keys. A later API test sent an invalid attendance value and the server rejected it. After fixing the keys and the test input, 30 tests, 15 listed-price checks and 25 simulated discount checks passed. See [coverage](coverage.md) for the limits and [source revision](catalogue.md) for the dataset.
+
+## December 17 · Launch history
+
 Times are Karachi local time, UTC+5, December 17, 2026. [Public app](https://sceneon.shibi-4474.chatgpt.site) · [Live identifier](https://sceneon.shibi-4474.chatgpt.site/api/health) · [Repository](https://github.com/HuzaifaAhmedBari/SceneOn)
 
 | Evidence | Observed result |

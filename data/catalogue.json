@@ -7,7 +7,7 @@
     "url": "https://kababjees.com/Layout-karachi-%28Do-Darya-Millat-Falcon.pdf",
     "activity": "Dinner",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:17:22+05:00",
     "items": [
       {
         "name": "Zinger burger with fries, slaw and soft drink",
@@ -58,6 +58,84 @@
             "paisa": 28000
           }
         ]
+      },
+      {
+        "name": "Chicken burger and soft drink",
+        "rupees": 1189,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 99900
+          },
+          {
+            "name": "Soft drink",
+            "paisa": 19000
+          }
+        ]
+      },
+      {
+        "name": "Chicken malai tikka, plain naan and small water",
+        "rupees": 1045,
+        "lines": [
+          {
+            "name": "Chicken malai tikka",
+            "paisa": 85000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Club sandwich and fresh lime",
+        "rupees": 1770,
+        "lines": [
+          {
+            "name": "Club sandwich",
+            "paisa": 149000
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 28000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Alfredo and small water",
+        "rupees": 1790,
+        "lines": [
+          {
+            "name": "Chicken Alfredo",
+            "paisa": 169000
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Beef bihari boti, chapatti and small water",
+        "rupees": 1790,
+        "lines": [
+          {
+            "name": "Beef bihari boti",
+            "paisa": 160000
+          },
+          {
+            "name": "Chapatti",
+            "paisa": 9000
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
       }
     ],
     "chargesIncluded": false,
@@ -79,7 +157,7 @@
     "url": "https://drivehaus.pk/",
     "activity": "Gaming",
     "minutes": 30,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:16:22+05:00",
     "items": [
       {
         "name": "Static simulator for 30 minutes",
@@ -105,129 +183,683 @@
     "chargesIncluded": false,
     "notes": "One simulator each. The lounge lists 15 static and 3 motion rigs. Confirm the slot and extra charges.",
     "contact": "https://drivehaus.pk/contact-us/",
-    "section": "Race your way and address footer"
+    "section": "Race your way · static and motion systems",
+    "rates": [
+      {
+        "name": "Static simulator · 60 minutes",
+        "paisa": 300000
+      },
+      {
+        "name": "Motion simulator · 60 minutes",
+        "paisa": 400000
+      }
+    ],
+    "addressUrl": "https://simcenter.gg/centers/drivehaus"
   },
   {
     "id": "xanders-clifton",
     "name": "Xander’s · E Street",
     "area": "Clifton",
     "address": "C32, E Street, Block 4, Clifton, Karachi",
-    "url": "https://home.xanders.pk/location.php",
+    "url": "https://xanders.pk/category/SPECIALS-MENU",
     "activity": "Dinner",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Burrito wrap bowl · online",
+        "rupees": 1510,
+        "lines": [
+          {
+            "name": "Burrito wrap bowl · online",
+            "paisa": 151000
+          }
+        ]
+      },
+      {
+        "name": "Lemon chicken fettuccine · online",
+        "rupees": 1840,
+        "lines": [
+          {
+            "name": "Lemon chicken fettuccine · online",
+            "paisa": 184000
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
     "hours": [
       480,
       1440
     ],
-    "notes": "Open until 1 am on Friday and Saturday. Ask for the current table menu.",
-    "contact": "021 111 926 337"
+    "notes": "Online specials are brand-level examples. Confirm selection, price and charges at this branch. Open until 1 am Friday and Saturday.",
+    "contact": "021 111 926 337",
+    "venueUrl": "https://home.xanders.pk/location.php",
+    "section": "Online specials · brand prices only"
   },
   {
     "id": "coffee-boat-basin",
     "name": "Coffee Wagera · Boat Basin",
     "area": "Clifton",
     "address": "Shop SA-9, Sea Breeze Centre, Block 5, Clifton, Karachi",
-    "url": "https://coffeewagera.com/locations/",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
     "activity": "Coffee",
     "minutes": 45,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
     "hours": [
       690,
       210
     ],
-    "notes": "Confirm branch prices and the tax for your payment method. Late-night outlet.",
-    "contact": "021 37120813"
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees.",
+    "contact": "021 37120813",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
   },
   {
     "id": "bbq-boat-basin",
     "name": "Bar.B.Q Tonight · Boat Basin",
     "area": "Clifton",
     "address": "5/1, Boating Basin, Block 5, Clifton, Karachi",
-    "url": "https://www.barbq-tonight.com/branches",
+    "url": "https://www.barbq-tonight.com/menu/Clifton2.webp",
     "activity": "Dinner",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Chicken tikka, plain naan and small water",
+        "rupees": 770,
+        "lines": [
+          {
+            "name": "Chicken tikka",
+            "paisa": 60000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 7000
+          },
+          {
+            "name": "Small water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Chicken boti, garlic naan and lime",
+        "rupees": 1510,
+        "lines": [
+          {
+            "name": "Chicken boti",
+            "paisa": 120000
+          },
+          {
+            "name": "Garlic naan",
+            "paisa": 11000
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 20000
+          }
+        ]
+      },
+      {
+        "name": "Beef seekh kabab, whole wheat naan and canned drink",
+        "rupees": 1855,
+        "lines": [
+          {
+            "name": "Beef seekh kabab",
+            "paisa": 160000
+          },
+          {
+            "name": "Whole wheat naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Canned drink",
+            "paisa": 16000
+          }
+        ]
+      },
+      {
+        "name": "Chicken reshmi kabab, paratha and kulfi",
+        "rupees": 1970,
+        "lines": [
+          {
+            "name": "Chicken reshmi kabab",
+            "paisa": 140000
+          },
+          {
+            "name": "Paratha",
+            "paisa": 12000
+          },
+          {
+            "name": "Kulfi",
+            "paisa": 45000
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
-    "notes": "Check the branch menu and confirm the bill. Older card discounts conflict with current bank listings.",
-    "contact": "https://www.barbq-tonight.com/",
-    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight"
+    "notes": "Menu excludes sales tax. Confirm current hours, fees and total with the branch. Card terms conflict.",
+    "contact": "021 111 227 111",
+    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight",
+    "venueUrl": "https://www.barbq-tonight.com/branches",
+    "hoursUrl": "https://www.barbq-tonight.com/",
+    "hours": [
+      720,
+      1440
+    ],
+    "menuUrl": "https://www.barbq-tonight.com/menu",
+    "section": "Branch menu · barbecue, tandoor, drinks and desserts"
   },
   {
     "id": "xanders-bukhari",
     "name": "Xander’s · Bukhari",
     "area": "DHA",
     "address": "48-C, Lane 13, Main Khayaban-e-Shujaat, Bukhari Commercial, Phase 6, DHA, Karachi",
-    "url": "https://home.xanders.pk/location.php",
+    "url": "https://xanders.pk/category/SPECIALS-MENU",
     "activity": "Dinner",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Burrito wrap bowl · online",
+        "rupees": 1510,
+        "lines": [
+          {
+            "name": "Burrito wrap bowl · online",
+            "paisa": 151000
+          }
+        ]
+      },
+      {
+        "name": "Lemon chicken fettuccine · online",
+        "rupees": 1840,
+        "lines": [
+          {
+            "name": "Lemon chicken fettuccine · online",
+            "paisa": 184000
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
     "hours": [
       480,
       1440
     ],
-    "notes": "Open until 1 am on Friday and Saturday. Ask for the current table menu.",
-    "contact": "021 111 926 337"
+    "notes": "Online specials are brand-level examples. Confirm selection, price and charges at this branch. Open until 1 am Friday and Saturday.",
+    "contact": "021 111 926 337",
+    "venueUrl": "https://home.xanders.pk/location.php",
+    "section": "Online specials · brand prices only"
   },
   {
     "id": "ideas-dolmen",
     "name": "Ideas Cafe · Dolmen Mall",
     "area": "Clifton",
     "address": "Dolmen Mall, Block 4, Clifton, Karachi",
-    "url": "https://ideascafe.com/pages/reservation",
+    "url": "https://ideascafe.com/collections/desserts",
     "activity": "Dessert",
     "minutes": 45,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Homemade ice cream",
+        "rupees": 500,
+        "lines": [
+          {
+            "name": "Homemade ice cream",
+            "paisa": 50000
+          }
+        ]
+      },
+      {
+        "name": "Caramel flan",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Caramel flan",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate mousse",
+        "rupees": 750,
+        "lines": [
+          {
+            "name": "Chocolate mousse",
+            "paisa": 75000
+          }
+        ]
+      },
+      {
+        "name": "Vanilla panna cotta",
+        "rupees": 775,
+        "lines": [
+          {
+            "name": "Vanilla panna cotta",
+            "paisa": 77500
+          }
+        ]
+      },
+      {
+        "name": "Apple crumble",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Apple crumble",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Caramelized banana bread",
+        "rupees": 950,
+        "lines": [
+          {
+            "name": "Caramelized banana bread",
+            "paisa": 95000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate brownie",
+        "rupees": 950,
+        "lines": [
+          {
+            "name": "Chocolate brownie",
+            "paisa": 95000
+          }
+        ]
+      },
+      {
+        "name": "Cheesecake",
+        "rupees": 950,
+        "lines": [
+          {
+            "name": "Cheesecake",
+            "paisa": 95000
+          }
+        ]
+      },
+      {
+        "name": "Tiramisu",
+        "rupees": 975,
+        "lines": [
+          {
+            "name": "Tiramisu",
+            "paisa": 97500
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
     "hours": [
       720,
       1440
     ],
-    "notes": "Dine-in hours. Confirm dessert availability and in-store prices.",
+    "notes": "The café lists both branches on its online dessert menu. Check availability, dine-in prices and mandatory charges.",
     "contact": "021 111 142 233",
-    "venueUrl": "https://ideascafe.com/collections/"
+    "venueUrl": "https://ideascafe.com/pages/reservation",
+    "section": "Desserts · single order"
   },
   {
     "id": "bbq-dolmen",
     "name": "Bar.B.Q Tonight · Dolmen Mall",
     "area": "Clifton",
     "address": "Food Court, shops 13/14, 2nd floor, Dolmen City Mall, Marine Drive, Block 4, Clifton, Karachi",
-    "url": "https://www.barbq-tonight.com/branches",
+    "url": "https://www.barbq-tonight.com/menu/dolmenmall1.webp",
     "activity": "Dinner",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Chicken tikka, plain naan and small water",
+        "rupees": 760,
+        "lines": [
+          {
+            "name": "Chicken tikka",
+            "paisa": 60000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 6000
+          },
+          {
+            "name": "Small water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Chicken boti, garlic naan and lime",
+        "rupees": 1500,
+        "lines": [
+          {
+            "name": "Chicken boti",
+            "paisa": 120000
+          },
+          {
+            "name": "Garlic naan",
+            "paisa": 10000
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 20000
+          }
+        ]
+      },
+      {
+        "name": "Beef seekh kabab, whole wheat naan and canned drink",
+        "rupees": 1845,
+        "lines": [
+          {
+            "name": "Beef seekh kabab",
+            "paisa": 160000
+          },
+          {
+            "name": "Whole wheat naan",
+            "paisa": 8500
+          },
+          {
+            "name": "Canned drink",
+            "paisa": 16000
+          }
+        ]
+      },
+      {
+        "name": "Chicken reshmi kabab, paratha and kulfi",
+        "rupees": 1900,
+        "lines": [
+          {
+            "name": "Chicken reshmi kabab",
+            "paisa": 140000
+          },
+          {
+            "name": "Paratha",
+            "paisa": 10000
+          },
+          {
+            "name": "Kulfi",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Chicken boti roll and small water",
+        "rupees": 500,
+        "lines": [
+          {
+            "name": "Chicken boti roll",
+            "paisa": 40000
+          },
+          {
+            "name": "Small water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Half chicken boti, plain naan and small water",
+        "rupees": 810,
+        "lines": [
+          {
+            "name": "Half chicken boti",
+            "paisa": 65000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 6000
+          },
+          {
+            "name": "Small water",
+            "paisa": 10000
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
-    "notes": "Check the branch menu and confirm the bill. Older card discounts conflict with current bank listings.",
-    "contact": "https://www.barbq-tonight.com/",
-    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight"
+    "notes": "Menu excludes sales tax. Confirm current hours, fees and total with the branch. Card terms conflict.",
+    "contact": "021 35363017",
+    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight",
+    "venueUrl": "https://www.barbq-tonight.com/branches",
+    "hoursUrl": "https://www.barbq-tonight.com/",
+    "hours": [
+      660,
+      1320
+    ],
+    "menuUrl": "https://www.barbq-tonight.com/menu",
+    "section": "Branch menu · barbecue, tandoor, drinks and desserts"
   },
   {
     "id": "ideas-shahbaz",
     "name": "Ideas Cafe · Shahbaz",
     "area": "DHA",
     "address": "Shahbaz Commercial Area, DHA, Karachi",
-    "url": "https://ideascafe.com/pages/reservation",
+    "url": "https://ideascafe.com/collections/desserts",
     "activity": "Dessert",
     "minutes": 45,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Homemade ice cream",
+        "rupees": 500,
+        "lines": [
+          {
+            "name": "Homemade ice cream",
+            "paisa": 50000
+          }
+        ]
+      },
+      {
+        "name": "Caramel flan",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Caramel flan",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate mousse",
+        "rupees": 750,
+        "lines": [
+          {
+            "name": "Chocolate mousse",
+            "paisa": 75000
+          }
+        ]
+      },
+      {
+        "name": "Vanilla panna cotta",
+        "rupees": 775,
+        "lines": [
+          {
+            "name": "Vanilla panna cotta",
+            "paisa": 77500
+          }
+        ]
+      },
+      {
+        "name": "Apple crumble",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Apple crumble",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Caramelized banana bread",
+        "rupees": 950,
+        "lines": [
+          {
+            "name": "Caramelized banana bread",
+            "paisa": 95000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate brownie",
+        "rupees": 950,
+        "lines": [
+          {
+            "name": "Chocolate brownie",
+            "paisa": 95000
+          }
+        ]
+      },
+      {
+        "name": "Cheesecake",
+        "rupees": 950,
+        "lines": [
+          {
+            "name": "Cheesecake",
+            "paisa": 95000
+          }
+        ]
+      },
+      {
+        "name": "Tiramisu",
+        "rupees": 975,
+        "lines": [
+          {
+            "name": "Tiramisu",
+            "paisa": 97500
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
     "hours": [
       480,
       1440
     ],
-    "notes": "Dine-in hours. Confirm dessert availability and in-store prices.",
+    "notes": "The café lists both branches on its online dessert menu. Check availability, dine-in prices and mandatory charges.",
     "contact": "021 111 142 233",
-    "venueUrl": "https://ideascafe.com/collections/"
+    "venueUrl": "https://ideascafe.com/pages/reservation",
+    "section": "Desserts · single order"
   },
   {
     "id": "nueplex",
@@ -237,30 +869,160 @@
     "url": "https://www.nueplex.com/contact.html",
     "activity": "Activity",
     "minutes": 150,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:16:22+05:00",
     "items": [],
     "chargesIncluded": false,
-    "notes": "Choose a screening first. Duration, seat price and 3D extras depend on the show.",
+    "notes": "Choose a screening first. Listed glasses are extras. Confirm show time, duration and ticket price.",
     "contact": "021 111 683 683",
-    "venueUrl": "https://www.nueplex.com/termsandconditions.html"
+    "venueUrl": "https://www.nueplex.com/termsandconditions.html",
+    "rates": [
+      {
+        "name": "3D glasses only · standard",
+        "paisa": 45000
+      },
+      {
+        "name": "3D glasses only · clip-on",
+        "paisa": 55000
+      }
+    ],
+    "section": "Terms and conditions · 3D glasses"
   },
   {
     "id": "coffee-ocean",
     "name": "Coffee Wagera · Ocean Mall",
     "area": "Clifton",
     "address": "Food Court, Ocean Mall, G-3, Khayaban-e-Iqbal, Block 9, Clifton, Karachi",
-    "url": "https://coffeewagera.com/locations/",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
     "activity": "Coffee",
     "minutes": 45,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
     "hours": [
       720,
       1380
     ],
-    "notes": "Confirm branch prices and the tax for your payment method. Food court kiosk.",
-    "contact": "https://coffeewagera.com/locations/"
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees. Food court kiosk.",
+    "contact": "0332 1505442",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
   },
   {
     "id": "sports-reserve",
@@ -270,7 +1032,7 @@
     "url": "https://www.sportsreserve.pk/visit",
     "activity": "Activity",
     "minutes": 60,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:16:22+05:00",
     "items": [],
     "chargesIncluded": false,
     "hours": [
@@ -299,7 +1061,7 @@
     "url": "https://lalqila.com/karachi/dinner-menu/",
     "activity": "Dinner",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:17:22+05:00",
     "items": [
       {
         "name": "Adult dinner buffet",
@@ -321,20 +1083,21 @@
   },
   {
     "id": "arena-bowling",
+    "section": "Bowling alley and entrance fee comparison",
     "name": "Arena · Hit Zone",
     "area": "Karsaz",
     "address": "FEC-01, Habib Ibrahim Rehmatullah Road, next to Bahria Auditorium, Main Karsaz, Karachi",
     "url": "https://arena.net.pk/bowlingalley/",
     "activity": "Bowling",
     "minutes": 60,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:16:22+05:00",
     "items": [],
     "chargesIncluded": false,
     "hours": [
       900,
       1380
     ],
-    "notes": "Arena’s pages disagree on entry cost. Ask for the current bowling rate, entrance credit and lane capacity.",
+    "notes": "The site lists 16 lanes and free shoe use. Adult entry is listed as both Rs 1,200 and Rs 1,300. Confirm the redeemable credit, lane cost and capacity before booking.",
     "contact": "021 99245251",
     "venueUrl": "https://arena.net.pk/entrance-fee/",
     "conflictUrl": "https://arena.net.pk/games/"
@@ -347,7 +1110,7 @@
     "url": "https://arena.net.pk/rangolibuffet/",
     "activity": "Dinner",
     "minutes": 120,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:17:22+05:00",
     "items": [
       {
         "name": "Adult dinner buffet with one cold drink",
@@ -377,7 +1140,7 @@
     "url": "https://kababjees.com/Layout-karachi-%28Do-Darya-Millat-Falcon.pdf",
     "activity": "Dinner",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:17:22+05:00",
     "items": [
       {
         "name": "Zinger burger with fries, slaw and soft drink",
@@ -426,6 +1189,84 @@
           {
             "name": "Fresh lime",
             "paisa": 28000
+          }
+        ]
+      },
+      {
+        "name": "Chicken burger and soft drink",
+        "rupees": 1189,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 99900
+          },
+          {
+            "name": "Soft drink",
+            "paisa": 19000
+          }
+        ]
+      },
+      {
+        "name": "Chicken malai tikka, plain naan and small water",
+        "rupees": 1045,
+        "lines": [
+          {
+            "name": "Chicken malai tikka",
+            "paisa": 85000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Club sandwich and fresh lime",
+        "rupees": 1770,
+        "lines": [
+          {
+            "name": "Club sandwich",
+            "paisa": 149000
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 28000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Alfredo and small water",
+        "rupees": 1790,
+        "lines": [
+          {
+            "name": "Chicken Alfredo",
+            "paisa": 169000
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Beef bihari boti, chapatti and small water",
+        "rupees": 1790,
+        "lines": [
+          {
+            "name": "Beef bihari boti",
+            "paisa": 160000
+          },
+          {
+            "name": "Chapatti",
+            "paisa": 9000
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
           }
         ]
       }
@@ -446,14 +1287,37 @@
     "name": "Del Frio · SMCHS",
     "area": "SMCHS",
     "address": "103 A, Al Zaiby Arcade, Block A, Sindhi Muslim Cooperative Housing Society, Karachi",
-    "url": "https://www.delfrio.com.pk/",
+    "url": "https://order.delfrio.com.pk/category/Season-special",
     "activity": "Dessert",
     "minutes": 45,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
-    "items": [],
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Strawberry French toast with ice cream · online",
+        "rupees": 990,
+        "lines": [
+          {
+            "name": "Strawberry French toast with ice cream · online",
+            "paisa": 99000
+          }
+        ]
+      },
+      {
+        "name": "Lotus French toast with ice cream · online",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Lotus French toast with ice cream · online",
+            "paisa": 119000
+          }
+        ]
+      }
+    ],
     "chargesIncluded": false,
-    "notes": "Check café hours and dessert prices directly. Online cake prices are for a different order.",
-    "contact": "021 111 454 647"
+    "notes": "Brand specials only. Ask when French toast is served, whether it is available at this café and what fees apply.",
+    "contact": "021 111 454 647",
+    "venueUrl": "https://www.delfrio.com.pk/",
+    "section": "Online specials · sweet dishes"
   },
   {
     "id": "kababjees-highway",
@@ -463,7 +1327,7 @@
     "url": "https://kababjees.com/Layout-karachi-Highway.pdf",
     "activity": "Dinner",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:17:22+05:00",
     "items": [
       {
         "name": "Zinger burger with fries, slaw and soft drink",
@@ -512,6 +1376,84 @@
           {
             "name": "Fresh lime",
             "paisa": 28000
+          }
+        ]
+      },
+      {
+        "name": "Chicken burger and soft drink",
+        "rupees": 1189,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 99900
+          },
+          {
+            "name": "Soft drink",
+            "paisa": 19000
+          }
+        ]
+      },
+      {
+        "name": "Chicken malai tikka, plain naan and small water",
+        "rupees": 1045,
+        "lines": [
+          {
+            "name": "Chicken malai tikka",
+            "paisa": 85000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Club sandwich and fresh lime",
+        "rupees": 1770,
+        "lines": [
+          {
+            "name": "Club sandwich",
+            "paisa": 149000
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 28000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Alfredo and small water",
+        "rupees": 1790,
+        "lines": [
+          {
+            "name": "Chicken Alfredo",
+            "paisa": 169000
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Beef bihari boti, chapatti and small water",
+        "rupees": 1790,
+        "lines": [
+          {
+            "name": "Beef bihari boti",
+            "paisa": 160000
+          },
+          {
+            "name": "Chapatti",
+            "paisa": 9000
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
           }
         ]
       }
@@ -535,12 +1477,12 @@
     "url": "https://www.magnifiscience.org/visit-info/",
     "activity": "Activity",
     "minutes": 120,
-    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "checkedAt": "2026-12-18T04:16:22+05:00",
     "items": [],
     "chargesIncluded": false,
-    "notes": "Daytime visits only. Closed Friday. Confirm holiday hours and pass type. Shows may cost extra.",
+    "notes": "Closed Fridays. The limited pass costs Rs 800 on Mon–Thu and Rs 900 on Sat–Sun. Full passes cost Rs 1,300 and Rs 1,400 respectively. Confirm holiday hours and extras.",
     "contact": "021 38899672",
-    "section": "Visit Info, limited building pass",
+    "section": "Visit Info · entry passes and tours",
     "rates": [
       {
         "name": "Per visitor, ground plus two floors, Mon–Thu",
@@ -549,6 +1491,18 @@
       {
         "name": "Per visitor, ground plus two floors, Sat–Sun",
         "paisa": 90000
+      },
+      {
+        "name": "Full pass per visitor · Mon–Thu",
+        "paisa": 130000
+      },
+      {
+        "name": "Full pass per visitor · Sat–Sun",
+        "paisa": 140000
+      },
+      {
+        "name": "Optional tour for up to 10 · admission separate",
+        "paisa": 250000
       }
     ],
     "exceptions": {
@@ -577,7 +1531,31 @@
         540,
         1020
       ],
-      "2026-12-25": null
+      "2026-12-25": null,
+      "2026-12-26": [
+        600,
+        1170
+      ],
+      "2026-12-27": [
+        600,
+        1170
+      ],
+      "2026-12-28": [
+        540,
+        1020
+      ],
+      "2026-12-29": [
+        540,
+        1020
+      ],
+      "2026-12-30": [
+        540,
+        1020
+      ],
+      "2026-12-31": [
+        540,
+        1020
+      ]
     }
   },
   {
@@ -588,7 +1566,7 @@
     "url": "https://www.sbp.org.pk/museum/",
     "activity": "Activity",
     "minutes": 90,
-    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "checkedAt": "2026-12-18T04:16:22+05:00",
     "items": [
       {
         "name": "Free museum admission",
@@ -658,7 +1636,7 @@
     "notes": "Reserve ahead for groups. Morning visits only in SceneOn. Call to arrange parking. Food is prohibited.",
     "contact": "021 99221011",
     "section": "Opening hours and group FAQ",
-    "addressUrl": "https://archive.sbp.org.pk/Museum/cntus.htm",
+    "addressUrl": "https://archive.sbp.org.pk/Museum/SiteMap.htm",
     "inclusionProof": "Museum FAQ states admission is free without any charges. Excludes transport, parking and souvenirs."
   },
   {
@@ -669,7 +1647,7 @@
     "url": "https://www.cheeseoclock.net/menu",
     "activity": "Dinner",
     "minutes": 45,
-    "checkedAt": "2026-12-17T22:25:21+05:00",
+    "checkedAt": "2026-12-18T04:17:22+05:00",
     "items": [
       {
         "name": "Nashville burger, regular fries and 345 ml drink",
@@ -678,6 +1656,26 @@
           {
             "name": "One Nashville combo at the counter",
             "paisa": 90000
+          }
+        ]
+      },
+      {
+        "name": "Student deal · pan slice and 345 ml drink",
+        "rupees": 450,
+        "lines": [
+          {
+            "name": "Student deal · pan slice and 345 ml drink",
+            "paisa": 45000
+          }
+        ]
+      },
+      {
+        "name": "Student deal · pan slice only",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Student deal · pan slice only",
+            "paisa": 35000
           }
         ]
       }
@@ -689,9 +1687,1772 @@
       780,
       60
     ],
-    "notes": "Cash pickup only. Seating unverified. Taxes included. Confirm the limited-time combo and pickup before you go.",
+    "notes": "Counter pickup. Cash only. No confirmed seating. Tax included. Confirm eligibility for student pricing and availability of time-limited deals.",
     "contact": "0300 9367865",
-    "section": "Value Deals 03, payment terms and Find Us",
+    "section": "Value Deals 03 and Student Deals 01–02",
     "inclusionProof": "Menu specifies a final tax-inclusive price. No extras or delivery. Pay at the counter."
+  },
+  {
+    "id": "kababjees-falcon",
+    "name": "Kababjees · Falcon",
+    "area": "Malir",
+    "address": "Falcon Complex, Malir, Karachi",
+    "url": "https://kababjees.com/Layout-karachi-%28Do-Darya-Millat-Falcon.pdf",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Zinger burger with fries, slaw and soft drink",
+        "rupees": 1189,
+        "lines": [
+          {
+            "name": "Zinger burger with fries and slaw",
+            "paisa": 99900
+          },
+          {
+            "name": "Soft drink",
+            "paisa": 19000
+          }
+        ]
+      },
+      {
+        "name": "Quarter chicken tikka, plain naan and small water",
+        "rupees": 985,
+        "lines": [
+          {
+            "name": "Quarter chicken tikka",
+            "paisa": 79000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Karachi malai boti, garlic naan and fresh lime",
+        "rupees": 2025,
+        "lines": [
+          {
+            "name": "Karachi malai boti",
+            "paisa": 155000
+          },
+          {
+            "name": "Garlic naan",
+            "paisa": 19500
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 28000
+          }
+        ]
+      },
+      {
+        "name": "Chicken burger and soft drink",
+        "rupees": 1189,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 99900
+          },
+          {
+            "name": "Soft drink",
+            "paisa": 19000
+          }
+        ]
+      },
+      {
+        "name": "Chicken malai tikka, plain naan and small water",
+        "rupees": 1045,
+        "lines": [
+          {
+            "name": "Chicken malai tikka",
+            "paisa": 85000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Club sandwich and fresh lime",
+        "rupees": 1770,
+        "lines": [
+          {
+            "name": "Club sandwich",
+            "paisa": 149000
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 28000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Alfredo and small water",
+        "rupees": 1790,
+        "lines": [
+          {
+            "name": "Chicken Alfredo",
+            "paisa": 169000
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Beef bihari boti, chapatti and small water",
+        "rupees": 1790,
+        "lines": [
+          {
+            "name": "Beef bihari boti",
+            "paisa": 160000
+          },
+          {
+            "name": "Chapatti",
+            "paisa": 9000
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      1020,
+      60
+    ],
+    "notes": "Confirm directions and entry to Falcon Complex before travel. The restaurant shares the Do Darya menu. Check mandatory charges.",
+    "contact": "021 111 666 111",
+    "venueUrl": "https://kababjees.com/",
+    "addressUrl": "https://kababjees.com/images/karachi-buffet-menu.pdf",
+    "section": "PDF pages 4, 8, 11, 12"
+  },
+  {
+    "id": "coffee-bahadurabad",
+    "name": "Coffee Wagera · Bahadurabad",
+    "area": "Bahadurabad",
+    "address": "Shop 1, Saima Arcade, Plot 15, Bihar Muslim Society, Sharfabad, Karachi",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      510,
+      30
+    ],
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees.",
+    "contact": "021 37121418",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
+  },
+  {
+    "id": "coffee-maskan",
+    "name": "Coffee Wagera · Maskan",
+    "area": "Gulshan-e-Iqbal",
+    "address": "Shop 1, ground floor, Regency Apartment, Block 4, Gulshan-e-Iqbal, Karachi",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      510,
+      30
+    ],
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees.",
+    "contact": "021 37451097",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
+  },
+  {
+    "id": "coffee-habitt",
+    "name": "Coffee Wagera · Habitt City",
+    "area": "Tipu Sultan",
+    "address": "Mezzanine above Fryit, Habitt City, Tipu Sultan Road, Karachi",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      510,
+      1410
+    ],
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees.",
+    "contact": "0327 8285371",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
+  },
+  {
+    "id": "coffee-midway",
+    "name": "Coffee Wagera · Midway",
+    "area": "Bahria Town",
+    "address": "Plot B-96, Hallmark Trade Tower 2, Midway Commercial B, Bahria Town, Karachi",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      570,
+      90
+    ],
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees.",
+    "contact": "0300 0711013",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
+  },
+  {
+    "id": "coffee-nazimabad",
+    "name": "Coffee Wagera · North Nazimabad",
+    "area": "North Nazimabad",
+    "address": "Shop 7, Block H, KDA Scheme 2, Five Star Food Street, North Nazimabad, Karachi",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      510,
+      180
+    ],
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees.",
+    "contact": "0335 5226322",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
+  },
+  {
+    "id": "coffee-jinnah",
+    "name": "Coffee Wagera · Jinnah Avenue",
+    "area": "Bahria Town",
+    "address": "Shop 6, Mall One, opposite Bahria General Hospital, Bahria Town, Karachi",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      720,
+      120
+    ],
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees.",
+    "contact": "0343 2933250",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
+  },
+  {
+    "id": "coffee-lucky",
+    "name": "Coffee Wagera · LuckyOne kiosk",
+    "area": "Rashid Minhas",
+    "address": "Food Court, LuckyOne Mall, LA-2/B, Block 21, Main Rashid Minhas Road, Karachi",
+    "url": "https://coffeewagera.com/wp-content/uploads/2026/11/Front-CMYK_Menu.pdf",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Black coffee",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Iced black coffee · regular",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Iced black coffee · regular",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Classic cold coffee · regular",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Classic cold coffee · regular",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Caramel iced latte · regular",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Caramel iced latte · regular",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Karak chai",
+        "rupees": 180,
+        "lines": [
+          {
+            "name": "Karak chai",
+            "paisa": 18000
+          }
+        ]
+      },
+      {
+        "name": "Macchiato",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Macchiato",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and walnut brownie",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Walnut brownie",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Espresso and plain croissant",
+        "rupees": 840,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 35000
+          },
+          {
+            "name": "Plain croissant",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Black coffee and chicken wrap",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Black coffee",
+            "paisa": 40000
+          },
+          {
+            "name": "Chicken wrap",
+            "paisa": 79000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      480,
+      60
+    ],
+    "notes": "Brand menu lists 8% GST on card and 15% on cash. Confirm local prices, tax treatment and any fees.",
+    "contact": "0313 2633247",
+    "venueUrl": "https://coffeewagera.com/locations/",
+    "section": "Menu PDF pages 1 and 2 · drinks, savouries and desserts",
+    "taxBps": {
+      "card": 800,
+      "cash": 1500
+    }
+  },
+  {
+    "id": "xanders-kda",
+    "name": "Xander’s · KDA",
+    "area": "PECHS",
+    "address": "Tipu Sultan Road, Memon Co-operative Housing Society, Jinnah Housing Society, PECHS, Karachi",
+    "url": "https://xanders.pk/category/SPECIALS-MENU",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-18T04:17:22+05:00",
+    "items": [
+      {
+        "name": "Burrito wrap bowl · online",
+        "rupees": 1510,
+        "lines": [
+          {
+            "name": "Burrito wrap bowl · online",
+            "paisa": 151000
+          }
+        ]
+      },
+      {
+        "name": "Lemon chicken fettuccine · online",
+        "rupees": 1840,
+        "lines": [
+          {
+            "name": "Lemon chicken fettuccine · online",
+            "paisa": 184000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      480,
+      1440
+    ],
+    "notes": "Online specials are brand-level examples. Confirm selection, price and charges at this branch. Open until 1 am Friday and Saturday.",
+    "contact": "021 111 926 337",
+    "venueUrl": "https://home.xanders.pk/location.php",
+    "section": "Online specials · brand prices only"
+  },
+  {
+    "id": "bbq-highway",
+    "name": "Bar.B.Q Tonight · Highway",
+    "area": "Gadap Town",
+    "address": "M9 near Karachi Toll Plaza, Gadap Town, Karachi",
+    "url": "https://www.barbq-tonight.com/menu/highway1.webp",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-18T04:17:58+05:00",
+    "items": [
+      {
+        "name": "Royal chicken Kabuli pulao",
+        "rupees": 1400,
+        "lines": [
+          {
+            "name": "Royal chicken Kabuli pulao",
+            "paisa": 140000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Chelo Joojeh with rice",
+        "rupees": 1800,
+        "lines": [
+          {
+            "name": "Chicken Chelo Joojeh with rice",
+            "paisa": 180000
+          }
+        ]
+      },
+      {
+        "name": "Chicken tikka and fries",
+        "rupees": 1000,
+        "lines": [
+          {
+            "name": "Chicken tikka",
+            "paisa": 60000
+          },
+          {
+            "name": "Fries",
+            "paisa": 40000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Sales tax extra. Verify the final bill, seating and times with this branch.",
+    "contact": "0326 8317347",
+    "venueUrl": "https://www.barbq-tonight.com/branches",
+    "hoursUrl": "https://www.barbq-tonight.com/",
+    "hours": [
+      1080,
+      1440
+    ],
+    "menuUrl": "https://www.barbq-tonight.com/menu",
+    "section": "Branch menu · first image"
+  },
+  {
+    "id": "bbq-malir",
+    "name": "Bar.B.Q Tonight · Malir Cantt",
+    "area": "Malir",
+    "address": "Askari shop 1, Mess 1, Zahidan Line, Malir Cantt, Karachi",
+    "url": "https://www.barbq-tonight.com/menu/malir1.webp",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-18T04:17:58+05:00",
+    "items": [
+      {
+        "name": "Royal chicken Kabuli pulao",
+        "rupees": 1150,
+        "lines": [
+          {
+            "name": "Royal chicken Kabuli pulao",
+            "paisa": 115000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Chelo Joojeh with rice",
+        "rupees": 1600,
+        "lines": [
+          {
+            "name": "Chicken Chelo Joojeh with rice",
+            "paisa": 160000
+          }
+        ]
+      },
+      {
+        "name": "Chicken shashlik with rice",
+        "rupees": 1550,
+        "lines": [
+          {
+            "name": "Chicken shashlik with rice",
+            "paisa": 155000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Confirm access to Malir Cantt and any tax or service charges.",
+    "contact": "021 34903594",
+    "venueUrl": "https://www.barbq-tonight.com/branches",
+    "hoursUrl": "https://www.barbq-tonight.com/",
+    "hours": [
+      1080,
+      1440
+    ],
+    "menuUrl": "https://www.barbq-tonight.com/menu",
+    "section": "Branch menu · first image"
+  },
+  {
+    "id": "bbq-luckyone",
+    "name": "Bar.B.Q Tonight · Lucky One Mall",
+    "area": "Rashid Minhas",
+    "address": "Lucky One Mall, PS-I, Main Rashid Minhas Road, Block 21, opposite UBL Sports Complex, FB Area, Karachi",
+    "url": "https://www.barbq-tonight.com/menu/luckyone1.webp",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-18T04:17:58+05:00",
+    "items": [
+      {
+        "name": "Chicken tikka, plain naan and small water",
+        "rupees": 770,
+        "lines": [
+          {
+            "name": "Chicken tikka",
+            "paisa": 60000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 7000
+          },
+          {
+            "name": "Small water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Chicken boti, garlic naan and lime",
+        "rupees": 1510,
+        "lines": [
+          {
+            "name": "Chicken boti",
+            "paisa": 120000
+          },
+          {
+            "name": "Garlic naan",
+            "paisa": 11000
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 20000
+          }
+        ]
+      },
+      {
+        "name": "Beef seekh kabab, whole wheat naan and canned drink",
+        "rupees": 1855,
+        "lines": [
+          {
+            "name": "Beef seekh kabab",
+            "paisa": 160000
+          },
+          {
+            "name": "Whole wheat naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Canned drink",
+            "paisa": 16000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Sales tax extra. Verify the final bill, seating and times with this branch.",
+    "contact": "021 37181210",
+    "venueUrl": "https://www.barbq-tonight.com/branches",
+    "hoursUrl": "https://www.barbq-tonight.com/",
+    "hours": [
+      720,
+      1440
+    ],
+    "menuUrl": "https://www.barbq-tonight.com/menu",
+    "section": "Branch menu · first image"
+  },
+  {
+    "id": "nueplex-askari",
+    "name": "Nueplex Cinemas · Askari 4",
+    "area": "Askari 4",
+    "address": "Rashid Minhas Road, Askari 4, Karachi",
+    "url": "https://www.nueplex.com/contact.html",
+    "activity": "Activity",
+    "minutes": 150,
+    "checkedAt": "2026-12-18T04:16:22+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "notes": "Choose a screening first. Listed glasses are extras. Confirm show time, duration and ticket price.",
+    "contact": "021 111 683 683",
+    "venueUrl": "https://www.nueplex.com/termsandconditions.html",
+    "rates": [
+      {
+        "name": "3D glasses only · standard",
+        "paisa": 45000
+      },
+      {
+        "name": "3D glasses only · clip-on",
+        "paisa": 55000
+      }
+    ],
+    "section": "Terms and conditions · 3D glasses"
+  },
+  {
+    "id": "zaib-gaming",
+    "name": "Zaib Gaming Zone",
+    "area": "Clifton",
+    "address": "Shop F-55, 1st floor, Samwood Shopping Mall, Block 2, Clifton, Karachi",
+    "url": "https://www.zaibgaming.com/rates",
+    "activity": "Gaming",
+    "minutes": 60,
+    "items": [
+      {
+        "name": "PS4 · one controller for one hour",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "PS4 · one controller for one hour",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "PS5 · one controller for one hour",
+        "rupees": 450,
+        "lines": [
+          {
+            "name": "PS5 · one controller for one hour",
+            "paisa": 45000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "contact": "0347 9666466",
+    "section": "Rate list · controllers per hour",
+    "notes": "Prices assume a separate console per player. Sharing one PS5 with three controllers costs Rs 750 per hour for the console. Confirm game-specific packages, advance and charges.",
+    "hours": [
+      0,
+      1440
+    ],
+    "rates": [
+      {
+        "name": "PS4 · 2 controllers, per console per hour",
+        "paisa": 50000
+      },
+      {
+        "name": "PS4 · 3 controllers, per console per hour",
+        "paisa": 55000
+      },
+      {
+        "name": "PS4 · 4 controllers, per console per hour",
+        "paisa": 60000
+      },
+      {
+        "name": "PS5 · 2 controllers, per console per hour",
+        "paisa": 65000
+      },
+      {
+        "name": "PS5 · 3 controllers, per console per hour",
+        "paisa": 75000
+      },
+      {
+        "name": "PS5 · 4 controllers, per console per hour",
+        "paisa": 85000
+      }
+    ],
+    "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "arcadium",
+    "name": "Arcadium by ViderGG",
+    "area": "Gulshan-e-Iqbal",
+    "address": "Office 1, mezzanine, Farhan Tower, Block 10-A, Gulshan-e-Iqbal, Karachi",
+    "url": "https://arcadium.pk/pricing/",
+    "activity": "Gaming",
+    "minutes": 60,
+    "items": [
+      {
+        "name": "PS5 · one controller for one hour",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "PS5 · one controller for one hour",
+            "paisa": 40000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "contact": "0335 9557043",
+    "section": "PS5 hourly rates and location FAQ",
+    "notes": "One console per player. The venue advertises included equipment. Ask about taxes and room availability. Four controllers together cost Rs 1,000 per hour per console.",
+    "hours": [
+      0,
+      1440
+    ],
+    "rates": [
+      {
+        "name": "Standard room · one hour",
+        "paisa": 30000
+      },
+      {
+        "name": "Premium room · one hour",
+        "paisa": 42000
+      },
+      {
+        "name": "PS5 · two controllers, per console per hour",
+        "paisa": 70000
+      },
+      {
+        "name": "PS5 · four controllers, per console per hour",
+        "paisa": 100000
+      }
+    ],
+    "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "man-cave",
+    "name": "Man Cave Gaming Club",
+    "area": "Bahadurabad",
+    "address": "Shop 6, Ayesha Residency, Plot 119, Alamgir Road, Bahadurabad, Karachi",
+    "url": "https://mancaveclub.pk/rates/",
+    "activity": "Gaming",
+    "minutes": 60,
+    "items": [
+      {
+        "name": "Gaming PC · one hour, standard rate",
+        "rupees": 230,
+        "lines": [
+          {
+            "name": "Gaming PC · one hour, standard rate",
+            "paisa": 23000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "contact": "0309 9811707",
+    "section": "Rates · gaming PC and PS5 rooms",
+    "notes": "Standard price for one PC each. Ask about half-price hours from 6 am to 6 pm and charges. Cash or online payment only. Online bookings require a 20% advance.",
+    "venueUrl": "https://mancaveclub.pk/",
+    "hours": [
+      0,
+      1440
+    ],
+    "rates": [
+      {
+        "name": "PS5 lobby · two controllers, per console per hour",
+        "paisa": 70000
+      },
+      {
+        "name": "PS5 private room · two controllers, per console per hour",
+        "paisa": 90000
+      }
+    ],
+    "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "rush-duckpin",
+    "name": "RUSH Arcade · Duckpin",
+    "area": "DHA",
+    "address": "69-C, Lane 4, Al Murtaza Commercial, Phase 8, DHA, Karachi",
+    "url": "https://rusharcade.pk/games/",
+    "activity": "Bowling",
+    "minutes": 60,
+    "items": [],
+    "chargesIncluded": false,
+    "contact": "021 111 393 377",
+    "section": "Duckpin bowling and FAQ",
+    "notes": "Four lanes of up to four players each. Ask for the one-hour rate per lane. Five players need two lanes. Advance booking requires full payment. Ages 12+ with supervision at 12–14.",
+    "venueUrl": "https://rusharcade.pk/faq/",
+    "offersUrl": "https://rusharcade.pk/bank-discounts/",
+    "hours": [
+      720,
+      60
+    ],
+    "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "tdf-ghar",
+    "name": "TDF Ghar",
+    "area": "Jamshed Quarters",
+    "address": "TDF Ghar, Jamshed Quarters, Karachi",
+    "url": "https://www.dawoodfoundation.org/tdf-ghar",
+    "activity": "Activity",
+    "minutes": 60,
+    "items": [
+      {
+        "name": "Heritage house admission · one visitor",
+        "rupees": 150,
+        "lines": [
+          {
+            "name": "Heritage house admission · one visitor",
+            "paisa": 15000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "contact": "0301 8447051",
+    "section": "Plan Your Visit · entry fee",
+    "notes": "Closed Mondays. Entry only. Confirm the date, final charge and any paid programmes. Larger groups of 10 or more face separate reservation and food rules.",
+    "exceptions": {
+      "2026-12-18": [
+        840,
+        1320
+      ],
+      "2026-12-19": [
+        840,
+        1320
+      ],
+      "2026-12-20": [
+        840,
+        1320
+      ],
+      "2026-12-21": null,
+      "2026-12-22": [
+        840,
+        1320
+      ],
+      "2026-12-23": [
+        840,
+        1320
+      ],
+      "2026-12-24": [
+        840,
+        1320
+      ],
+      "2026-12-25": null,
+      "2026-12-26": [
+        840,
+        1320
+      ],
+      "2026-12-27": [
+        840,
+        1320
+      ],
+      "2026-12-28": null,
+      "2026-12-29": [
+        840,
+        1320
+      ],
+      "2026-12-30": [
+        840,
+        1320
+      ],
+      "2026-12-31": [
+        840,
+        1320
+      ]
+    },
+    "termsUrl": "https://www.dawoodfoundation.org/doc/terms-and-conditions-for-tdf-ghar-entry.pdf",
+    "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "mohatta-palace",
+    "name": "Mohatta Palace Museum",
+    "area": "Clifton",
+    "address": "7 Hatim Alvi Road, Block 5, Old Clifton, Karachi",
+    "url": "https://mohattapalacemuseum.com/Visite%20the%20Museum.html",
+    "activity": "Activity",
+    "minutes": 90,
+    "items": [],
+    "chargesIncluded": false,
+    "contact": "021 35837669",
+    "section": "Admission and Opening Hours",
+    "notes": "Older visitor information lists Rs 30 for adults. The current museum home page does not confirm this rate. Check before visiting. Closed Mondays.",
+    "exceptions": {
+      "2026-12-18": [
+        660,
+        1080
+      ],
+      "2026-12-19": [
+        660,
+        1080
+      ],
+      "2026-12-20": [
+        660,
+        1080
+      ],
+      "2026-12-21": null,
+      "2026-12-22": [
+        660,
+        1080
+      ],
+      "2026-12-23": [
+        660,
+        1080
+      ],
+      "2026-12-24": [
+        660,
+        1080
+      ],
+      "2026-12-25": null,
+      "2026-12-26": [
+        660,
+        1080
+      ],
+      "2026-12-27": [
+        660,
+        1080
+      ],
+      "2026-12-28": null,
+      "2026-12-29": [
+        660,
+        1080
+      ],
+      "2026-12-30": [
+        660,
+        1080
+      ],
+      "2026-12-31": [
+        660,
+        1080
+      ]
+    },
+    "venueUrl": "https://mohattapalacemuseum.org/",
+    "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "first-karting",
+    "name": "First Karting Centre",
+    "area": "Super Highway",
+    "address": "Behind Baqai Medical University, Toll Plaza, Super Highway, Karachi",
+    "url": "https://www.firstkartingcentre.com/pricing.html",
+    "activity": "Activity",
+    "minutes": 30,
+    "items": [],
+    "chargesIncluded": false,
+    "contact": "0333 3941405",
+    "section": "Pricing · day and night",
+    "notes": "A 30-minute session is listed at Rs 3,000 by day and Rs 3,200 after sunset. The tariff page is dated only by its search snapshot. Call to confirm rates, equipment, age rules and timing.",
+    "hours": [
+      660,
+      1260
+    ],
+    "rates": [
+      {
+        "name": "Day · 10 minutes per session",
+        "paisa": 100000
+      },
+      {
+        "name": "Night · 10 minutes per session",
+        "paisa": 120000
+      },
+      {
+        "name": "Day · 30 minutes per session",
+        "paisa": 300000
+      },
+      {
+        "name": "Night · 30 minutes per session",
+        "paisa": 320000
+      },
+      {
+        "name": "Day · 60 minutes per session",
+        "paisa": 500000
+      },
+      {
+        "name": "Night · 60 minutes per session",
+        "paisa": 540000
+      }
+    ],
+    "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "chunky-seaview",
+    "name": "Chunky Monkey · Sea View",
+    "area": "DHA",
+    "address": "B-1, Khayban-e-Sahil, Seaview Road, DHA, Karachi",
+    "url": "https://chunkymonkey.com.pk/contact-us/",
+    "activity": "Activity",
+    "minutes": 60,
+    "items": [],
+    "chargesIncluded": false,
+    "contact": "021 35248116",
+    "section": "Our Locations · Karachi",
+    "notes": "Ask this branch for ride fees, entry terms and any height restrictions. The one-hour visit is a planning allowance.",
+    "hours": [
+      960,
+      1440
+    ],
+    "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "chunky-phase4",
+    "name": "Chunky Monkey · Phase 4",
+    "area": "DHA",
+    "address": "Adjacent to Nisar Shaheed Park, Phase 4, DHA, Karachi",
+    "url": "https://chunkymonkey.com.pk/contact-us/",
+    "activity": "Activity",
+    "minutes": 60,
+    "items": [],
+    "chargesIncluded": false,
+    "contact": "021 35899583",
+    "section": "Our Locations · Karachi",
+    "notes": "Ask this branch for ride fees, entry terms and any height restrictions. The one-hour visit is a planning allowance.",
+    "hours": [
+      960,
+      1440
+    ],
+    "checkedAt": "2026-12-18T04:16:22+05:00"
   }
 ]

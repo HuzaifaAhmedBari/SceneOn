@@ -62,6 +62,64 @@ try {
 	await click(p, "save");
 	await cost(p, "2,050");
 	await snap(p, "submission");
+	const demoShares = await p
+		.getByTestId("example-split")
+		.locator(".share-row strong")
+		.allTextContents();
+	assert.deepEqual(demoShares.sort(), [
+		"Rs 1,450",
+		"Rs 1,450",
+		"Rs 2,050",
+		"Rs 2,050",
+		"Rs 2,050",
+	]);
+	const split = await open(390, 844);
+	await split.goto(url + "/split");
+	const receipt = split.getByTestId("receipt");
+	await receipt.filter({ hasText: "6,695" }).waitFor();
+	assert.deepEqual(
+		await receipt.locator(".share-row strong").allTextContents(),
+		["Rs 1,189", "Rs 1,189", "Rs 1,439", "Rs 1,439", "Rs 1,439"],
+	);
+	await snap(split, "split");
+	const seat5 = split
+		.getByTestId("entry-1")
+		.getByRole("button", { name: "Friend 5" });
+	await seat5.click();
+	await receipt.filter({ hasText: "6,595" }).waitFor();
+	assert.match(await receipt.innerText(), /1,514/);
+	await seat5.click();
+	const bills = split.getByLabel("Final bill for this stop");
+	await bills.first().fill("7250");
+	await bills.last().fill("1800");
+	await receipt.filter({ hasText: "9,050" }).waitFor();
+	assert.deepEqual(
+		(await receipt.locator(".share-row strong").allTextContents()).sort(),
+		demoShares,
+	);
+	await receipt.getByText("Copy split").click();
+	assert.match(await clip(split), /Bill total · Rs 9,050/);
+	await seat5.click();
+	assert.equal(await bills.last().inputValue(), "");
+	await split.setViewportSize({ width: 320, height: 690 });
+	await snap(split, "split-small");
+	await split.goto(url + "/venues");
+	await split.getByRole("searchbox").fill("Do Darya");
+	const place = split
+		.locator(".place-card")
+		.filter({ hasText: "Kababjees" })
+		.first();
+	await place.locator("summary").first().click();
+	await place.getByLabel("Listed order").selectOption("1");
+	await snap(split, "search");
+	await place.getByText("Split bill").click();
+	await receipt.filter({ hasText: "4,925" }).waitFor();
+	await split.getByText("Start blank").click();
+	await bills.first().fill("123.42");
+	assert.deepEqual(
+		await receipt.locator(".share-row strong").allTextContents(),
+		["Rs 24.69", "Rs 24.69", "Rs 24.68", "Rs 24.68", "Rs 24.68"],
+	);
 	await p.screenshot({
 		path: ".tmp/train.png",
 		clip: { x: 0, y: 0, width: 1440, height: 900 },
@@ -140,7 +198,9 @@ try {
 	await quotes.goto(url);
 	await click(quotes, "create");
 	await quotes.getByText("Choose a branch or add a quote").click();
-	const branch = quotes.locator('select:has(option[value="kababjees-do-darya"])').first();
+	const branch = quotes
+		.locator('select:has(option[value="kababjees-do-darya"])')
+		.first();
 	await branch.selectOption("kababjees-do-darya");
 	await click(quotes, "create-submit");
 	await quotes.getByText("Add my private reply").click();
@@ -151,21 +211,26 @@ try {
 		await click(quotes, "save");
 		const gaming = quotes.getByTestId("quote-Gaming");
 		await gaming.getByLabel("All-in price").fill("700");
-		await gaming.getByLabel("Opens").fill("16:00");
-		await gaming.getByLabel("Closes").fill("23:45");
+		if (await gaming.getByLabel("Opens").isVisible()) {
+			await gaming.getByLabel("Opens").fill("16:00");
+			await gaming.getByLabel("Closes").fill("23:45");
+		}
 		await gaming.getByRole("checkbox").check();
 		await gaming.getByRole("button").click();
 		const partial = quotes.getByTestId("partial-price");
-		await partial.filter({hasText:"Rs 700 all-in quote"}).waitFor();
-		assert.match(await partial.innerText(), /Dinner · Rs 1,189 listed, charges unconfirmed/);
+		await partial.filter({ hasText: "Rs 700 all-in quote" }).waitFor();
+		assert.match(
+			await partial.innerText(),
+			/Dinner · Rs 1,189 listed, charges unconfirmed/,
+		);
 		await snap(quotes, "partial-quote");
 		const dinner = quotes.getByTestId("quote-Dinner");
-		await dinner.getByLabel("All-in price").fill("1200");
+		await dinner.getByLabel("All-in price").fill("1200.19");
 		await dinner.getByRole("checkbox").check();
 		await dinner.getByRole("button").click();
-		await cost(quotes, "1,900");
+		await cost(quotes, "1,900.19");
 		await quotes.reload();
-		await cost(quotes, "1,900");
+		await cost(quotes, "1,900.19");
 	} finally {
 		await clean(quotes);
 	}
@@ -176,6 +241,7 @@ try {
 		completedAt: new Date().toISOString(),
 		url,
 		checks: [
+			"five shares, menu estimate, attendance, receipt overrides, copy and invalidation",
 			"desktop, mobile and 320px overflow",
 			"private demo, offer cap, attendance, payer withdrawal, approval",
 			"sanitized summary, personal ICS UTC and reset",

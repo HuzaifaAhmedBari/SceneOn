@@ -104,7 +104,7 @@ test("authenticated seats, private projection, revocation, retry, stale consent,
 	const checked = await host("read", id);
 	assert.doesNotMatch(
 		JSON.stringify(checked),
-		/1763|hidden-area|private-bank|private-tier|shares|payer|budget|windows/,
+		/1763|hidden-area|private-bank|private-tier|shares|exampleSplit|payer|budget|windows/,
 	);
 	assert.equal(checked.names.length, 1);
 	await c("save", id, state.rev, { ...answer("C"), id: "other" }, 400);
@@ -117,6 +117,8 @@ test("authenticated seats, private projection, revocation, retry, stale consent,
 	assert.equal(state.locked, undefined);
 	state = await c("approve", id, state.rev, approve);
 	assert.equal(state.locked.total, 360000);
+	assert.equal(state.plans[0].exampleSplit, undefined);
+	assert.equal(state.locked.exampleSplit, undefined);
 	state = await host("setup", id, state.rev, { ...setup, quoteRupees: 1250 });
 	assert.equal(state.locked.total, 360000);
 	assert.equal(state.plans[0].total, 375000);
@@ -143,6 +145,19 @@ test("demo isolation and real server recomputation", async () => {
 	assert.equal(p.plans[0].mine.total, 205000);
 	assert.equal(p.plans[0].stops[1].count, 3);
 	assert.equal((await a("approve", g.id, p.rev, approve)).locked.total, 905000);
+	const prev = await a("read", g.id);
+	const changed = await a("save", g.id, prev.rev, {
+		...answer("Judge", 2600),
+		windows: [{ date, start: 1080, end: 1410 }],
+		interests: { Dinner: "yes", Gaming: "skip" },
+	});
+	assert.equal(changed.locked.total, 905000);
+	assert.equal(changed.plans[0].mine.total, 145000);
+	assert.equal(changed.plans[0].total, 845000);
+	assert.equal(
+		(await a("approve", g.id, changed.rev, approve)).locked.total,
+		845000,
+	);
 	assert.equal((await b("read", h.id)).names.length, 4);
 });
 test("reject cross-origin writes, sensitive strings and malformed inputs", async () => {

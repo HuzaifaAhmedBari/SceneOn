@@ -10,6 +10,7 @@ import {
 	MapPin,
 } from "lucide-react";
 import type { Activity, Reply, Venue } from "../core/types.ts";
+import { MenuLines } from "./prices.tsx";
 import {
 	activities,
 	day,
@@ -86,11 +87,13 @@ export function SetupForm({
 	venues,
 	existing,
 	initial,
+	order,
 }: {
 	act: Act;
 	venues: Venue[];
 	existing?: Setup;
 	initial?: Venue;
+	order?: number;
 }) {
 	const [s, set] = useState<Setup>(
 		existing || {
@@ -99,6 +102,7 @@ export function SetupForm({
 			optional: initial ? [] : ["Gaming"],
 			start: initial?.id === "sbp-museum" ? 600 : 1140,
 			branchId: initial?.id,
+			itemIndex: initial?.items.length ? order : undefined,
 			dates: [saturday()],
 		},
 	);
@@ -337,7 +341,12 @@ export function SetupForm({
 								Listed choice
 								<select
 									value={s.itemIndex || 0}
-									onChange={(e) => update({ itemIndex: +e.target.value })}
+									onChange={(e) =>
+										update({
+											itemIndex: +e.target.value,
+											quoteRupees: undefined,
+										})
+									}
 								>
 									{branch.items.map((i, n) => (
 										<option key={i.name} value={n}>
@@ -347,12 +356,20 @@ export function SetupForm({
 								</select>
 							</label>
 						)}
+						{branch.items.length > 0 && (
+							<MenuLines
+								v={branch}
+								index={s.itemIndex ?? 0}
+								count={s.expected}
+							/>
+						)}
 						<label>
 							Confirmed all-in quote per person (Rs)
 							<input
 								type="number"
 								min="1"
 								max="100000"
+								step="0.01"
 								placeholder="Only if confirmed with the venue"
 								value={s.quoteRupees || ""}
 								onChange={(e) =>
@@ -432,6 +449,7 @@ export function SetupForm({
 										type="number"
 										min="1"
 										max="100000"
+										step="0.01"
 										value={q.quoteRupees || ""}
 										onChange={(e) =>
 											addQuote(a, { ...q, quoteRupees: +e.target.value })
