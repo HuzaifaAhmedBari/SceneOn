@@ -135,6 +135,40 @@ try {
 	await host.reload();
 	await host.getByTestId("count").filter({ hasText: "1 of 5" }).waitFor();
 	await clean(host);
+	// Synthetic amounts in an isolated real-mode group. Never promote to venue data.
+	const quotes = await open(360, 740);
+	await quotes.goto(url);
+	await click(quotes, "create");
+	await quotes.getByText("Choose a branch or add a quote").click();
+	const branch = quotes.locator('select:has(option[value="kababjees-do-darya"])').first();
+	await branch.selectOption("kababjees-do-darya");
+	await click(quotes, "create-submit");
+	await quotes.getByText("Add my private reply").click();
+	try {
+		await quotes.getByTestId("name").fill("Test");
+		await quotes.getByText("Anything we must respect?").click();
+		await quotes.getByLabel("Travel buffer between stops").fill("20");
+		await click(quotes, "save");
+		const gaming = quotes.getByTestId("quote-Gaming");
+		await gaming.getByLabel("All-in price").fill("700");
+		await gaming.getByLabel("Opens").fill("16:00");
+		await gaming.getByLabel("Closes").fill("23:45");
+		await gaming.getByRole("checkbox").check();
+		await gaming.getByRole("button").click();
+		const partial = quotes.getByTestId("partial-price");
+		await partial.filter({hasText:"Rs 700 all-in quote"}).waitFor();
+		assert.match(await partial.innerText(), /Dinner · Rs 1,189 listed, charges unconfirmed/);
+		await snap(quotes, "partial-quote");
+		const dinner = quotes.getByTestId("quote-Dinner");
+		await dinner.getByLabel("All-in price").fill("1200");
+		await dinner.getByRole("checkbox").check();
+		await dinner.getByRole("button").click();
+		await cost(quotes, "1,900");
+		await quotes.reload();
+		await cost(quotes, "1,900");
+	} finally {
+		await clean(quotes);
+	}
 	assert.deepEqual(errors, []);
 	const report = {
 		sha,
@@ -146,6 +180,7 @@ try {
 			"private demo, offer cap, attendance, payer withdrawal, approval",
 			"sanitized summary, personal ICS UTC and reset",
 			"two browsers, invitation, offline retry, privacy sentinel and persistence",
+			"partial prices, host-supplied hours, two all-in quotes and recalculation after reload",
 		],
 	};
 	writeFileSync(".tmp/e2e.json", JSON.stringify(report, null, 2));

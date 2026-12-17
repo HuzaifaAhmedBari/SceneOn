@@ -182,7 +182,9 @@ function App() {
 					(next.rev > g.rev || next.version !== g.version)
 				) {
 					group(next);
-					notify("Group updated · " + next.names.length + " replies");
+					notify(
+						`Group updated · ${next.names.length} ${next.names.length === 1 ? "reply" : "replies"}`,
+					);
 				}
 			} catch {
 				if (!cancelled) notify("Sync paused. Trying again…");

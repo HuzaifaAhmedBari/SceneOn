@@ -190,6 +190,87 @@ function MapView({ p, example }: { p: SafePlan; example: boolean }) {
 	);
 }
 type Act = (a: string, v?: unknown) => Promise<void>;
+function QuickQuote({
+	g,
+	stop,
+	act,
+}: {
+	g: State;
+	stop: SafePlan["stops"][number];
+	act: Act;
+}) {
+	const { venue } = stop;
+	const anchor = venue.activity === g.setup.anchor;
+	const submit = (e: React.FormEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		const fields = new FormData(e.currentTarget);
+		const minutes = (field: string) => {
+			const [h, m] = String(fields.get(field)).split(":").map(Number);
+			return h * 60 + m;
+		};
+		const quote = {
+			branchId: venue.id,
+			quoteRupees: Number(fields.get("price")),
+			quoteHours: stop.hoursKnown
+				? anchor
+					? g.setup.quoteHours
+					: undefined
+				: [minutes("opens"), minutes("closes") || 1440],
+		};
+		act(
+			"setup",
+			anchor
+				? { ...g.setup, ...quote }
+				: {
+						...g.setup,
+						additionalQuotes: [...(g.setup.additionalQuotes ?? []), quote],
+					},
+		);
+	};
+	return (
+		<form
+			className="stack line"
+			onSubmit={submit}
+			data-testid={`quote-${venue.activity}`}
+		>
+			<label>
+				All-in price per person (Rs)
+				<input
+					name="price"
+					type="number"
+					inputMode="numeric"
+					min="1"
+					max="100000"
+					required
+					placeholder="Include tax and service"
+				/>
+			</label>
+			{!stop.hoursKnown && (
+				<div className="grid">
+					<label>
+						Opens
+						<input name="opens" type="time" required />
+					</label>
+					<label>
+						Closes
+						<input name="closes" type="time" required />
+					</label>
+				</div>
+			)}
+			<label className="check">
+				<input type="checkbox" required /> I confirmed this with {venue.name}{" "}
+				for {g.setup.dates.length === 1 ? "our date" : "all proposed dates"}.
+			</label>
+			<p>
+				Everyone will see this quote. The plan will update and need fresh
+				approval.
+			</p>
+			<button type="submit" className="primary">
+				Apply {venue.activity.toLowerCase()} quote
+			</button>
+		</form>
+	);
+}
 export function PlanView({
 	g,
 	act,
@@ -238,18 +319,8 @@ export function PlanView({
 		);
 	const mine = p.mine,
 		locked = g.lockedVersion === g.version;
-	const listed = p.stops
-		.filter((s) => s.going)
-		.map(
-			(s) =>
-				s.venue.items[
-					s.venue.id === g.setup.branchId ? (g.setup.itemIndex ?? 0) : 0
-				],
-		);
-	const subtotal =
-		listed.length && listed.every(Boolean)
-			? listed.reduce((n, line) => n + line.rupees, 0)
-			: null;
+	const listing = (v: Venue) =>
+		v.items[v.id === g.setup.branchId ? (g.setup.itemIndex ?? 0) : 0];
 	const summary =
 		(g.demo ? "Simulated group and example offer · " : "") +
 		"SceneOn · " +
@@ -314,14 +385,30 @@ export function PlanView({
 							</h1>
 						)}
 						{mine && mine.total == null && (
-							<p>
-								{subtotal != null
-									? "Listed items · " +
-										money(subtotal * 100) +
-										" before unconfirmed charges. "
-									: ""}
-								Ask the host for an all-in quote.
-							</p>
+							<div data-testid="partial-price">
+								{p.stops.map((s, i) => {
+									if (!s.going) return null;
+									const price = mine.byStop[i];
+									const item = listing(s.venue);
+									return (
+										<p key={s.venue.id}>
+											{s.venue.activity} ·{" "}
+											{price != null
+												? money(price) +
+													(s.source === "group" ? " all-in quote" : "")
+												: item
+													? money(Math.round(item.rupees * 100)) +
+														" listed, charges unconfirmed"
+													: "Price needed"}
+										</p>
+									);
+								})}
+								<p>
+									{g.owner
+										? "Confirm the missing prices below."
+										: "Ask the host for an all-in quote."}
+								</p>
+							</div>
 						)}
 						{mine && mine.total != null && (
 							<div>
@@ -467,7 +554,7 @@ export function PlanView({
 				)}
 				<section className="panel stack">
 					{!p.complete && !g.demo && (
-						<details>
+						<details open={g.owner}>
 							<summary>Confirm costs with the venue</summary>
 							{p.stops
 								.filter((s) => s.total === null)
@@ -477,18 +564,21 @@ export function PlanView({
 										"Hi, can you confirm space at " +
 										v.name +
 										" for " +
-										s.count +
+										(g.names.length < g.setup.expected
+											? "up to " + g.setup.expected + " people"
+											: s.count + (s.count === 1 ? " person" : " people")) +
 										" on " +
 										p.date +
 										" at " +
 										human(s.start) +
 										"? What is the final per-person price for " +
-										(v.items[
-											v.id === g.setup.branchId ? (g.setup.itemIndex ?? 0) : 0
-										]?.name || v.activity) +
+										(listing(v)?.name || v.activity) +
 										" including tax, service and all required charges? Please confirm hours and any card restrictions.";
 									return (
-										<div key={v.id} className="stack">
+										<div key={v.id} className="stack line">
+											<strong>
+												{v.activity} · {v.name}
+											</strong>
 											<p>{question}</p>
 											<button type="button" onClick={() => copy(question)}>
 												Copy question
@@ -496,6 +586,7 @@ export function PlanView({
 											{"contact" in v && typeof v.contact === "string" && (
 												<strong>Contact · {v.contact}</strong>
 											)}
+											{g.owner && <QuickQuote g={g} stop={s} act={act} />}
 										</div>
 									);
 								})}
@@ -567,7 +658,9 @@ export function PlanView({
 							</button>
 							<p>
 								{g.confirmed} of {g.required} approved ·{" "}
-								{g.setup.expected - g.names.length} replies pending
+								{g.setup.expected - g.names.length}{" "}
+								{g.setup.expected - g.names.length === 1 ? "reply" : "replies"}{" "}
+								pending
 							</p>
 						</>
 					)}
@@ -626,11 +719,11 @@ export function PlanView({
 									? "Within listed or supplied hours"
 									: "Check hours"}
 							</p>
-							{s.source === "unknown" && s.venue.items.length > 0 && (
+							{s.source === "unknown" && listing(s.venue) && (
 								<p>
-									Listed subtotal from{" "}
-									{money(Math.min(...s.venue.items.map((a) => a.rupees)) * 100)}{" "}
-									before unconfirmed charges
+									{listing(s.venue).name} ·{" "}
+									{money(Math.round(listing(s.venue).rupees * 100))} before
+									unconfirmed charges
 								</p>
 							)}
 							<details>

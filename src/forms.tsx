@@ -75,6 +75,8 @@ export function parse(text: string, base: Setup) {
 	return {
 		...s,
 		branchId: undefined,
+		itemIndex: undefined,
+		additionalQuotes: undefined,
 		quoteRupees: undefined,
 		quoteHours: undefined,
 	};
