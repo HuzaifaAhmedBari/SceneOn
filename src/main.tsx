@@ -1,0 +1,571 @@
+import { createRoot } from "react-dom/client";
+import { useCallback, useState, useEffect, useRef } from "react";
+import {
+	MapPin,
+	LockKeyhole,
+	Users,
+	Play,
+	Copy,
+	MessageCircle,
+	RotateCcw,
+	ReceiptText,
+	CalendarCheck,
+	Gamepad2,
+	Utensils,
+	Check,
+	Link2,
+	Share2,
+} from "lucide-react";
+import "@fontsource-variable/dm-sans/index.css";
+import "@fontsource-variable/bricolage-grotesque/index.css";
+import "./style.css";
+import type { Venue } from "../core/types.ts";
+import { type State, activities, dateText } from "./types.ts";
+import { PlanView, VenueInfo, wa } from "./plan.tsx";
+import { SetupForm, ResponseForm } from "./forms.tsx";
+type Screen =
+	| "home"
+	| "start"
+	| "invite"
+	| "answer"
+	| "plan"
+	| "loading"
+	| "venues"
+	| "edit"
+	| "privacy";
+const freshKey = () => crypto.randomUUID().replaceAll("-", "");
+async function request(
+	action: string,
+	id?: string,
+	rev?: number,
+	value: unknown = null,
+	key = freshKey(),
+): Promise<State & { left?: boolean }> {
+	const res = await fetch("/api", {
+		method: "POST",
+		headers: { "Content-Type": "application/json", "X-GroupSync": "1" },
+		body: JSON.stringify({ action, id, rev, value, key }),
+		signal: AbortSignal.timeout(12000),
+	});
+	const body = await res.json();
+	if (!res.ok) throw new Error(body.error || "Could not update. Please retry.");
+	return body;
+}
+function App() {
+	const [screen, setScreen] = useState<Screen>(
+		location.hash || location.pathname === "/demo" ? "loading" : "home",
+	);
+	const [g, group] = useState<State>(),
+		[venues, store] = useState<Venue[]>([]),
+		[initial, pick] = useState<Venue>();
+	const [error, warn] = useState(""),
+		[message, say] = useState(""),
+		[busy, wait] = useState(false),
+		[filter, select] = useState("All");
+	const running = useRef(false),
+		statusTimer = useRef<number>(0);
+	const notify = useCallback((text: string) => {
+		say(text);
+		clearTimeout(statusTimer.current);
+		statusTimer.current = window.setTimeout(() => say(""), 3000);
+	}, []);
+	function go(next: Screen) {
+		setScreen(next);
+		warn("");
+		window.scrollTo(0, 0);
+	}
+	function home() {
+		group(undefined);
+		pick(undefined);
+		history.replaceState(null, "", "/");
+		go("home");
+	}
+	async function copy(text: string) {
+		try {
+			await navigator.clipboard.writeText(text);
+			notify("Copied to clipboard");
+		} catch {
+			window.prompt("Copy this text", text);
+		}
+	}
+	async function act(action: string, value?: unknown, id = g?.id) {
+		if (running.current) return;
+		running.current = true;
+		wait(true);
+		warn("");
+		try {
+			const old = g?.plans[g.chosen]?.mine?.total;
+			const next = await request(action, id, g?.rev, value);
+			if (next.left) {
+				home();
+				return;
+			}
+			group(next);
+			history.replaceState(null, "", "/#plan/" + next.id);
+			if (
+				["demo", "join", "read", "create", "setup", "save"].includes(action)
+			) {
+				go(
+					action === "create"
+						? "invite"
+						: next.reply
+							? "plan"
+							: next.owner && !next.demo
+								? "invite"
+								: "answer",
+				);
+			}
+			const cost = next.plans[next.chosen]?.mine?.total;
+			if (old != null && cost != null && old !== cost)
+				notify(
+					"Your estimate " +
+						(cost < old ? "fell" : "rose") +
+						" by Rs " +
+						(Math.abs(cost - old) / 100).toLocaleString("en-US"),
+				);
+			if (action === "rotate") notify("Old invite revoked");
+			if (action === "approve")
+				notify(
+					next.lockedVersion === next.version
+						? "Plan agreed"
+						: "Approval saved",
+				);
+		} catch (err) {
+			warn(
+				err instanceof Error && err.name === "Error"
+					? err.message
+					: "Connection interrupted. Your edits are still here. Please retry.",
+			);
+			if (!g && !id) setScreen("home");
+		} finally {
+			wait(false);
+			running.current = false;
+		}
+	}
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Consume the initial invitation only once, before rewriting its fragment.
+	useEffect(() => {
+		fetch("/api/catalogue")
+			.then((r) => r.json())
+			.then((r) => store(r.venues))
+			.catch(() => warn("Catalogue unavailable. Refresh to retry."));
+		const [kind, id, code] = location.hash.slice(1).split("/");
+		if (location.pathname === "/demo") act("demo");
+		else if (kind === "join" && code && id) act("join", code, id);
+		else if (kind === "plan" && id) act("read", null, id);
+		else if (kind) home();
+	}, []);
+	useEffect(() => {
+		if (!g || g.demo) return;
+		let cancelled = false;
+		const poll = async () => {
+			if (running.current || document.hidden) return;
+			try {
+				const next = await request("read", g.id);
+				if (!cancelled && !running.current && next.rev > g.rev) {
+					group(next);
+					notify("Group updated · " + next.names.length + " replies");
+				}
+			} catch {
+				if (!cancelled) notify("Sync paused. Trying again…");
+			}
+		};
+		const timer = setInterval(poll, 3500);
+		window.addEventListener("online", poll);
+		return () => {
+			cancelled = true;
+			clearInterval(timer);
+			window.removeEventListener("online", poll);
+		};
+	}, [g, notify]);
+	const invite = g?.invite
+		? location.origin + "/#join/" + g.id + "/" + g.invite
+		: "";
+	const share =
+		"Join our " +
+		g?.setup.anchor.toLowerCase() +
+		" plan in Karachi. Answer privately on GroupSync. " +
+		invite;
+	function start(v?: Venue) {
+		pick(v);
+		go("start");
+	}
+	return (
+		<>
+			<header>
+				<nav>
+					<button type="button" className="brand" onClick={home}>
+						<img alt="" src="/mark.svg" />
+						GroupSync
+					</button>
+					{g?.demo ? (
+						<button type="button" className="reset" onClick={() => act("demo")}>
+							<RotateCcw />
+							Reset demo
+						</button>
+					) : (
+						<div className="chips">
+							{screen === "home" && (
+								<button
+									type="button"
+									className="text"
+									onClick={() => go("venues")}
+								>
+									<MapPin />
+									Karachi venues
+								</button>
+							)}
+							{screen !== "home" && (
+								<button
+									type="button"
+									className="text"
+									onClick={() =>
+										g && screen !== "invite" && g.owner ? go("invite") : home()
+									}
+								>
+									{g && screen !== "invite" && g.owner ? "Invites" : "Home"}
+								</button>
+							)}
+						</div>
+					)}
+				</nav>
+			</header>
+			{g?.demo && (
+				<div className="example">Simulated group and example offer</div>
+			)}
+			{busy && <div className="progress" />}
+			{message && (
+				<div className="toast" role="status">
+					{message}
+				</div>
+			)}
+			{error && (
+				<div role="alert" className="toast danger">
+					{error}{" "}
+					<button
+						type="button"
+						className="text"
+						aria-label="Dismiss"
+						onClick={() => warn("")}
+					>
+						×
+					</button>
+				</div>
+			)}
+			<main
+				aria-busy={busy}
+				className={
+					screen === "home"
+						? "home"
+						: screen === "plan" || screen === "venues"
+							? "content"
+							: "narrow"
+				}
+			>
+				{screen === "home" && (
+					<>
+						<section className="hero">
+							<div className="pitch">
+								<small>
+									<MapPin /> Karachi · Group planner
+								</small>
+								<h1>
+									Less debating.
+									<br />
+									More <span>hanging out.</span>
+								</h1>
+								<p>
+									One link for everyone’s availability and private budgets. Find
+									a time, pick real spots and see your share before you go.
+								</p>
+								<div className="actions">
+									<button
+										type="button"
+										className="primary"
+										data-testid="create"
+										onClick={() => start()}
+									>
+										<Users />
+										Plan with friends
+									</button>
+									<button
+										type="button"
+										className="secondary"
+										data-testid="demo"
+										onClick={() => act("demo")}
+									>
+										<Play fill="currentColor" />
+										Try a 60-second demo
+									</button>
+								</div>
+								<div className="note">
+									<LockKeyhole /> No sign-in. Your budget stays private.
+								</div>
+							</div>
+							<div className="art">
+								<img
+									className="hero-img"
+									src="/rooftop.webp"
+									alt="Five friends sharing dinner on a Karachi rooftop at sunset"
+								/>
+								<div className="ticket">
+									<div>
+										<small>Example · Your share</small>
+										<strong>Rs 2,050</strong>
+									</div>
+									<div className="parts">
+										<div>
+											<Utensils /> Dinner <b>Rs 1,450</b>
+										</div>
+										<div>
+											<Gamepad2 /> Gaming <b>Rs 600</b>
+										</div>
+									</div>
+									<span className="save">
+										<Check />
+										Rs 500 saved
+									</span>
+								</div>
+							</div>
+						</section>
+						<section className="how">
+							{[
+								[
+									Link2,
+									"Send one invite",
+									"Friends pick times and a budget privately.",
+								],
+								[
+									CalendarCheck,
+									"Find the overlap",
+									"Compare Karachi spots and optional stops.",
+								],
+								[
+									ReceiptText,
+									"Know your share",
+									"See card savings and pay for what you join.",
+								],
+							].map(([Icon, title, copy]) => {
+								const Badge = Icon as typeof Link2;
+								return (
+									<div className="feature" key={String(title)}>
+										<span className="tile">
+											<Badge />
+										</span>
+										<div>
+											<h3>{String(title)}</h3>
+											<p>{String(copy)}</p>
+										</div>
+									</div>
+								);
+							})}
+						</section>
+					</>
+				)}
+				{screen === "loading" && (
+					<section className="panel">
+						<h2>{error ? "Couldn’t open your link" : "Opening your plan…"}</h2>
+						<button type="button" onClick={() => location.reload()}>
+							Retry
+						</button>
+					</section>
+				)}
+				{(screen === "start" || screen === "edit") && (
+					<SetupForm
+						initial={initial}
+						existing={screen === "edit" ? g?.setup : undefined}
+						act={act}
+						venues={venues}
+					/>
+				)}
+				{g && screen === "invite" && (
+					<section className="panel stack">
+						<div>
+							<small>
+								<CalendarCheck />
+								Karachi · {dateText(g.setup.dates[0])}
+							</small>
+							<h1>
+								{g.setup.anchor} for {g.setup.expected}
+							</h1>
+							<p>Send one link. Everyone answers in their own browser.</p>
+						</div>
+						<div className="replies">
+							<strong data-testid="count">
+								{g.names.length} of {g.setup.expected} replies
+							</strong>
+							<div className="dots">
+								{Array.from({ length: g.setup.expected }, (_, i) => (
+									<span key={g.id + String(i + 1)}>
+										{g.names[i]?.slice(0, 1).toUpperCase() || "·"}
+									</span>
+								))}
+							</div>
+							<p>{g.names.join(", ") || "Waiting for the first reply"}</p>
+						</div>
+						<div className="chips">
+							<button
+								type="button"
+								className="primary"
+								data-testid="copy-invite"
+								onClick={() => copy(invite)}
+							>
+								<Copy />
+								Copy invite
+							</button>
+							<a
+								className="button"
+								href={wa(share)}
+								rel="noreferrer"
+								target="_blank"
+							>
+								<MessageCircle />
+								WhatsApp
+							</a>
+							{!!navigator.share && (
+								<button
+									type="button"
+									aria-label="Share invite"
+									onClick={() =>
+										navigator.share({ text: share }).catch(() => {})
+									}
+								>
+									<Share2 />
+								</button>
+							)}
+						</div>
+						<button
+							type="button"
+							className="wide secondary"
+							onClick={() => go(g.reply ? "plan" : "answer")}
+						>
+							{g.reply ? "See my plan" : "Add my private reply"}
+						</button>
+						<p>
+							<LockKeyhole /> Anyone with this link can take an open seat. Share
+							only with your group.
+						</p>
+						<button
+							type="button"
+							className="text"
+							onClick={() => act("rotate")}
+						>
+							Revoke link & create another
+						</button>
+					</section>
+				)}
+				{g && screen === "answer" && <ResponseForm g={g} act={act} />}
+				{g?.reply && screen === "plan" && (
+					<PlanView
+						g={g}
+						act={act}
+						copy={copy}
+						edit={() => go("answer")}
+						correct={() => go("edit")}
+					/>
+				)}
+				{g && !g.demo && (
+					<div className="foot-actions">
+						{g.reply && screen !== "plan" && (
+							<button type="button" className="text" onClick={() => go("plan")}>
+								Return to plan
+							</button>
+						)}
+						<button
+							type="button"
+							className="text"
+							onClick={() => {
+								if (
+									confirm(
+										g.owner
+											? "Delete this plan and all replies for everyone?"
+											: "Leave this plan and delete your reply?",
+									)
+								)
+									act("leave");
+							}}
+						>
+							{g.owner ? "Delete group" : "Leave & delete my reply"}
+						</button>
+					</div>
+				)}
+				{screen === "venues" && (
+					<section className="stack">
+						<div>
+							<small>Independent catalogue</small>
+							<h1>Karachi venues</h1>
+							<p>
+								{venues.length} branches. Listed amounts may exclude taxes and
+								fees. Check with the branch before booking.
+							</p>
+						</div>
+						<div className="chips">
+							{["All", ...activities].map((a) => (
+								<button
+									type="button"
+									key={a}
+									aria-pressed={a === filter}
+									onClick={() => select(a)}
+								>
+									{a}
+								</button>
+							))}
+						</div>
+						<div className="cards">
+							{venues
+								.filter((v) => filter === "All" || v.activity === filter)
+								.map((v) => (
+									<article key={v.id} className="panel stack">
+										<small>
+											{v.activity} · {v.area}
+										</small>
+										<h2>{v.name}</h2>
+										<VenueInfo v={v} />
+										<button type="button" onClick={() => start(v)}>
+											Plan here
+										</button>
+									</article>
+								))}
+						</div>
+					</section>
+				)}
+				{screen === "privacy" && (
+					<section className="panel stack">
+						<h1>Privacy & terms</h1>
+						<p>
+							Your browser cookie identifies your seat. Keep using the same
+							browser. Friends see names, counts, group costs and proposed
+							stops. Your own answers and share are returned only to your
+							browser. Changes in small groups can still suggest who made a
+							choice.
+						</p>
+						<p>
+							We store group replies for up to 65 days and simulated groups for
+							two hours. Expired records are inaccessible and removed on
+							subsequent use. Leave to delete your reply. The organizer can
+							delete the whole plan.
+						</p>
+						<p>
+							Never enter account or card numbers. We don’t book venues, process
+							payments or guarantee a discount. Confirm rates, opening hours,
+							dietary needs and travel directly. Opening directions sends the
+							branch destination to Google Maps. WhatsApp receives only what you
+							choose to share.
+						</p>
+						<button type="button" onClick={home}>
+							Back home
+						</button>
+					</section>
+				)}
+			</main>
+			{!g && (
+				<footer>
+					<span>GroupSync · Karachi</span>
+					<button type="button" className="text" onClick={() => go("privacy")}>
+						Privacy & terms
+					</button>
+				</footer>
+			)}
+		</>
+	);
+}
+createRoot(document.getElementById("root")!).render(<App />);

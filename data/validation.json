@@ -1,0 +1,62 @@
+[
+  {
+    "branch": "kababjees-do-darya",
+    "basket": "Quarter chicken tikka, plain naan and small water",
+    "quantity": 5,
+    "paisa": 492500
+  },
+  {
+    "branch": "kababjees-do-darya",
+    "basket": "Zinger burger with fries, slaw and soft drink",
+    "quantity": 3,
+    "paisa": 356700
+  },
+  {
+    "branch": "kababjees-do-darya",
+    "basket": "Karachi malai boti, garlic naan and fresh lime",
+    "quantity": 4,
+    "paisa": 810000
+  },
+  {
+    "branch": "kababjees-millat",
+    "basket": "Quarter chicken tikka, plain naan and small water",
+    "quantity": 6,
+    "paisa": 591000
+  },
+  {
+    "branch": "kababjees-millat",
+    "basket": "Zinger burger with fries, slaw and soft drink",
+    "quantity": 7,
+    "paisa": 832300
+  },
+  {
+    "branch": "kababjees-millat",
+    "basket": "Karachi malai boti, garlic naan and fresh lime",
+    "quantity": 2,
+    "paisa": 405000
+  },
+  {
+    "branch": "drivehaus",
+    "basket": "Static simulator for 30 minutes",
+    "quantity": 3,
+    "paisa": 450000
+  },
+  {
+    "branch": "drivehaus",
+    "basket": "Motion simulator for 30 minutes",
+    "quantity": 2,
+    "paisa": 400000
+  },
+  {
+    "branch": "lalqila",
+    "basket": "Adult dinner buffet",
+    "quantity": 5,
+    "paisa": 1945000
+  },
+  {
+    "branch": "rangoli",
+    "basket": "Adult dinner buffet with one cold drink",
+    "quantity": 4,
+    "paisa": 1405556
+  }
+]

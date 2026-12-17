@@ -1,0 +1,697 @@
+[
+  {
+    "id": "kababjees-do-darya",
+    "name": "Kababjees · Do Darya",
+    "area": "DHA",
+    "address": "Beach Avenue, Creek Side, Phase 8, DHA, Karachi",
+    "url": "https://kababjees.com/Layout-karachi-%28Do-Darya-Millat-Falcon.pdf",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [
+      {
+        "name": "Zinger burger with fries, slaw and soft drink",
+        "rupees": 1189,
+        "lines": [
+          {
+            "name": "Zinger burger with fries and slaw",
+            "paisa": 99900
+          },
+          {
+            "name": "Soft drink",
+            "paisa": 19000
+          }
+        ]
+      },
+      {
+        "name": "Quarter chicken tikka, plain naan and small water",
+        "rupees": 985,
+        "lines": [
+          {
+            "name": "Quarter chicken tikka",
+            "paisa": 79000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Karachi malai boti, garlic naan and fresh lime",
+        "rupees": 2025,
+        "lines": [
+          {
+            "name": "Karachi malai boti",
+            "paisa": 155000
+          },
+          {
+            "name": "Garlic naan",
+            "paisa": 19500
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 28000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      990,
+      60
+    ],
+    "notes": "Per-person menu subtotals. Confirm tax, service and seating before deciding.",
+    "contact": "021 111 666 111",
+    "venueUrl": "https://kababjees.com/",
+    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/kababjees_restaurant",
+    "section": "PDF pages 4, 8, 11, 12"
+  },
+  {
+    "id": "drivehaus",
+    "name": "DriveHaus",
+    "area": "DHA",
+    "address": "96–98C, Murtaza Commercial Lane 3, Phase 8, DHA, Karachi",
+    "url": "https://drivehaus.pk/",
+    "activity": "Gaming",
+    "minutes": 30,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [
+      {
+        "name": "Static simulator for 30 minutes",
+        "rupees": 1500,
+        "lines": [
+          {
+            "name": "30 min static",
+            "paisa": 150000
+          }
+        ]
+      },
+      {
+        "name": "Motion simulator for 30 minutes",
+        "rupees": 2000,
+        "lines": [
+          {
+            "name": "30 min motion",
+            "paisa": 200000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "One simulator each. The lounge lists 15 static and 3 motion rigs. Confirm the slot and extra charges.",
+    "contact": "https://drivehaus.pk/contact-us/",
+    "section": "Race your way and address footer"
+  },
+  {
+    "id": "xanders-clifton",
+    "name": "Xander’s · E Street",
+    "area": "Clifton",
+    "address": "C32, E Street, Block 4, Clifton, Karachi",
+    "url": "https://home.xanders.pk/location.php",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "hours": [
+      480,
+      1440
+    ],
+    "notes": "Open until 1 am on Friday and Saturday. Ask for the current table menu.",
+    "contact": "021 111 926 337"
+  },
+  {
+    "id": "coffee-boat-basin",
+    "name": "Coffee Wagera · Boat Basin",
+    "area": "Clifton",
+    "address": "Shop SA-9, Sea Breeze Centre, Block 5, Clifton, Karachi",
+    "url": "https://coffeewagera.com/locations/",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "hours": [
+      690,
+      210
+    ],
+    "notes": "Confirm branch prices and the tax for your payment method. Late-night outlet.",
+    "contact": "021 37120813"
+  },
+  {
+    "id": "bbq-boat-basin",
+    "name": "Bar.B.Q Tonight · Boat Basin",
+    "area": "Clifton",
+    "address": "5/1, Boating Basin, Block 5, Clifton, Karachi",
+    "url": "https://www.barbq-tonight.com/branches",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "notes": "Check the branch menu and confirm the bill. Older card discounts conflict with current bank listings.",
+    "contact": "https://www.barbq-tonight.com/",
+    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight"
+  },
+  {
+    "id": "xanders-bukhari",
+    "name": "Xander’s · Bukhari",
+    "area": "DHA",
+    "address": "48-C, Lane 13, Main Khayaban-e-Shujaat, Bukhari Commercial, Phase 6, DHA, Karachi",
+    "url": "https://home.xanders.pk/location.php",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "hours": [
+      480,
+      1440
+    ],
+    "notes": "Open until 1 am on Friday and Saturday. Ask for the current table menu.",
+    "contact": "021 111 926 337"
+  },
+  {
+    "id": "ideas-dolmen",
+    "name": "Ideas Cafe · Dolmen Mall",
+    "area": "Clifton",
+    "address": "Dolmen Mall, Block 4, Clifton, Karachi",
+    "url": "https://ideascafe.com/pages/reservation",
+    "activity": "Dessert",
+    "minutes": 45,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "hours": [
+      720,
+      1440
+    ],
+    "notes": "Dine-in hours. Confirm dessert availability and in-store prices.",
+    "contact": "021 111 142 233",
+    "venueUrl": "https://ideascafe.com/collections/"
+  },
+  {
+    "id": "bbq-dolmen",
+    "name": "Bar.B.Q Tonight · Dolmen Mall",
+    "area": "Clifton",
+    "address": "Food Court, shops 13/14, 2nd floor, Dolmen City Mall, Marine Drive, Block 4, Clifton, Karachi",
+    "url": "https://www.barbq-tonight.com/branches",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "notes": "Check the branch menu and confirm the bill. Older card discounts conflict with current bank listings.",
+    "contact": "https://www.barbq-tonight.com/",
+    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight"
+  },
+  {
+    "id": "ideas-shahbaz",
+    "name": "Ideas Cafe · Shahbaz",
+    "area": "DHA",
+    "address": "Shahbaz Commercial Area, DHA, Karachi",
+    "url": "https://ideascafe.com/pages/reservation",
+    "activity": "Dessert",
+    "minutes": 45,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "hours": [
+      480,
+      1440
+    ],
+    "notes": "Dine-in hours. Confirm dessert availability and in-store prices.",
+    "contact": "021 111 142 233",
+    "venueUrl": "https://ideascafe.com/collections/"
+  },
+  {
+    "id": "nueplex",
+    "name": "Nueplex Cinemas · The Place",
+    "area": "DHA",
+    "address": "The Place, Khayaban-e-Shaheen, Phase 8, DHA, Karachi",
+    "url": "https://www.nueplex.com/contact.html",
+    "activity": "Activity",
+    "minutes": 150,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "notes": "Choose a screening first. Duration, seat price and 3D extras depend on the show.",
+    "contact": "021 111 683 683",
+    "venueUrl": "https://www.nueplex.com/termsandconditions.html"
+  },
+  {
+    "id": "coffee-ocean",
+    "name": "Coffee Wagera · Ocean Mall",
+    "area": "Clifton",
+    "address": "Food Court, Ocean Mall, G-3, Khayaban-e-Iqbal, Block 9, Clifton, Karachi",
+    "url": "https://coffeewagera.com/locations/",
+    "activity": "Coffee",
+    "minutes": 45,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "hours": [
+      720,
+      1380
+    ],
+    "notes": "Confirm branch prices and the tax for your payment method. Food court kiosk.",
+    "contact": "https://coffeewagera.com/locations/"
+  },
+  {
+    "id": "sports-reserve",
+    "name": "Sports Reserve · Sunset Club",
+    "area": "DHA",
+    "address": "Defence Authority Sunset Club, Khayaban-e-Jami, Phase 2 Extension, DHA, Karachi",
+    "url": "https://www.sportsreserve.pk/visit",
+    "activity": "Activity",
+    "minutes": 60,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "hours": [
+      360,
+      240
+    ],
+    "notes": "Padel has a shared court rate. Check club access, online pricing, equipment and the number of courts.",
+    "contact": "0320 8252524",
+    "section": "Pricing",
+    "rates": [
+      {
+        "name": "Online hourly court, 6 am to 4 pm",
+        "paisa": 375000
+      },
+      {
+        "name": "Online hourly court, 4 pm to 4 am",
+        "paisa": 600000
+      }
+    ]
+  },
+  {
+    "id": "lalqila",
+    "name": "LalQila · Shahrah-e-Faisal",
+    "area": "MACHS",
+    "address": "10/A, M.A.C.H.S., Main Shahrah-e-Faisal, Karachi",
+    "url": "https://lalqila.com/karachi/dinner-menu/",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [
+      {
+        "name": "Adult dinner buffet",
+        "rupees": 3890,
+        "lines": [
+          {
+            "name": "Dinner admission including taxes",
+            "paisa": 389000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Adult buffet includes taxes. Confirm the dinner sitting, drinks and service charge.",
+    "contact": "021 111 525 745",
+    "addressUrl": "https://lalqila.com/karachi/contact-us/",
+    "venueUrl": "https://lalqila.com/karachi/reservation/",
+    "section": "Karachi adult dinner"
+  },
+  {
+    "id": "arena-bowling",
+    "name": "Arena · Hit Zone",
+    "area": "Karsaz",
+    "address": "FEC-01, Habib Ibrahim Rehmatullah Road, next to Bahria Auditorium, Main Karsaz, Karachi",
+    "url": "https://arena.net.pk/bowlingalley/",
+    "activity": "Bowling",
+    "minutes": 60,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "hours": [
+      900,
+      1380
+    ],
+    "notes": "Arena’s pages disagree on entry cost. Ask for the current bowling rate, entrance credit and lane capacity.",
+    "contact": "021 99245251",
+    "venueUrl": "https://arena.net.pk/entrance-fee/",
+    "conflictUrl": "https://arena.net.pk/games/"
+  },
+  {
+    "id": "rangoli",
+    "name": "Rangoli · Arena",
+    "area": "Karsaz",
+    "address": "FEC-01, Habib Ibrahim Rehmatullah Road, next to Bahria Auditorium, Main Karsaz, Karachi",
+    "url": "https://arena.net.pk/rangolibuffet/",
+    "activity": "Dinner",
+    "minutes": 120,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [
+      {
+        "name": "Adult dinner buffet with one cold drink",
+        "rupees": 3513.89,
+        "lines": [
+          {
+            "name": "Adult dinner before tax",
+            "paisa": 351389
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      1170,
+      1290
+    ],
+    "notes": "Tax is extra. Confirm the 7:30 pm sitting and game coupon rules. Later closing times conflict.",
+    "contact": "021 99245251",
+    "section": "Rangoli dinner table and Slot A"
+  },
+  {
+    "id": "kababjees-millat",
+    "name": "Kababjees · Shaheed-e-Millat",
+    "area": "Shaheed-e-Millat",
+    "address": "Aqeela Arcade, opposite Happy Home School, Main Shaheed-e-Millat Road, Karachi",
+    "url": "https://kababjees.com/Layout-karachi-%28Do-Darya-Millat-Falcon.pdf",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [
+      {
+        "name": "Zinger burger with fries, slaw and soft drink",
+        "rupees": 1189,
+        "lines": [
+          {
+            "name": "Zinger burger with fries and slaw",
+            "paisa": 99900
+          },
+          {
+            "name": "Soft drink",
+            "paisa": 19000
+          }
+        ]
+      },
+      {
+        "name": "Quarter chicken tikka, plain naan and small water",
+        "rupees": 985,
+        "lines": [
+          {
+            "name": "Quarter chicken tikka",
+            "paisa": 79000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Karachi malai boti, garlic naan and fresh lime",
+        "rupees": 2025,
+        "lines": [
+          {
+            "name": "Karachi malai boti",
+            "paisa": 155000
+          },
+          {
+            "name": "Garlic naan",
+            "paisa": 19500
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 28000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      1020,
+      60
+    ],
+    "notes": "Per-person menu subtotals. Confirm tax, service and seating before deciding.",
+    "contact": "021 111 666 111",
+    "venueUrl": "https://kababjees.com/",
+    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/kababjees_restaurant",
+    "section": "PDF pages 4, 8, 11, 12"
+  },
+  {
+    "id": "del-frio",
+    "name": "Del Frio · SMCHS",
+    "area": "SMCHS",
+    "address": "103 A, Al Zaiby Arcade, Block A, Sindhi Muslim Cooperative Housing Society, Karachi",
+    "url": "https://www.delfrio.com.pk/",
+    "activity": "Dessert",
+    "minutes": 45,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "notes": "Check café hours and dessert prices directly. Online cake prices are for a different order.",
+    "contact": "021 111 454 647"
+  },
+  {
+    "id": "kababjees-highway",
+    "name": "Kababjees · Highway",
+    "area": "Scheme 33",
+    "address": "Karachi–Hyderabad Motorway, Sector 4-B, Gulzar-e-Hijri, Scheme 33, Karachi",
+    "url": "https://kababjees.com/Layout-karachi-Highway.pdf",
+    "activity": "Dinner",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [
+      {
+        "name": "Zinger burger with fries, slaw and soft drink",
+        "rupees": 1189,
+        "lines": [
+          {
+            "name": "Zinger burger with fries and slaw",
+            "paisa": 99900
+          },
+          {
+            "name": "Soft drink",
+            "paisa": 19000
+          }
+        ]
+      },
+      {
+        "name": "Quarter chicken tikka, plain naan and small water",
+        "rupees": 985,
+        "lines": [
+          {
+            "name": "Quarter chicken tikka",
+            "paisa": 79000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 9500
+          },
+          {
+            "name": "Small mineral water",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Karachi malai boti, garlic naan and fresh lime",
+        "rupees": 2025,
+        "lines": [
+          {
+            "name": "Karachi malai boti",
+            "paisa": 155000
+          },
+          {
+            "name": "Garlic naan",
+            "paisa": 19500
+          },
+          {
+            "name": "Fresh lime",
+            "paisa": 28000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "hours": [
+      1020,
+      60
+    ],
+    "notes": "Per-person menu subtotals. Confirm tax, service and seating before deciding.",
+    "contact": "021 111 666 111",
+    "venueUrl": "https://kababjees.com/",
+    "addressUrl": "https://www.bankalhabib.com/discounts-platinum/kababjees_restaurant",
+    "section": "PDF pages 4, 8, 11, 12"
+  },
+  {
+    "id": "magnifiscience",
+    "name": "TDF MagnifiScience Centre",
+    "area": "Railway Quarter",
+    "address": "Plot 1, RY–15, Railway Quarter, Karachi",
+    "url": "https://www.magnifiscience.org/visit-info/",
+    "activity": "Activity",
+    "minutes": 120,
+    "checkedAt": "2026-12-17T22:19:31+05:00",
+    "items": [],
+    "chargesIncluded": false,
+    "notes": "Daytime visits only. Closed Friday. Confirm holiday hours and pass type. Shows may cost extra.",
+    "contact": "021 38899672",
+    "section": "Visit Info, limited building pass",
+    "rates": [
+      {
+        "name": "Per visitor, ground plus two floors, Mon–Thu",
+        "paisa": 80000
+      },
+      {
+        "name": "Per visitor, ground plus two floors, Sat–Sun",
+        "paisa": 90000
+      }
+    ],
+    "exceptions": {
+      "2026-12-18": null,
+      "2026-12-19": [
+        600,
+        1170
+      ],
+      "2026-12-20": [
+        600,
+        1170
+      ],
+      "2026-12-21": [
+        540,
+        1020
+      ],
+      "2026-12-22": [
+        540,
+        1020
+      ],
+      "2026-12-23": [
+        540,
+        1020
+      ],
+      "2026-12-24": [
+        540,
+        1020
+      ],
+      "2026-12-25": null
+    }
+  },
+  {
+    "id": "sbp-museum",
+    "name": "State Bank Museum & Art Gallery",
+    "area": "City Centre",
+    "address": "State Bank of Pakistan headquarters, I.I. Chundrigar Road, Karachi",
+    "url": "https://www.sbp.org.pk/museum/",
+    "activity": "Activity",
+    "minutes": 90,
+    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "items": [
+      {
+        "name": "Free museum admission",
+        "rupees": 0,
+        "lines": [
+          {
+            "name": "Admission only",
+            "paisa": 0
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": true,
+    "exceptions": {
+      "2026-12-17": [
+        570,
+        810
+      ],
+      "2026-12-18": [
+        570,
+        810
+      ],
+      "2026-12-19": [
+        570,
+        810
+      ],
+      "2026-12-20": null,
+      "2026-12-21": [
+        570,
+        810
+      ],
+      "2026-12-22": [
+        570,
+        810
+      ],
+      "2026-12-23": [
+        570,
+        810
+      ],
+      "2026-12-24": [
+        570,
+        810
+      ],
+      "2026-12-25": null,
+      "2026-12-26": [
+        570,
+        810
+      ],
+      "2026-12-27": null,
+      "2026-12-28": [
+        570,
+        810
+      ],
+      "2026-12-29": [
+        570,
+        810
+      ],
+      "2026-12-30": [
+        570,
+        810
+      ],
+      "2026-12-31": [
+        570,
+        810
+      ]
+    },
+    "notes": "Reserve ahead for groups. Morning visits only in GroupSync. Call to arrange parking. Food is prohibited.",
+    "contact": "021 99221011",
+    "section": "Opening hours and group FAQ",
+    "addressUrl": "https://archive.sbp.org.pk/Museum/cntus.htm",
+    "inclusionProof": "Museum FAQ states admission is free without any charges. Excludes transport, parking and souvenirs."
+  },
+  {
+    "id": "cheese-oclock",
+    "name": "Cheese O’Clock · Counter pickup",
+    "area": "DHA",
+    "address": "Shop 3, ground floor, 41-C, Sehar Lane 3, Rahat Commercial, Phase 6, DHA, Karachi",
+    "url": "https://www.cheeseoclock.net/menu",
+    "activity": "Dinner",
+    "minutes": 45,
+    "checkedAt": "2026-12-17T22:25:21+05:00",
+    "items": [
+      {
+        "name": "Nashville burger, regular fries and 345 ml drink",
+        "rupees": 900,
+        "lines": [
+          {
+            "name": "One Nashville combo at the counter",
+            "paisa": 90000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "limitedTime": true,
+    "channel": "counter",
+    "hours": [
+      780,
+      60
+    ],
+    "notes": "Cash pickup only. Seating unverified. Taxes included. Confirm the limited-time combo and pickup before you go.",
+    "contact": "0300 9367865",
+    "section": "Value Deals 03, payment terms and Find Us",
+    "inclusionProof": "Menu specifies a final tax-inclusive price. No extras or delivery. Pay at the counter."
+  }
+]

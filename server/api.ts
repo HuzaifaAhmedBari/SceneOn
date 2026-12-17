@@ -1,0 +1,473 @@
+import { z } from "zod";
+import { plan } from "../core/planner.ts";
+import { demo } from "../core/demo.ts";
+import type { Plan, Reply, Venue } from "../core/types.ts";
+import {
+	activities,
+	day,
+	saturday,
+	type SafePlan,
+	type Setup,
+	type State,
+} from "../src/types.ts";
+import catalogue from "../data/catalogue.json" with { type: "json" };
+const venues: Venue[] = catalogue as Venue[];
+type Binding = {
+	prepare(sql: string): {
+		bind(...v: (string | number)[]): {
+			first(): Promise<unknown>;
+			run(): Promise<{ meta: { changes: number } }>;
+		};
+	};
+};
+type Group = {
+	id: string;
+	owner: string;
+	invite: string;
+	setup: Setup;
+	demo: boolean;
+	offer: boolean;
+	version: number;
+	members: Record<string, string>;
+	replies: Reply[];
+	conflicts: string[];
+	approvals: string[];
+	choice: number;
+	keys: string[];
+	locked?: { version: number; plan: Plan };
+	fingerprint?: string;
+};
+const rand = () => crypto.randomUUID().replaceAll("-", "");
+const hash = async (s: string) =>
+	Array.from(
+		new Uint8Array(
+			await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)),
+		),
+		(n) => n.toString(16).padStart(2, "0"),
+	).join("");
+const int = (n = 0, m = 1440) => z.number().int().min(n).max(m);
+const date = z.iso.date();
+const label = (len: number) =>
+	z
+		.string()
+		.trim()
+		.min(1)
+		.max(len)
+		.refine(
+			(s) =>
+				![...s].some((c) => c.charCodeAt(0) < 32) && !/(?:\d[ -]?){7}/.test(s),
+		);
+const activity = z.enum(activities);
+const setupSchema = z.strictObject({
+	dates: z.array(date).min(1).max(7),
+	expected: int(3, 8),
+	anchor: activity,
+	optional: z.array(activity).max(2),
+	start: int(0, 1439),
+	area: label(40).optional(),
+	branchId: label(90).optional(),
+	additionalQuotes: z
+		.array(
+			z.strictObject({
+				branchId: label(90),
+				quoteRupees: int(1, 100000),
+				quoteHours: z.tuple([int(), int(1, 2880)]).optional(),
+			}),
+		)
+		.max(2)
+		.optional(),
+	itemIndex: int(0, 50).optional(),
+	quoteRupees: int(1, 100000).optional(),
+	quoteHours: z.tuple([int(), int(1, 2880)]).optional(),
+});
+const responseSchema = z.strictObject({
+	name: label(24),
+	budget: int(1, 100000),
+	max: int(1, 200000).optional(),
+	windows: z
+		.array(z.strictObject({ date, start: int(), end: int(1, 1800) }))
+		.max(14),
+	interests: z.partialRecord(activity, z.enum(["yes", "maybe", "skip"])),
+	homeBy: int(1, 1800).optional(),
+	homeMinutes: int(0, 180).optional(),
+	transferMinutes: int(0, 180).optional(),
+	origin: label(50).optional(),
+	needs: label(160).optional(),
+	card: z
+		.strictObject({ bank: label(40), product: label(40), willing: z.boolean() })
+		.optional(),
+});
+class Problem extends Error {
+	status: number;
+	constructor(message: string, status = 400) {
+		super(message);
+		this.status = status;
+	}
+}
+function check(
+	ok: unknown,
+	message = "Invalid details. Check your inputs.",
+	status = 400,
+): asserts ok {
+	if (!ok) throw new Problem(message, status);
+}
+function setup(value: unknown): Setup {
+	const s = setupSchema.parse(value);
+	check(
+		s.dates.every((d) => d >= day() && d <= day(60)),
+		"Choose dates within the next 60 days.",
+	);
+	check(new Set([s.anchor, ...s.optional]).size === 1 + s.optional.length);
+	const v = venues.find((v) => v.id === s.branchId && v.activity === s.anchor);
+	check(!s.branchId || v, "Pick a branch for this activity.");
+	check(
+		!(s.quoteRupees || s.quoteHours) || v,
+		"Choose a specific branch for your quote.",
+	);
+	check(!s.quoteHours || s.quoteHours[0] !== s.quoteHours[1]);
+	const seen = new Set();
+	for (const q of s.additionalQuotes || []) {
+		const a = venues.find((v) => v.id === q.branchId)?.activity;
+		check(
+			a &&
+				s.optional.includes(a) &&
+				!seen.has(a) &&
+				(!q.quoteHours || q.quoteHours[0] !== q.quoteHours[1]),
+			"Review your optional quotes.",
+		);
+		seen.add(a);
+	}
+	return s;
+}
+function calculate(g: Group) {
+	const input = g.demo
+		? demo(g.setup.dates[0])
+		: {
+				venues: venues.filter(
+					(v) =>
+						(v.id !== "cheese-oclock" &&
+							(!g.setup.area ||
+								v.area.toLowerCase().includes(g.setup.area.toLowerCase()))) ||
+						g.setup.additionalQuotes?.some((q) => q.branchId === v.id) ||
+						v.id === g.setup.branchId,
+				),
+			};
+	return plan({
+		...input,
+		...g.setup,
+		replies: g.replies,
+		disableOffer: !g.offer,
+	});
+}
+function safe(p: Plan, id: string, approved: string[]): SafePlan {
+	return {
+		date: p.date,
+		why: p.why,
+		warnings: p.warnings,
+		complete: p.complete,
+		lockable: p.lockable,
+		total: p.total,
+		full: p.full,
+		saved: p.saved,
+		mine: p.shares[id],
+		stops: p.stops.map(({ ids, ...s }) => ({
+			...s,
+			count: ids.length,
+			going: ids.includes(id),
+			approved: ids.filter((i) => approved.includes(i)).length,
+		})),
+	};
+}
+function view(g: Group, rev: number, session: string, plans: Plan[]): State {
+	const id = g.members[session],
+		owner = session === g.owner;
+	const chosen = plans[g.choice] ? g.choice : 0;
+	return {
+		id: g.id,
+		rev,
+		version: g.version,
+		owner,
+		setup: g.setup,
+		demo: g.demo,
+		offer: g.offer,
+		invite: owner && !g.demo ? g.invite : undefined,
+		reply: g.replies.find((r) => r.id === id),
+		names: g.replies.map((r) => r.name),
+		approved: g.approvals.includes(id),
+		conflict: g.conflicts.includes(id),
+		plans: plans.map((p) => safe(p, id, g.approvals)),
+		chosen,
+		locked:
+			g.locked && safe(g.locked.plan, id, Object.keys(g.locked.plan.shares)),
+		lockedVersion: g.locked?.version,
+		confirmed: g.approvals.length,
+		required: Object.keys(plans[chosen]?.shares || {}).length,
+	};
+}
+const baseHeaders = {
+	"Cache-Control": "private, no-store",
+	"Referrer-Policy": "no-referrer",
+	"X-Content-Type-Options": "nosniff",
+};
+const json = (data: unknown, status = 200, headers = {}) =>
+	Response.json(data, { status, headers: { ...baseHeaders, ...headers } });
+const uuid = z.string().regex(/^[0-9a-f]{32}$/);
+export async function api(req: Request, db: Binding, revision: string) {
+	try {
+		const url = new URL(req.url);
+		if (url.pathname === "/api/health") return json({ revision });
+		if (url.pathname === "/api/catalogue") return json({ venues });
+		check(
+			url.pathname === "/api" && req.method === "POST",
+			"Unknown request",
+			404,
+		);
+		check(
+			req.headers.get("content-type") === "application/json" &&
+				req.headers.get("x-groupsync") === "1" &&
+				(!req.headers.get("origin") ||
+					req.headers.get("origin") === url.origin),
+			"Request refused",
+			403,
+		);
+		const text = await req.text();
+		check(text.length <= 12000, "Request too large", 413);
+		const data = z
+			.object({
+				action: z.string(),
+				key: uuid,
+				id: uuid.optional(),
+				rev: int(1, 10000000).optional(),
+				value: z.unknown(),
+			})
+			.parse(JSON.parse(text));
+		const { action, key, value } = data;
+		const cookie = req.headers
+			.get("cookie")
+			?.match(/(?:^|; )gs=([a-f0-9]{32})(?:;|$)/)?.[1];
+		const token = cookie || rand(),
+			session = await hash(token);
+		const headers = cookie
+			? {}
+			: {
+					"Set-Cookie":
+						"gs=" +
+						token +
+						"; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000" +
+						(url.protocol === "https:" ? "; Secure" : ""),
+				};
+		const now = Date.now();
+		const sql = (q: string, ...args: (string | number)[]) =>
+			db.prepare(q).bind(...args);
+		if (action !== "read") {
+			const k = await hash(
+				(req.headers.get("cf-connecting-ip") || "local") +
+					Math.floor(now / 60000) +
+					(["create", "demo", "join", "rotate"].includes(action)
+						? "entry"
+						: "edit"),
+			);
+			const limit = (await sql(
+				"INSERT INTO limits VALUES (?,1,?) ON CONFLICT(k) DO UPDATE SET count=count+1 RETURNING count",
+				k,
+				now + 120000,
+			).first()) as { count: number };
+			check(limit.count <= 90, "Too many changes. Try again in a minute.", 429);
+		}
+		if (["create", "demo"].includes(action) || Math.random() < 0.01) {
+			await sql("DELETE FROM outings WHERE expires < ?", now).run();
+			await sql("DELETE FROM limits WHERE expires < ?", now).run();
+		}
+		const fresh = action === "create" || action === "demo";
+		const gid = fresh
+			? (await hash(session + key)).slice(0, 32)
+			: uuid.parse(data.id);
+		const row = (await sql(
+			"SELECT rev,payload FROM outings WHERE id=? AND expires>?",
+			gid,
+			now,
+		).first()) as { rev: number; payload: string } | null;
+		let g: Group,
+			rev = row?.rev || 0;
+		if (fresh && !row) {
+			const example = demo(saturday());
+			const sim = action === "demo";
+			g = {
+				id: gid,
+				owner: session,
+				members: { [session]: sim ? "judge" : rand() },
+				invite: rand(),
+				demo: sim,
+				version: 1,
+				choice: 0,
+				keys: [],
+				offer: sim,
+				setup: sim
+					? {
+							dates: example.dates,
+							anchor: "Dinner",
+							optional: ["Gaming"],
+							expected: 5,
+							start: 1140,
+						}
+					: setup(value),
+				replies: sim ? example.replies.filter((r) => r.id !== "judge") : [],
+				conflicts: [],
+				approvals: [],
+			};
+		} else {
+			check(row, "This plan has expired or no longer exists.", 404);
+			g = JSON.parse(row.payload);
+		}
+		const id = g.members[session];
+		const duplicate = g.keys.includes(session + key);
+		if (action === "join" && !id) {
+			check(
+				!g.demo && g.invite === value,
+				"Invite expired. Ask the host for a new link.",
+				403,
+			);
+			check(
+				Object.keys(g.members).length < g.setup.expected,
+				"This group is full.",
+				409,
+			);
+			g.members[session] = rand();
+		} else {
+			check(id, "Open your invitation on this device first.", 403);
+			if (duplicate || action === "read" || action === "join" || (fresh && row))
+				return json(view(g, rev, session, calculate(g)), 200, headers);
+			if (!fresh)
+				check(
+					data.rev === rev,
+					"The group changed. Review the latest plan and retry.",
+					409,
+				);
+			if (action === "rotate") {
+				check(g.owner === session && !g.demo, "Host only", 403);
+				g.invite = rand();
+			} else if (action === "leave") {
+				if (g.owner === session) {
+					await sql("DELETE FROM outings WHERE id=? AND rev=?", gid, rev).run();
+					return json({ left: true });
+				}
+				delete g.members[session];
+				g.replies = g.replies.filter((r) => r.id !== id);
+				g.locked = undefined;
+				g.conflicts = g.conflicts.filter((x) => x !== id);
+			} else if (action === "save") {
+				const reply = responseSchema.parse(value);
+				check(
+					reply.windows.every(
+						(w) => g.setup.dates.includes(w.date) && w.end > w.start,
+					),
+					"Check your arrival and departure times.",
+				);
+				check(
+					!reply.max || reply.max >= reply.budget,
+					"Maximum must be at least your preferred spend.",
+				);
+				g.replies = [...g.replies.filter((r) => r.id !== id), { ...reply, id }];
+				g.conflicts = g.conflicts.filter((x) => x !== id);
+			} else if (action === "setup") {
+				check(g.owner === session && !g.demo, "Host only", 403);
+				const next = setup(value);
+				check(
+					next.expected === g.setup.expected &&
+						next.anchor === g.setup.anchor &&
+						String(next.dates) === String(g.setup.dates) &&
+						String(next.optional) === String(g.setup.optional),
+				);
+				g.setup = next;
+			} else if (action === "offer") {
+				check(g.demo);
+				g.offer = z.boolean().parse(value);
+			} else if (action === "choose") {
+				check(g.owner === session, "Host only", 403);
+				g.choice = int(0, 2).parse(value);
+			} else if (action === "conflict") {
+				check(g.replies.some((r) => r.id === id));
+				if (!g.conflicts.includes(id)) g.conflicts.push(id);
+			} else check(fresh || action === "approve", "Unknown action");
+		}
+		const plans = calculate(g);
+		if (["offer", "setup", "save", "leave"].includes(action)) g.choice = 0;
+		const p = plans[g.choice];
+		if (action === "choose") check(p);
+		const digest = await hash(JSON.stringify(p || null));
+		if (action === "approve") {
+			check(
+				digest === g.fingerprint,
+				"Information changed. Save a new reply before approving.",
+				409,
+			);
+			check(
+				p?.shares[id] && p.lockable && !g.conflicts.length,
+				"Resolve outstanding details before approval.",
+			);
+			const consent = z
+				.object({
+					over: z.boolean(),
+					payer: z.boolean(),
+					tentative: z.boolean(),
+				})
+				.parse(value);
+			check(
+				!p.shares[id].over || consent.over,
+				"Confirm the overrun privately.",
+			);
+			check(
+				!p.shares[id].tentative || consent.tentative,
+				"Confirm your tentative attendance.",
+			);
+			check(p.payer !== id || consent.payer, "Confirm the card payment.");
+			if (!g.approvals.includes(id)) g.approvals.push(id);
+			if (
+				g.replies.length === g.setup.expected &&
+				Object.keys(p.shares).every((i) => g.approvals.includes(i))
+			)
+				g.locked = { version: g.version, plan: p };
+		} else if (!["rotate", "join"].includes(action)) {
+			g.version += fresh ? 0 : 1;
+			g.fingerprint = digest;
+			g.approvals = g.demo
+				? Object.keys(p?.shares || {}).filter((i) => i !== "judge")
+				: [];
+		}
+		g.keys = [...g.keys.slice(-39), session + key];
+		const payload = JSON.stringify(g);
+		const saved = row
+			? await sql(
+					"UPDATE outings SET payload=?,rev=rev+1 WHERE id=? AND rev=?",
+					payload,
+					gid,
+					rev,
+				).run()
+			: await sql(
+					"INSERT OR IGNORE INTO outings VALUES (?,1,?,?)",
+					gid,
+					payload,
+					now + (g.demo ? 7200000 : 65 * 86400000),
+				).run();
+		check(saved.meta.changes === 1, "The group changed. Please retry.", 409);
+		return json(
+			action === "leave" ? { left: true } : view(g, rev + 1, session, plans),
+			200,
+			headers,
+		);
+	} catch (err) {
+		if (err instanceof Problem) return json({ error: err.message }, err.status);
+		if (err instanceof z.ZodError || err instanceof SyntaxError)
+			return json(
+				{
+					error:
+						"Check your answers. Use nicknames only and leave out card numbers.",
+				},
+				400,
+			);
+		return json(
+			{ error: "Could not reach the plan store. Please retry." },
+			503,
+		);
+	}
+}

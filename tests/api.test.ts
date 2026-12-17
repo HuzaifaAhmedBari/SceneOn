@@ -1,0 +1,171 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { api } from "../server/api.ts";
+import { saturday } from "../src/types.ts";
+
+const db = new DatabaseSync(":memory:");
+const sql = readFileSync("drizzle/0000_groups.sql", "utf8");
+db.exec(sql);
+db.exec(sql);
+const DB = {
+	prepare(query: string) {
+		const stmt = db.prepare(query);
+		return {
+			bind(...args: (string | number)[]) {
+				return {
+					first: async () => stmt.get(...args),
+					run: async () => ({
+						meta: { changes: Number(stmt.run(...args).changes) },
+					}),
+				};
+			},
+		};
+	},
+};
+const key = () => crypto.randomUUID().replaceAll("-", "");
+function browser() {
+	let cookie = "";
+	return async (
+		action: string,
+		id?: string,
+		rev?: number,
+		value: unknown = null,
+		code = 200,
+		k = key(),
+	) => {
+		const res = await api(
+			new Request("http://localhost/api", {
+				method: "POST",
+				headers: {
+					cookie,
+					"content-type": "application/json",
+					"x-groupsync": "1",
+				},
+				body: JSON.stringify({ action, key: k, id, rev, value }),
+			}),
+			DB,
+			"test",
+		);
+		if (res.headers.has("set-cookie")) {
+			assert.match(res.headers.get("set-cookie") || "", /HttpOnly/);
+			cookie = res.headers.get("set-cookie")?.split(";")[0] || "";
+		}
+		assert.equal(res.status, code, action);
+		assert.match(res.headers.get("cache-control") || "", /no-store/);
+		return await res.json();
+	};
+}
+const date = saturday();
+const setup = {
+	dates: [date],
+	start: 1140,
+	expected: 3,
+	anchor: "Dinner",
+	branchId: "kababjees-do-darya",
+	quoteRupees: 1200,
+	quoteHours: [900, 1420],
+	optional: [],
+};
+const answer = (name: string, budget = 2367) => ({
+	name,
+	budget,
+	windows: [{ date, start: 1100, end: 1300 }],
+	interests: { Dinner: "yes" },
+});
+const approve = { over: false, payer: false, tentative: false };
+test("authenticated seats, private projection, revocation, retry, stale consent, lock and proposed change", async () => {
+	const host = browser(),
+		b = browser(),
+		c = browser(),
+		outsider = browser();
+	let state = await host("create", undefined, undefined, setup);
+	const { id, invite } = state;
+	await outsider("read", id, undefined, null, 403);
+	state = await host("rotate", id, state.rev);
+	await outsider("join", id, undefined, invite, 403);
+	const newInvite = state.invite;
+	const bSeat = await b("join", id, undefined, state.invite);
+	assert.equal(bSeat.invite, undefined);
+	await b("rotate", id, bSeat.rev, null, 403);
+	state = await c("join", id, undefined, state.invite);
+	await outsider("join", id, undefined, newInvite, 409);
+	await b("save", id, bSeat.rev, answer("B"), 409);
+	const nonce = key(),
+		old = state.rev;
+	const hidden = {
+		...answer("B", 1763),
+		origin: "hidden-area",
+		card: { bank: "private-bank", product: "private-tier", willing: true },
+	};
+	state = await b("save", id, old, hidden, 200, nonce);
+	assert.equal((await b("save", id, old, hidden, 200, nonce)).rev, state.rev);
+	const checked = await host("read", id);
+	assert.doesNotMatch(
+		JSON.stringify(checked),
+		/1763|hidden-area|private-bank|private-tier|shares|payer|budget|windows/,
+	);
+	assert.equal(checked.names.length, 1);
+	await c("save", id, state.rev, { ...answer("C"), id: "other" }, 400);
+	state = await c("save", id, state.rev, answer("C"));
+	state = await host("save", id, state.rev, answer("Host"));
+	const start = state.rev;
+	state = await b("approve", id, start, approve);
+	await host("approve", id, start, approve, 409);
+	state = await host("approve", id, state.rev, approve);
+	assert.equal(state.locked, undefined);
+	state = await c("approve", id, state.rev, approve);
+	assert.equal(state.locked.total, 360000);
+	state = await host("setup", id, state.rev, { ...setup, quoteRupees: 1250 });
+	assert.equal(state.locked.total, 360000);
+	assert.equal(state.plans[0].total, 375000);
+	assert.equal(state.confirmed, 0);
+	await c("leave", id, state.rev);
+	await c("read", id, undefined, null, 403);
+	const updated = await host("read", id);
+	assert.equal(updated.locked, undefined);
+	await host("leave", id, updated.rev);
+	await b("read", id, undefined, null, 404);
+});
+test("demo isolation and real server recomputation", async () => {
+	const a = browser(),
+		b = browser();
+	const g = await a("demo"),
+		h = await b("demo");
+	assert.notEqual(h.id, g.id);
+	await b("read", g.id, undefined, null, 403);
+	const p = await a("save", g.id, g.rev, {
+		...answer("Judge", 2600),
+		windows: [{ date, start: 1080, end: 1410 }],
+		interests: { Dinner: "yes", Gaming: "yes" },
+	});
+	assert.equal(p.plans[0].mine.total, 205000);
+	assert.equal(p.plans[0].stops[1].count, 3);
+	assert.equal((await a("approve", g.id, p.rev, approve)).locked.total, 905000);
+	assert.equal((await b("read", h.id)).names.length, 4);
+});
+test("reject cross-origin writes, sensitive strings and malformed inputs", async () => {
+	assert.equal(
+		(
+			await api(
+				new Request("http://localhost/api", {
+					method: "POST",
+					headers: {
+						origin: "https://example.org",
+						"x-groupsync": "1",
+						"content-type": "application/json",
+					},
+				}),
+				DB,
+				"test",
+			)
+		).status,
+		403,
+	);
+	const a = browser(),
+		g = await a("demo");
+	await a("save", g.id, g.rev, answer("1234567891234567"), 400);
+	await a("save", g.id, g.rev, answer("A", -50), 400);
+	await a("save", g.id, g.rev, { ...answer("A"), max: 100 }, 400);
+});

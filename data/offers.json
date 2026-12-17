@@ -1,0 +1,110 @@
+[
+  {
+    "id": "bahl-kababjees-signature",
+    "status": "potential",
+    "bank": "Bank AL Habib",
+    "product": "Visa Signature Debit",
+    "branches": [
+      "kababjees-do-darya",
+      "kababjees-millat",
+      "kababjees-highway"
+    ],
+    "issuerUrl": "https://www.bankalhabib.com/signature-discount/kababjees_restaurant_signature",
+    "merchantUrl": "https://kababjees.com/discount-images/karachi-hyderbad-discount.pdf",
+    "merchantSection": "Bank Al Habib, PDF page 1, row 1",
+    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "through": "2027-03-31",
+    "issuerBps": 2000,
+    "issuerCapPaisa": 200000,
+    "scope": "POS only, per card per transaction per day, four transactions per calendar month, no stacking",
+    "merchantBps": 2000,
+    "merchantCapPaisa": 200000,
+    "issues": "Confirm eligible items, minimum, tax order, day restrictions, maximum party and remaining allowances at the branch."
+  },
+  {
+    "id": "bahl-kababjees-credit",
+    "status": "potential",
+    "bank": "Bank AL Habib",
+    "product": "Mastercard Platinum Credit",
+    "branches": [
+      "kababjees-do-darya",
+      "kababjees-millat",
+      "kababjees-highway"
+    ],
+    "issuerUrl": "https://www.bankalhabib.com/platinum-credit-discount/kababjees_restaurant_platinum_creditcard",
+    "merchantUrl": "https://kababjees.com/discount-images/karachi-hyderbad-discount.pdf",
+    "merchantSection": "Bank Al Habib, PDF page 1, row 3",
+    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "through": "2027-05-31",
+    "issuerBps": 1500,
+    "issuerCapPaisa": 150000,
+    "scope": "POS only, per card per transaction per day, four transactions per calendar month, no stacking",
+    "merchantBps": 1500,
+    "merchantCapPaisa": 150000,
+    "issues": "Confirm eligible items, minimum, tax order, day restrictions, maximum party and remaining allowances at the branch."
+  },
+  {
+    "id": "bahl-kababjees-debit",
+    "status": "potential",
+    "bank": "Bank AL Habib",
+    "product": "Visa Platinum Debit",
+    "branches": [
+      "kababjees-do-darya",
+      "kababjees-millat",
+      "kababjees-highway"
+    ],
+    "issuerUrl": "https://www.bankalhabib.com/discounts-platinum/kababjees_restaurant",
+    "merchantUrl": "https://kababjees.com/discount-images/karachi-hyderbad-discount.pdf",
+    "merchantSection": "Bank Al Habib, PDF page 1, row 2",
+    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "through": "2027-03-31",
+    "issuerBps": null,
+    "issuerCapPaisa": 150000,
+    "scope": "Per card per day, four transactions per campaign",
+    "merchantBps": 1500,
+    "merchantCapPaisa": 150000,
+    "issues": "Issuer text gives cap only. Confirm eligible items, minimum, tax order, day restrictions, maximum party and remaining allowances at the branch."
+  },
+  {
+    "id": "bahl-bbq-signature",
+    "status": "conflicting",
+    "bank": "Bank AL Habib",
+    "product": "Visa Signature Debit",
+    "branches": [
+      "bbq-boat-basin",
+      "bbq-dolmen"
+    ],
+    "issuerUrl": "https://www.bankalhabib.com/signature-discount/bar_bq_tonight_signature",
+    "merchantUrl": "https://bbqtonight.com/wp-content/uploads/2025/01/KARACHI-DISCOUNT-SHEET-WITH-BRANCH-NAME-01-FEB-2025.pdf",
+    "merchantSection": "Bank Al-Habib rows, effective 2025-02-01",
+    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "through": "2027-01-31",
+    "issuerBps": 2000,
+    "issuerCapPaisa": 200000,
+    "scope": "POS only, per card per transaction per day, four transactions per calendar month, no stacking",
+    "merchantBps": 4000,
+    "merchantCapPaisa": 500000,
+    "issues": "Conflicting historic merchant terms. Current merchant rate, channel, eligible base and tax order unresolved."
+  },
+  {
+    "id": "bahl-bbq-debit",
+    "status": "conflicting",
+    "bank": "Bank AL Habib",
+    "product": "Visa Platinum Debit",
+    "branches": [
+      "bbq-boat-basin",
+      "bbq-dolmen"
+    ],
+    "issuerUrl": "https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight",
+    "merchantUrl": "https://bbqtonight.com/wp-content/uploads/2025/01/KARACHI-DISCOUNT-SHEET-WITH-BRANCH-NAME-01-FEB-2025.pdf",
+    "merchantSection": "Bank Al-Habib rows, effective 2025-02-01",
+    "checkedAt": "2026-12-17T22:23:07+05:00",
+    "through": "2027-01-31",
+    "issuerBps": 1500,
+    "issuerCapPaisa": 150000,
+    "scope": "Unknown",
+    "merchantBps": 3000,
+    "merchantCapPaisa": 300000,
+    "issues": "Conflicting historic merchant terms. Current merchant rate, channel, eligible base and tax order unresolved."
+  }
+]
