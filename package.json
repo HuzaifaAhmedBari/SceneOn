@@ -1,0 +1,51 @@
+{
+  "name": "groupsync",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/local.mjs",
+    "dev": "npm run build && npm start",
+    "lint": "biome lint src server core tests",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run audit:data",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:live": "node --env-file-if-exists=.env scripts/live.mjs",
+    "audit:data": "node scripts/audit.ts",
+    "capture": "node scripts/media.mjs",
+    "video:verify": "node scripts/media-verify.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HuzaifaAhmedBari/SceneOn.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/HuzaifaAhmedBari/SceneOn/issues"
+  },
+  "homepage": "https://github.com/HuzaifaAhmedBari/SceneOn#readme",
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "lucide-react": "1.94.0",
+    "postgres": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.66.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  },
+  "private": true
+}

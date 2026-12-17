@@ -1,0 +1,295 @@
+import { exampleOffer } from './demo.ts'
+import { checkout } from './money.ts'
+import type { Activity, Input, Plan, Reply, Share, Stop, Venue } from './types.ts'
+
+const after = (start: number, end: number) => end < start ? end + 1440 : end
+const add = (a: number | null, b: number | null) => a === null || b === null ? null : a + b
+const day = 86400000
+const nextDate = (date: string, diff: number) =>
+  new Date(Date.parse(date) + diff * day).toISOString().slice(0, 10)
+const fresh = (venue: Venue, now = Date.now()) => {
+  const age = now - Date.parse(venue.checkedAt)
+  return age >= 0 && age <= 14 * day
+}
+const interest = (input: Input, r: Reply, activity: Activity) =>
+  r.interests[activity] ?? (activity === input.anchor ? 'yes' : 'skip')
+const transfer = (input: Input, from: string, to: string) =>
+  from === to ? 0 : input.travel?.[`${from}:${to}`] ?? null
+
+function hours(input: Input, v: Venue, date: string) {
+  if (v.exceptions && Object.hasOwn(v.exceptions, date)) return v.exceptions[date]
+  if (input.branchId === v.id && input.quoteHours) return input.quoteHours
+  if (input.simulation || fresh(v, input.now)) return v.hours
+}
+
+/** Resolve the business day, including spill into the following calendar day. */
+function open(input: Input, v: Venue, date: string, start: number, end: number) {
+  const d = Math.floor(start / 1440)
+  const at = nextDate(date, d)
+  const regular = hours(input, v, at)
+  if (regular === null || (end > (d + 1) * 1440 && hours(input, v, nextDate(at, 1)) === null)) return false
+  if (regular === undefined) return null
+  for (const offset of [d, d - 1]) {
+    const h = hours(input, v, nextDate(date, offset))
+    if (h && h.length === 2 && h[0] + offset * 1440 <= start &&
+        after(h[0], h[1]) + offset * 1440 >= end) return true
+  }
+  return false
+}
+
+function available(r: Reply, date: string, start: number, end: number) {
+  return r.windows.some(w => {
+    if (w.date !== date || w.start > start || after(w.start, w.end) < end) return false
+    if (r.homeBy === undefined) return true
+    const deadline = r.homeBy < 720 && w.start >= 720 ? r.homeBy + 1440 : r.homeBy
+    return end + (r.homeMinutes ?? 0) <= deadline
+  })
+}
+
+function basket(input: Input, v: Venue) {
+  const selected = input.branchId === v.id
+  if (selected && input.quoteRupees !== undefined && !input.simulation) {
+    return { source: 'group' as const, item: 'Group quote · all charges included',
+      cost: Math.round(input.quoteRupees * 100) }
+  }
+  const item = v.items[selected ? input.itemIndex ?? 0 : 0]
+  if (!item || !v.chargesIncluded || (!input.simulation && !fresh(v, input.now))) {
+    return { source: 'unknown' as const, item: 'Cost incomplete', cost: null }
+  }
+  return { source: input.simulation ? 'example' as const : 'catalogue' as const,
+    item: item.name, cost: Math.round(item.rupees * 100) }
+}
+
+type Leg = { person: Reply; ready: number; minutes: number | null; approach: number }
+function legs(input: Input, venue: Venue, previous: Stop[]): Leg[] {
+  const out: Leg[] = []
+  for (const person of input.replies) {
+    if (interest(input, person, venue.activity) === 'skip') continue
+    const last = previous.findLast(s => s.ids.includes(person.id))
+    const minutes = last ? transfer(input, last.venue.id, venue.id) ?? person.transferMinutes ?? null :
+      person.origin ? transfer(input, person.origin, venue.id) ?? 0 : 0
+    // Reserve 30 minutes for an unverified connection. Never use it as a route estimate.
+    out.push({ person, minutes, approach: !last && minutes ? minutes : 0,
+      ready: last ? last.end + (minutes ?? 30) : 0 })
+  }
+  return out
+}
+
+function starts(input: Input, date: string, v: Venue, candidates: Leg[], previous: Stop[]) {
+  const earliest = previous.at(-1)?.end ?? 0
+  const first = hours(input, v, date)?.[0]
+  const times = new Set<number>([earliest, first ?? earliest])
+  if (!previous.length) times.add(input.start ?? 1140)
+  for (const { person, ready, approach } of candidates) {
+    for (const w of person.windows) {
+      if (w.date !== date) continue
+      const from = Math.max(earliest, w.start + approach, ready)
+      const until = after(w.start, w.end) - v.minutes
+      times.add(from)
+      if (!previous.length) {
+        times.add(until)
+        for (let t = Math.ceil(from / 30) * 30; t <= until; t += 30) times.add(t)
+      }
+    }
+  }
+  const midnight = Date.parse(date) - 5 * 3600000
+  return [...times].filter(t => t >= earliest && t < 2880 &&
+    (input.simulation || midnight + t * 60000 >= (input.now ?? Date.now()))).sort((a, b) => a - b)
+}
+
+function score(input: Input, stops: Stop[], shares: Record<string, Share>) {
+  let requested = 0
+  let served = 0
+  let fit = 0
+  const travel: number[] = []
+  for (const person of input.replies) {
+    for (const activity of [input.anchor, ...input.optional]) {
+      const intent = interest(input, person, activity)
+      const weight = intent === 'yes' ? 1 : intent === 'maybe' ? 0.5 : 0
+      requested += weight
+      if (stops.some(s => s.venue.activity === activity && s.ids.includes(person.id))) served += weight
+    }
+    const share = shares[person.id]
+    if (!share) continue
+    if (share.total !== null) {
+      const limit = person.budget * 100
+      fit += share.total <= limit ? 1 : 0.5 * limit / share.total
+    }
+    const minutes = share.transfers.reduce<number>((n, t) => n + (t ?? 120), 0)
+    travel.push(minutes)
+  }
+  travel.sort((a, b) => a - b)
+  const n = travel.length
+  const median = (travel[Math.floor((n - 1) / 2)] + travel[Math.floor(n / 2)]) / 2
+  const transit = Math.max(0, 1 - (median + travel[n - 1]) / 480)
+  const reliability = stops.reduce((total, s) =>
+    total + (s.total === null ? 0 : 0.7) + (s.hoursKnown ? 0.3 : 0), 0) / stops.length
+  return 30 * stops[0].ids.length / input.expected + 25 * fit / n +
+    20 * served / Math.max(0.5, requested) + 15 * transit + 10 * reliability
+}
+
+const fees = { taxBps: 0, taxBase: 'original' as const, serviceBps: 0, fixed: 0 }
+function evaluate(input: Input, date: string, base: Plan | undefined, venue: Venue,
+  start: number, group: Leg[], hoursKnown: boolean): Plan {
+  const prior = base?.stops ?? []
+  const end = start + venue.minutes
+  const { cost, source, item } = basket(input, venue)
+  const bill = cost === null ? null : checkout({
+    date, start, end, branchId: venue.id, channel: 'dine-in', fees,
+    people: group.map(({ person }) => ({
+      id: person.id, eligible: cost, excluded: 0, card: person.card
+    }))
+  }, input.simulation && !input.disableOffer ? [exampleOffer] : [])
+  const ids = group.map(l => l.person.id)
+  const stop: Stop = {
+    venue, start, end, ids, item, source, hoursKnown,
+    transfer: base ? transfer(input, prior[prior.length - 1].venue.id, venue.id) : 0,
+    total: bill?.total ?? null, full: bill?.full ?? null, saved: bill?.saved ?? 0
+  }
+  const stops = [...prior, stop]
+  const shares: Record<string, Share> = Object.create(null)
+  let constrained = false
+  let maybe = false
+  let unknownTransfer = false
+  for (const person of input.replies) {
+    const i = ids.indexOf(person.id)
+    const old = base?.shares[person.id]
+    if (i < 0 && !old) continue
+    const portion = i < 0 ? 0 : bill?.shares[i] ?? null
+    const total = add(old ? old.total : 0, portion)
+    const full = add(old ? old.full : 0, i < 0 ? 0 : bill?.fullShares[i] ?? null)
+    const tentative = !!old?.tentative || (i >= 0 && interest(input, person, venue.activity) === 'maybe')
+    const transfers = [...(old?.transfers ?? prior.map(() => 0)), i < 0 ? 0 : group[i].minutes]
+    shares[person.id] = {
+      total, full, high: full, transfers, tentative,
+      byStop: [...(old?.byStop ?? prior.map(() => 0)), portion],
+      over: total !== null && total > person.budget * 100,
+      advance: person.id === bill?.payer ? bill.total : old?.advance
+    }
+    if (person.needs?.trim() || (person.homeBy !== undefined && person.homeMinutes === undefined)) constrained = true
+    if (tentative) maybe = true
+    if (transfers.includes(null)) unknownTransfer = true
+  }
+  const total = add(base ? base.total : 0, stop.total)
+  const full = add(base ? base.full : 0, stop.full)
+  const warnings: string[] = []
+  if (total === null) warnings.push('Cost incomplete. Confirm an all-in price before locking.')
+  if (stops.some(s => !s.hoursKnown)) warnings.push('Check opening hours with the venue.')
+  if (unknownTransfer) warnings.push('Travel time unknown. Confirm the connection before locking.')
+  if (constrained) warnings.push('Private requirements still need confirmation.')
+  const lockable = warnings.length === 0
+  if (maybe) warnings.push('Tentative stops need confirmation at approval.')
+  const why = `${stops.map(s => s.ids.length + ' of ' + input.expected + ' for ' +
+    s.venue.activity.toLowerCase()).join(', ')}.`
+  if (stops[0].ids.length < input.expected) warnings.push('Some friends are missing. Check replies or try another time.')
+  return {
+    date, stops, shares, full, total, saved: (base?.saved ?? 0) + stop.saved,
+    complete: total !== null, payer: base?.payer ?? bill?.payer,
+    lockable, warnings, why,
+    score: score(input, stops, shares)
+  }
+}
+
+function* subsets(legs: Leg[], exhaustive: boolean) {
+  if (legs.length === 0) return
+  yield legs
+  if (exhaustive) {
+    const max = 2 ** legs.length - 1
+    for (let mask = max - 1; mask > 0; mask--) yield legs.filter((_, i) => mask & (1 << i))
+  } else {
+    // Keep the full group, the definite attendees, and single omissions in the beam.
+    const definite = legs.filter(l => !l.person.needs && l.minutes !== null)
+    if (definite.length && definite.length !== legs.length) yield definite
+    if (legs.length > 1) for (const leg of legs) yield legs.filter(l => l !== leg)
+  }
+}
+
+function expand(input: Input, date: string, activity: Activity, base?: Plan) {
+  const out: Plan[] = []
+  const previous = base?.stops ?? []
+  for (const venue of input.venues) {
+    if (venue.activity !== activity || (!base && input.branchId && venue.id !== input.branchId)) continue
+    const candidates = legs(input, venue, previous)
+    const cost = basket(input, venue).cost
+    const seen = new Set<string>()
+    for (const start of starts(input, date, venue, candidates, previous)) {
+      const end = start + venue.minutes
+      const status = open(input, venue, date, start, end)
+      if (status === false) continue
+      const ready = candidates.filter(l => start >= l.ready &&
+        available(l.person, date, start - l.approach, end))
+      const included = ready.filter(({ person }) => {
+        if (person.max === undefined) return true
+        const known = base?.shares[person.id]?.byStop.reduce<number>((a, b) => a + (b ?? 0), 0) ?? 0
+        const risk = base?.shares[person.id]?.high ?? known
+        return risk + (cost ?? 0) <= person.max * 100
+      })
+      // A hard ceiling rules out this anchor for the whole group, never just the cheapest-to-drop person.
+      if (!included.length || (!base && included.length !== ready.length)) continue
+      if (!base) {
+        out.push(evaluate(input, date, base, venue, start, included, status === true))
+        continue
+      }
+      const key = JSON.stringify([status, included.map(l => l.person.id)])
+      if (seen.has(key)) continue
+      seen.add(key)
+      for (const group of subsets(included, input.replies.length <= 5)) {
+        out.push(evaluate(input, date, base, venue, start, group, status === true))
+      }
+    }
+  }
+  return out
+}
+
+function rank(preferred: number) {
+  const deviation = (p: Plan) => Math.abs(p.stops[0].start - preferred)
+  return (a: Plan, b: Plan) => b.stops[0].ids.length - a.stops[0].ids.length ||
+    Number(b.lockable) - Number(a.lockable) || Number(b.complete) - Number(a.complete) ||
+    b.score - a.score || deviation(a) - deviation(b) ||
+    (a.total ?? Infinity) - (b.total ?? Infinity) ||
+    a.date.localeCompare(b.date) || a.stops[0].start - b.stops[0].start ||
+    a.stops[0].venue.id.localeCompare(b.stops[0].venue.id)
+}
+
+function distinct(p: Plan, best: Plan) {
+  if (p.date !== best.date || Math.abs(p.stops[0].start - best.stops[0].start) >= 60) return true
+  if (p.stops.length !== best.stops.length ||
+      p.stops.some((s, i) => s.venue.activity !== best.stops[i].venue.activity)) return true
+  return p.total !== null && best.total !== null && p.total < best.total && p.total <= best.total * 0.9 &&
+    p.stops.every((s, i) => s.ids.length === best.stops[i].ids.length &&
+      s.ids.every(id => best.stops[i].ids.includes(id)))
+}
+
+/** Pure search against the server's snapshot. Keep the returned allocations private. */
+export function plan(snapshot: Input): Plan[] {
+  if (!snapshot.replies.length || snapshot.replies.length > 8) return []
+  const input = {
+    ...snapshot, now: snapshot.now ?? Date.now(),
+    venues: snapshot.venues.filter(v => v.id.startsWith('example:') === !!snapshot.simulation),
+    optional: [...new Set(snapshot.optional)].filter(a => a !== snapshot.anchor)
+  }
+  const compare = rank(input.start ?? 1140)
+  const all: Plan[] = []
+  for (const date of input.dates) {
+    let options = expand(input, date, input.anchor).sort(compare)
+    for (const activity of input.optional) {
+      if (!options.length) break
+      const beam = input.replies.length <= 5 && input.optional.length === 1 ? 64 : 16
+      const expanded = options.slice(0, beam).flatMap(p => expand(input, date, activity, p))
+      options = [...options, ...expanded].sort(compare).slice(0, 128)
+    }
+    all.push(...options)
+  }
+  const best = all.sort(compare)[0]
+  if (!best) return []
+  const selected: Plan[] = [best]
+  const sameAttendance = all.filter(p => p.stops[0].ids.length === best.stops[0].ids.length)
+  // Show a change of itinerary before filling every slot with near-identical time shifts.
+  const variation = sameAttendance.find(p => p.stops.length !== best.stops.length)
+  if (variation) selected.push(variation)
+  for (const candidate of sameAttendance) {
+    if (selected.every(p => distinct(candidate, p))) selected.push(candidate)
+    if (selected.length === 3) break
+  }
+  return selected
+}

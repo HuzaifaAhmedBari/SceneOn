@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.hosting/
+media/
+.env*
+!.env.example
+*.sqlite*
+*.log
+.tmp/
+test-results/
+playwright-report/
+.wrangler/
+.vercel/
+*.tgz
+*.tar.gz
+*.tsbuildinfo
