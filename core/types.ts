@@ -40,6 +40,7 @@ export type Input = {
   branchId?: string
   quoteRupees?: number
   quoteHours?: number[]
+  additionalQuotes?: {branchId:string;quoteRupees:number;quoteHours?:number[]}[]
   disableOffer?: boolean
   simulation?: boolean
   start?: number // preferred anchor start

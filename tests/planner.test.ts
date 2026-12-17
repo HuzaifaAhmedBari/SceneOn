@@ -365,3 +365,37 @@ test('allocation stress across every supported group size with a remainder and m
     }
   }
 })
+
+test('quoted optional branch uses only the named venue with individual travel buffers', () => {
+  const input = catalogue()
+  input.branchId = 'a'
+  input.quoteRupees = 1350
+  input.optional = ['Gaming']
+  input.venues.push({ ...input.venues[0], id: 'b', activity: 'Gaming', minutes: 30, hours: undefined })
+  input.venues.push({ ...input.venues[0], id: 'c', activity: 'Gaming', minutes: 30, hours: [900, 1440] })
+  input.additionalQuotes = [{ branchId: 'b', quoteRupees: 450, quoteHours: [1200, 1440] }]
+  for (const r of input.replies) r.transferMinutes = 20
+  const [chosen] = plan(input)
+  assert.deepEqual(chosen.stops.map(s => s.venue.id), ['a', 'b'])
+  assert.deepEqual(chosen.stops.map(s => s.source), ['group', 'group'])
+  assert.equal(chosen.stops[1].start, 1250)
+  assert.equal(chosen.shares.judge.total, 180000)
+  assert.equal(chosen.total, 810000)
+  assert.equal(chosen.lockable, true)
+  checkSum(chosen)
+  input.additionalQuotes[0].quoteHours = undefined
+  const pending = plan(input).find(p => p.stops.length === 2)
+  assert.equal(pending?.lockable, false)
+  assert.equal(pending?.stops[1].venue.id, 'b')
+})
+
+test('a current published subtotal beats a branch with no menu, and both stay unpriced', () => {
+  const input = catalogue()
+  input.venues[0].chargesIncluded = false
+  input.venues.push({ ...input.venues[0], id: 'z-listed' })
+  input.venues[0].items = []
+  const [best] = plan(input)
+  assert.equal(best.stops[0].venue.id, 'z-listed')
+  assert.equal(best.total, null)
+  assert.equal(best.lockable, false)
+})
