@@ -3,10 +3,11 @@
 }
 :root {
 	--paper: #fffaf1;
-	--ink: #261832;
-	--orange: #e44721;
-	--lime: #d4f376;
-	--purple: #c4afff;
+	--primary: #261832;
+	--ink: var(--primary);
+	--secondary: #c63b18;
+	--accent: #d4f376;
+	--wash: #ffebe3;
 	--hair: #ded7d1;
 	--soft: #665c6b;
 	font:
@@ -31,7 +32,7 @@ summary {
 button,
 .button {
 	border: 1.5px solid var(--ink);
-	border-radius: 14px;
+	border-radius: 11px;
 	min-height: 46px;
 	display: inline-flex;
 	justify-content: center;
@@ -66,7 +67,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-	outline: 3px solid #7751d5;
+	outline: 3px solid var(--secondary);
 	outline-offset: 3px;
 }
 h1,
@@ -167,7 +168,7 @@ nav {
 .brand:hover,
 .text:hover {
 	box-shadow: none !important;
-	color: var(--orange);
+	color: var(--secondary);
 }
 .text {
 	font-size: 0.94rem;
@@ -177,19 +178,19 @@ nav {
 	grid-template-columns: 1fr 1.06fr;
 	align-items: center;
 	gap: 4%;
-	padding: clamp(48px, 6vw, 88px) 0 clamp(80px, 8vw, 108px);
+	padding: clamp(48px, 5vw, 76px) 0 clamp(80px, 7vw, 104px);
 }
 .pitch small {
-	color: #a83716;
+	color: var(--secondary);
 }
 .pitch h1 {
-	font-size: clamp(3rem, 4.86vw, 4.22rem);
+	font-size: clamp(3rem, 4.72vw, 4.13rem);
 	line-height: 0.98;
-	letter-spacing: -0.066em;
+	letter-spacing: -0.06em;
 	margin: 20px 0 23px;
 }
 .pitch h1 span {
-	color: var(--orange);
+	color: var(--secondary);
 }
 .pitch p {
 	font-size: clamp(1.1rem, 1.45vw, 1.29rem);
@@ -211,7 +212,7 @@ nav {
 	color: white;
 }
 .secondary {
-	background: var(--lime);
+	background: var(--accent);
 }
 .note {
 	gap: 8px;
@@ -221,15 +222,15 @@ nav {
 }
 .art {
 	position: relative;
-	height: clamp(410px, 37vw, 512px);
+	height: clamp(394px, 34vw, 466px);
 }
 .hero-img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	border-radius: 38px;
+	border-radius: 24px;
 	border: 2px solid var(--ink);
-	box-shadow: 5px 6px var(--ink);
+	box-shadow: 3px 4px var(--ink);
 }
 .ticket {
 	position: absolute;
@@ -268,7 +269,7 @@ nav {
 	margin-left: auto;
 }
 .save {
-	background: var(--lime);
+	background: var(--accent);
 	border: 1.5px solid var(--ink);
 	padding: 5px 12px;
 	border-radius: 99px;
@@ -291,7 +292,7 @@ nav {
 	align-items: flex-start;
 }
 .tile {
-	background: var(--purple);
+	background: var(--wash);
 	width: 52px;
 	height: 52px;
 	border-radius: 16px;
@@ -300,12 +301,21 @@ nav {
 	font-size: 1.38rem;
 	flex: none;
 }
-.feature:nth-child(2) .tile,
-.stop:nth-of-type(2) .tile {
-	background: #ffc19d;
+.feature .tile {
+	background: transparent;
+	color: var(--secondary);
+	width: 34px;
+	height: 34px;
+	font-size: 1.55rem;
 }
-.feature:nth-child(3) .tile {
-	background: var(--lime);
+.stop .tile {
+	background: var(--wash);
+	color: var(--secondary);
+	border-radius: 50%;
+}
+.stop:nth-of-type(2) .tile {
+	color: var(--primary);
+	background: var(--accent);
 }
 .feature p {
 	max-width: 255px;
@@ -328,11 +338,11 @@ footer {
 	margin: 32px auto 65px;
 }
 .panel {
-	border-radius: 24px;
+	border-radius: 18px;
 	padding: clamp(19px, 2.4vw, 32px);
 	background: white;
-	border: 1.5px solid var(--ink);
-	box-shadow: 3px 4px var(--ink);
+	border: 1px solid var(--hair);
+	box-shadow: 0 4px 0 rgba(38, 24, 50, 0.035);
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
@@ -363,10 +373,46 @@ footer {
 	padding: 9px 13px;
 	font-size: 0.93rem;
 }
-.chips button[aria-pressed] {
-	background: var(--ink);
-	color: white;
+.chips button[aria-pressed="true"] {
+	background: var(--accent);
+	color: var(--ink);
+	border-color: var(--ink);
+	box-shadow: inset 0 0 0 1px var(--ink);
 }
+.chips button[aria-pressed="false"] {
+	border-color: #b5adba;
+}
+.chips button[aria-pressed="true"]:not(:has(svg))::before {
+	content: "✓";
+	font-weight: 850;
+}
+.chips button[aria-pressed="true"] {
+	gap: 5px;
+}
+@media (max-width: 380px) {
+	.intent .chips button[aria-pressed] {
+		padding-inline: 6px;
+	}
+}
+form .wide[type="submit"] {
+	margin-top: 4px;
+}
+@media (max-width: 360px) {
+	form .wide[type="submit"] {
+		font-size: 0.94rem;
+		padding-inline: 9px;
+	}
+}
+form input,
+form textarea,
+form select {
+	scroll-margin-bottom: 95px;
+}
+.chips button:focus-visible,
+.switch:focus-visible {
+	outline-offset: 3px;
+}
+
 fieldset {
 	margin: 0;
 	border: 0;
@@ -482,7 +528,7 @@ details[open] > summary:after {
 	padding-inline: 10px;
 }
 .replies {
-	background: #f2ecff;
+	background: var(--paper);
 	border-radius: 16px;
 	padding: 20px;
 }
@@ -508,7 +554,7 @@ details[open] > summary:after {
 }
 .example {
 	text-align: center;
-	background: var(--purple);
+	background: var(--wash);
 	padding: 8px;
 	font-weight: 700;
 	font-size: 0.89rem;
@@ -522,17 +568,17 @@ details[open] > summary:after {
 }
 .bill h1 {
 	font-size: clamp(3.3rem, 5vw, 4.5rem);
-	color: var(--lime);
+	color: var(--accent);
 	margin: 6px 0 10px;
 }
 .bill .unknown {
 	font-size: 2.3rem;
 }
 .bill p {
-	color: #ede5fa;
+	color: var(--paper);
 }
 .bill p.saving {
-	color: var(--lime);
+	color: var(--accent);
 	font-weight: 700;
 }
 .bill .line,
@@ -540,7 +586,7 @@ details[open] > summary:after {
 	border-color: #675973;
 }
 .bill small {
-	color: #dcc9ff;
+	color: var(--accent);
 }
 .switch {
 	justify-content: space-between;
@@ -571,7 +617,7 @@ details[open] > summary:after {
 	transition: transform 0.16s;
 }
 .switch[aria-checked="true"] i {
-	background: var(--lime);
+	background: var(--accent);
 }
 .switch[aria-checked="true"] i:after {
 	transform: translateX(18px);
@@ -608,7 +654,7 @@ a {
 	text-underline-offset: 3px;
 }
 .warning {
-	background: #fff2cf;
+	background: var(--paper);
 	border-radius: 12px;
 	color: var(--ink);
 	padding: 12px;
@@ -629,7 +675,7 @@ a {
 	border: 1px solid white;
 }
 .danger {
-	background: #952d20;
+	background: var(--secondary);
 }
 .progress {
 	position: fixed;
@@ -637,7 +683,7 @@ a {
 	z-index: 10;
 	width: 100%;
 	height: 4px;
-	background: var(--orange);
+	background: var(--secondary);
 }
 @media (max-width: 1100px) {
 	.hero {
@@ -771,7 +817,7 @@ a {
 		left: 2%;
 		gap: 10px;
 		padding: 14px 12px;
-		border-radius: 14px;
+		border-radius: 11px;
 		box-shadow: 2px 3px var(--ink);
 		bottom: -43px;
 	}

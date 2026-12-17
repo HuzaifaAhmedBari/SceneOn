@@ -1,3 +1,4 @@
+import { potential } from "./potential.ts";
 import { z } from "zod";
 import { plan } from "../core/planner.ts";
 import { demo } from "../core/demo.ts";
@@ -94,7 +95,11 @@ const responseSchema = z.strictObject({
 	origin: label(50).optional(),
 	needs: label(160).optional(),
 	card: z
-		.strictObject({ bank: label(40), product: label(40), willing: z.boolean() })
+		.strictObject({
+			bank: label(40),
+			product: label(40).refine((v) => !/[0-9]/.test(v)),
+			willing: z.boolean(),
+		})
 		.optional(),
 });
 class Problem extends Error {
@@ -195,7 +200,15 @@ function view(g: Group, rev: number, session: string, plans: Plan[]): State {
 		names: g.replies.map((r) => r.name),
 		approved: g.approvals.includes(id),
 		conflict: g.conflicts.includes(id),
-		plans: plans.map((p) => safe(p, id, g.approvals)),
+		plans: plans.map((p) => ({
+			...safe(p, id, g.approvals),
+			potential: g.demo
+				? undefined
+				: potential(
+						p,
+						g.replies.find((r) => r.id === id),
+					),
+		})),
 		chosen,
 		locked:
 			g.locked && safe(g.locked.plan, id, Object.keys(g.locked.plan.shares)),
@@ -224,11 +237,16 @@ export async function api(req: Request, db: Binding, revision: string) {
 		);
 		check(
 			req.headers.get("content-type") === "application/json" &&
-				req.headers.get("x-groupsync") === "1" &&
+				req.headers.get("x-sceneon") === "1" &&
 				(!req.headers.get("origin") ||
 					req.headers.get("origin") === url.origin),
 			"Request refused",
 			403,
+		);
+		check(
+			Number(req.headers.get("content-length") || 0) < 50000,
+			"Request too large",
+			413,
 		);
 		const text = await req.text();
 		check(text.length <= 12000, "Request too large", 413);
@@ -253,7 +271,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 					"Set-Cookie":
 						"gs=" +
 						token +
-						"; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000" +
+						"; HttpOnly; SameSite=Lax; Path=/; Max-Age=5616000" +
 						(url.protocol === "https:" ? "; Secure" : ""),
 				};
 		const now = Date.now();
@@ -335,8 +353,26 @@ export async function api(req: Request, db: Binding, revision: string) {
 			g.members[session] = rand();
 		} else {
 			check(id, "Open your invitation on this device first.", 403);
-			if (duplicate || action === "read" || action === "join" || (fresh && row))
-				return json(view(g, rev, session, calculate(g)), 200, headers);
+			if (
+				duplicate ||
+				action === "read" ||
+				action === "join" ||
+				(fresh && row)
+			) {
+				const current = calculate(g);
+				const expected = await hash(JSON.stringify(current[g.choice] || null));
+				if (g.fingerprint && g.fingerprint !== expected) {
+					g.approvals = [];
+					g.version += 1;
+					for (const p of current) {
+						p.lockable = false;
+						p.warnings.unshift(
+							"Hours, costs or available times changed. Save your reply again to refresh this proposal.",
+						);
+					}
+				}
+				return json(view(g, rev, session, current), 200, headers);
+			}
 			if (!fresh)
 				check(
 					data.rev === rev,
@@ -348,7 +384,17 @@ export async function api(req: Request, db: Binding, revision: string) {
 				g.invite = rand();
 			} else if (action === "leave") {
 				if (g.owner === session) {
-					await sql("DELETE FROM outings WHERE id=? AND rev=?", gid, rev).run();
+					check(
+						(
+							await sql(
+								"DELETE FROM outings WHERE id=? AND rev=?",
+								gid,
+								rev,
+							).run()
+						).meta.changes === 1,
+						"Plan changed. Review before deleting.",
+						409,
+					);
 					return json({ left: true });
 				}
 				delete g.members[session];

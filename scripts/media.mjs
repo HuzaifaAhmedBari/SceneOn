@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { copyFileSync, existsSync, readdirSync } from 'node:fs'
 import {
   openBrowser, provenance, root, manifest, now, save, digest, probe,
-  ensure, json, requireTrue, safeId,
+  ensure, json, requireTrue, safeId, trimPoint,
 } from './media-common.mjs'
 import { stories, prepare, runSteps, monitor } from './media-shots.mjs'
 import { render } from './media-render.mjs'
@@ -14,7 +14,7 @@ const baseURL = process.env.BASE_URL || 'http://localhost:4173'
 const args = argv.filter(item => !item.startsWith('--'))
 const scenarios = args.length ? args : ['opening', 'demo']
 const day = () => now().slice(0, 10)
-const inbox = ensure(join(root, 'inbox'))
+const inbox = ensure(join(root, 'phone'))
 const takeId = scenario => [day(), scenario, randomUUID().slice(0, 8)].join('-')
 
 async function run(browser, scenario, info) {
@@ -27,7 +27,7 @@ async function run(browser, scenario, info) {
     permissions: ['clipboard-write', 'clipboard-read'], serviceWorkers: 'block',
   }
   const take = {
-    info, id: takeId(scenario), rawDir, scenario, device: `Playwright • Chromium ${browser.version()}`,
+    info, brand: 'SceneOn', id: takeId(scenario), rawDir, scenario, device: `Playwright • Chromium ${browser.version()}`,
     phone: false, slot: story.slot, viewport: story.view, events: [], upload: null, youtubeURL: null,
     dashboardConfirmation: null, status: 'checking', checkedAt: now(),
   }
@@ -40,6 +40,8 @@ async function run(browser, scenario, info) {
       const page = await smoke.newPage()
       const group = monitor(page, baseURL)
       await page.goto(baseURL, { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('create').waitFor()
+      requireTrue(/scene\s*on/i.test(await page.title()) || /scene\s*on/i.test(await page.locator('body').innerText()), 'Wrong build. SceneOn branding missing.')
       try {
         if (story.simulated) take.hero = join(rawDir, `${take.id}-estimate.png`)
         await runSteps(page, story, performance.now(), [], group, true, await guest?.newPage(), take.hero)
@@ -65,6 +67,15 @@ async function run(browser, scenario, info) {
       await page.goto(baseURL, { waitUntil: 'domcontentloaded' })
       await page.getByTestId('create').waitFor()
       await page.evaluate(() => document.fonts.ready)
+      const screens = [page, friend].filter(Boolean)
+      await Promise.all(screens.map(screen => screen.evaluate(() => {
+        const mark = document.createElement('div')
+        mark.id = 'preroll'
+        mark.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#00ff00'
+        document.documentElement.append(mark)
+      })))
+      await page.waitForTimeout(400)
+      await Promise.all(screens.map(screen => screen.evaluate(() => document.getElementById('preroll').remove())))
       const stamp = performance.now()
       try {
         await runSteps(page, story, stamp, take.events, group, false, friend)
@@ -81,12 +92,12 @@ async function run(browser, scenario, info) {
       if (second) {
         const raw = await second.path()
         const duration = Number(probe(raw).format.duration)
-        take.friend = { raw, duration, rawHash: digest(raw), offset: Math.max(0, duration - take.screenTime + .08) }
+        take.friend = { raw, duration, rawHash: digest(raw), offset: trimPoint(raw) }
       }
     }
     take.rawHash = digest(take.raw)
     take.rawDuration = Number(probe(take.raw).format.duration)
-    take.offset = Math.max(0, Math.round((take.rawDuration - take.screenTime + .08) * 1000) / 1000)
+    take.offset = trimPoint(take.raw)
     if (release) requireTrue((await provenance(baseURL, true)).sha === info.sha, 'Revision changed during this take')
     take.status = 'captured'
     save(take)
@@ -120,7 +131,7 @@ async function ingest(browser) {
     copyFileSync(file, raw)
     const rawDuration = Number(probe(raw).format.duration)
     const take = {
-      info, id, rawDir, scenario: clip.scenario, slot: stories[clip.scenario].slot, device, phone: true, startedAt, endedAt, offset, raw,
+      info, brand: 'SceneOn', id, rawDir, scenario: clip.scenario, slot: stories[clip.scenario].slot, device, phone: true, startedAt, endedAt, offset, raw,
       rawHash: digest(raw), rawDuration, events: [], upload: null, youtubeURL: null, dashboardConfirmation: null, status: 'captured',
     }
     save(take)
@@ -130,8 +141,18 @@ async function ingest(browser) {
 
 const browser = await openBrowser()
 try {
-  if (argv.includes('--resume')) {
+  if (argv.includes('--recut')) {
     const take = json(manifest(args[0]))
+    requireTrue(take.brand === 'SceneOn', 'Record SceneOn again before editing')
+    const offset = Number(args[1])
+    requireTrue(take.status === 'rendered' && !take.upload && !take.youtubeURL && Number.isFinite(offset) && offset >= 0, 'Recut an unpublished edit with a measured trim point')
+    const id = takeId(take.scenario)
+    const recut = { ...take, sourceTake: take.id, id, offset, status: 'captured', playback: null, technical: null, verifiedAt: null }
+    save(recut)
+    await render(browser, recut)
+  } else if (argv.includes('--resume')) {
+    const take = json(manifest(args[0]))
+    requireTrue(take.brand === 'SceneOn', 'Record SceneOn again before editing')
     requireTrue(take.status === 'captured' && !take.upload && !take.youtubeURL, 'Only an unexported capture may resume')
     await render(browser, take)
   } else if (argv.includes('--inbox') || argv.includes('--watch')) {

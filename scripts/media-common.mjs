@@ -29,6 +29,22 @@ export const manifest = id => join(ensure(join(root, 'manifest')), `${safeId(id)
 export const save = take => persist(manifest(take.id), take)
 export const ff = (...args) => execFileSync(ffmpeg.path, ['-v', 'error', '-nostdin', '-y', ...args], { stdio: 'inherit', windowsHide: true })
 export const probe = path => JSON.parse(execFileSync(ffprobe.path, ['-v', 'error', '-show_format', '-show_streams', '-of', 'json', path], { windowsHide: true }))
+
+// Playwright can append a still tail when video encoding runs behind real time.
+// Locate the actual end of the green preroll, independent of that extra duration.
+export function trimPoint(file) {
+  const pixels = execFileSync(ffmpeg.path, [
+    '-v', 'error', '-i', file, '-t', '40', '-vf', 'fps=25,crop=20:20:4:4,scale=1:1',
+    '-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1',
+  ], { windowsHide: true })
+  let last = -1
+  for (let i = 0; i < pixels.length; i += 3) {
+    if (pixels[i] < 40 && pixels[i + 1] > 220 && pixels[i + 2] < 40) last = i / 3
+    else if (last >= 0) break
+  }
+  requireTrue(last >= 0, 'Missing preroll marker. Retake required.')
+  return (last + 3) / 25
+}
 export const openBrowser = () => chromium.launch({
   channel: process.env.MEDIA_BROWSER || (existsSync(chromium.executablePath()) ? 'chromium' : 'chrome'),
   headless: true,

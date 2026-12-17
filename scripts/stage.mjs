@@ -19,7 +19,7 @@ cpSync("drizzle", ".hosting/drizzle", { recursive: true });
 cpSync("scripts/package-site.mjs", ".hosting/scripts/package.mjs");
 writeFileSync(
 	".hosting/README.md",
-	"# GroupSync\n\nBuilt from https://github.com/HuzaifaAhmedBari/SceneOn/commit/" +
+	"# SceneOn\n\nBuilt from https://github.com/HuzaifaAhmedBari/SceneOn/commit/" +
 		sha +
 		"\n",
 );

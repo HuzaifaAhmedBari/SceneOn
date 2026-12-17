@@ -11,10 +11,10 @@ async function bars(browser, take, work, width, height) {
   const page = await browser.newPage({ viewport: { width, height } })
   const big = width > height * 6
   const label = take.phone ? 'Phone recording' : (take.info.release ? 'Browser recording' : 'Browser backup')
-  const chip = stories[take.scenario].simulated ? 'Simulated group and example offer' : (take.info.local ? 'Local build' : 'GroupSync')
+  const chip = stories[take.scenario].simulated ? 'Simulated group and example offer' : (take.info.local ? 'Local build' : 'SceneOn')
   await page.setContent(`<style>${fonts()}${[
     '*{box-sizing:border-box}body{margin:0;background:#261832;color:#fffaf1;font-family:DM;padding:0 48px;display:flex;align-items:center;justify-content:center;flex-direction:column;height:100vh;}',
-    `div{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:700;font-size:${big ? 23 : 27}px;color:#c4afff;margin-bottom:7px}`,
+    `div{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:700;font-size:${big ? 23 : 27}px;color:#ffebe3;margin-bottom:7px}`,
     `span{color:#d4f376;text-transform:uppercase;letter-spacing:2px}p{width:100%;margin:0;font:650 ${big ? 46 : 52}px/1.06 DM;letter-spacing:-.02em;white-space:pre}`,
   ].join('')}</style><div><span></span><b></b></div><p></p>`)
   await page.locator('b').evaluate((element, text) => element.textContent = text, `${label}   ·   ${chip}`)
@@ -41,7 +41,7 @@ async function bars(browser, take, work, width, height) {
   return list.replaceAll('\\', '/')
 }
 
-async function thumbnail(browser, take, target, frame) {
+export async function thumbnail(browser, take, target, frame) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
   const demo = stories[take.scenario].simulated
   const main = demo ? 'Dinner for five.<br>Gaming for<br>three<span>.</span>' : 'Five friends.<br>One dinner<br>invite<span>.</span>'
@@ -49,13 +49,13 @@ async function thumbnail(browser, take, target, frame) {
   const image = readFileSync(frame, 'base64')
   const css = [
     '*{box-sizing:border-box}body{margin:0;background:#261832;color:#fffaf1;font:750 42px DM;padding:62px;overflow:hidden}',
-    'header{display:flex;align-items:center;gap:15px;letter-spacing:-1.5px}i{display:block;width:46px;height:46px;border:11px solid #ff5b35;border-radius:50%;box-shadow:19px 0 #c4afff;margin-right:18px}',
+    `header{display:flex;align-items:center;gap:10px;letter-spacing:-1.5px}i{width:64px;height:64px;background:url(data:image/svg+xml;base64,${readFileSync('public/mark.svg','base64')})}`,
     'h1{font:790 98px/.96 Bric;letter-spacing:-.05em;margin:65px 0 40px}span{color:#ff5b35}',
     'strong{display:inline-block;background:#d4f376;color:#261832;font:790 39px DM;padding:10px 24px 13px;border-radius:42px;letter-spacing:-.03em}',
-    'p{font:560 24px DM;color:#c4afff;margin-top:31px}article{position:absolute;top:48px;right:55px;width:484px;height:624px;transform:rotate(3deg);background:#fffaf1;box-shadow:14px 16px #ff5b35;border-radius:35px;overflow:hidden;border:9px solid #fffaf1}',
+    'p{font:560 24px DM;color:#ffebe3;margin-top:31px}article{position:absolute;top:48px;right:55px;width:484px;height:624px;transform:rotate(3deg);background:#fffaf1;box-shadow:14px 16px #ff5b35;border-radius:35px;overflow:hidden;border:9px solid #fffaf1}',
     'img{width:100%;height:100%;object-fit:cover;object-position:center top}',
   ].join('')
-  await page.setContent(`<style>${fonts()}${css}</style><header><i></i>GroupSync</header><h1>${main}</h1><strong>${note}</strong><p>${demo ? 'Simulated group and example offer' : `Karachi  /  ${take.startedAt.slice(0, 10)}`}</p><article><img src="data:image/png;base64,${image}"></article>`)
+  await page.setContent(`<style>${fonts()}${css}</style><header><i></i>SceneOn</header><h1>${main}</h1><strong>${note}</strong><p>${demo ? 'Simulated group and example offer' : `Karachi  /  ${take.startedAt.slice(0, 10)}`}</p><article><img src="data:image/png;base64,${image}"></article>`)
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: target })
   await page.close()
@@ -80,7 +80,7 @@ export async function render(browser, take) {
     verifiedCommit: Boolean(take.info.release && take.info.matches && take.info.remoteVerifiedAt),
   }))
   const track = await bars(browser, take, work, width, band)
-  const stem = portrait ? `daily-${take.slot}-${take.startedAt.slice(0, 10)}` : 'groupsync-demo'
+  const stem = portrait ? `daily-${take.slot}-${take.startedAt.slice(0, 10)}` : 'sceneon-demo'
   const dir = ensure(join(root, 'exports', take.id))
   const output = join(dir, stem)
   const filters = [
@@ -98,7 +98,7 @@ export async function render(browser, take) {
   writeFileSync(`${output}.txt`, `${take.cues.map(({ text }) => text.replaceAll('\n', ' ')).join('\n')}\n`)
   const frame = join(work, 'hero.png')
   if (take.hero) copyFileSync(take.hero, frame)
-  else ff('-ss', portrait ? '14.5' : '15', '-i', source, '-frames:v', '1', frame)
+  else ff('-ss', String(offset + (take.scenario === 'opening' ? 16 : take.scenario === 'sync' ? 21 : 15)), '-i', source, '-frames:v', '1', frame)
   await thumbnail(browser, take, `${output}-thumbnail.png`, frame)
   take.output = output
   take.outputHash = digest(`${output}.mp4`)

@@ -43,13 +43,20 @@ async function request(
 ): Promise<State & { left?: boolean }> {
 	const res = await fetch("/api", {
 		method: "POST",
-		headers: { "Content-Type": "application/json", "X-GroupSync": "1" },
+		headers: { "Content-Type": "application/json", "X-SceneOn": "1" },
 		body: JSON.stringify({ action, id, rev, value, key }),
 		signal: AbortSignal.timeout(12000),
 	});
 	const body = await res.json();
 	if (!res.ok) throw new Error(body.error || "Could not update. Please retry.");
 	return body;
+}
+function recent() {
+	try {
+		return localStorage.getItem("lastGroup");
+	} catch {
+		return null;
+	}
 }
 function App() {
 	const [screen, setScreen] = useState<Screen>(
@@ -97,10 +104,18 @@ function App() {
 			const old = g?.plans[g.chosen]?.mine?.total;
 			const next = await request(action, id, g?.rev, value);
 			if (next.left) {
+				try {
+					localStorage.removeItem("lastGroup");
+				} catch {}
 				home();
 				return;
 			}
 			group(next);
+			if (!next.demo) {
+				try {
+					localStorage.setItem("lastGroup", next.id);
+				} catch {}
+			}
 			history.replaceState(null, "", "/#plan/" + next.id);
 			if (
 				["demo", "join", "read", "create", "setup", "save"].includes(action)
@@ -161,7 +176,11 @@ function App() {
 			if (running.current || document.hidden) return;
 			try {
 				const next = await request("read", g.id);
-				if (!cancelled && !running.current && next.rev > g.rev) {
+				if (
+					!cancelled &&
+					!running.current &&
+					(next.rev > g.rev || next.version !== g.version)
+				) {
 					group(next);
 					notify("Group updated · " + next.names.length + " replies");
 				}
@@ -183,7 +202,7 @@ function App() {
 	const share =
 		"Join our " +
 		g?.setup.anchor.toLowerCase() +
-		" plan in Karachi. Answer privately on GroupSync. " +
+		" plan in Karachi. Answer privately on SceneOn. " +
 		invite;
 	function start(v?: Venue) {
 		pick(v);
@@ -195,7 +214,7 @@ function App() {
 				<nav>
 					<button type="button" className="brand" onClick={home}>
 						<img alt="" src="/mark.svg" />
-						GroupSync
+						SceneOn
 					</button>
 					{g?.demo ? (
 						<button type="button" className="reset" onClick={() => act("demo")}>
@@ -266,7 +285,7 @@ function App() {
 						<section className="hero">
 							<div className="pitch">
 								<small>
-									<MapPin /> Karachi · Group planner
+									<MapPin /> Make plans in Karachi
 								</small>
 								<h1>
 									Less debating.
@@ -274,8 +293,8 @@ function App() {
 									More <span>hanging out.</span>
 								</h1>
 								<p>
-									One link for everyone’s availability and private budgets. Find
-									a time, pick real spots and see your share before you go.
+									Send one link. Friends pick a time and set a budget in
+									private. See where you can meet and what you’ll each pay.
 								</p>
 								<div className="actions">
 									<button
@@ -327,6 +346,15 @@ function App() {
 								</div>
 							</div>
 						</section>
+						{recent() && (
+							<button
+								type="button"
+								className="secondary"
+								onClick={() => act("read", null, recent() || undefined)}
+							>
+								Resume last group
+							</button>
+						)}
 						<section className="how">
 							{[
 								[
@@ -336,13 +364,13 @@ function App() {
 								],
 								[
 									CalendarCheck,
-									"Find the overlap",
+									"Pick a time and place",
 									"Compare Karachi spots and optional stops.",
 								],
 								[
 									ReceiptText,
 									"Know your share",
-									"See card savings and pay for what you join.",
+									"Check discounts and skip the stops you don’t want.",
 								],
 							].map(([Icon, title, copy]) => {
 								const Badge = Icon as typeof Link2;
@@ -453,9 +481,12 @@ function App() {
 						</button>
 					</section>
 				)}
-				{g && screen === "answer" && <ResponseForm g={g} act={act} />}
+				{g && screen === "answer" && (
+					<ResponseForm key={g.id} g={g} act={act} />
+				)}
 				{g?.reply && screen === "plan" && (
 					<PlanView
+						key={g.id + g.version}
 						g={g}
 						act={act}
 						copy={copy}
@@ -559,7 +590,7 @@ function App() {
 			</main>
 			{!g && (
 				<footer>
-					<span>GroupSync · Karachi</span>
+					<span>SceneOn · Karachi</span>
 					<button type="button" className="text" onClick={() => go("privacy")}>
 						Privacy & terms
 					</button>

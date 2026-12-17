@@ -1,0 +1,42 @@
+# Karachi source and review ledger
+
+Codex reviewed public first-party pages and restaurant-linked rate sheets on 17 December 2026 PKT. All prices and hours are publisher claims. No branch was contacted and no human approvals or capacity confirmations have been recorded. Publisher dates are unknown unless stated. The exact batch check times are in [catalogue.json](../data/catalogue.json) and [offers.json](../data/offers.json). No unpublished PDF copies or private customer material are required to run the app.
+
+## Branch evidence
+
+| Venue or cluster | Evidence used | Disposition |
+|---|---|---|
+| Kababjees Do Darya, Shaheed-e-Millat and Highway | [Restaurant branch links, hours and phone](https://kababjees.com/), [addresses](https://www.bankalhabib.com/discounts-platinum/kababjees_restaurant), [two separate menu sheets and calculations](pricing.md) | Nine named basket choices across three branches, fees incomplete |
+| DriveHaus | [Simulator rates, capacity, address footer](https://drivehaus.pk/) and [contact form](https://drivehaus.pk/contact-us/) | Static and motion equipment billed per 30 minutes. Check extra fees and available machines. |
+| Xander’s Clifton and Bukhari | [Karachi addresses, hours and phone](https://home.xanders.pk/location.php) | Common window ends at midnight. Delivery menu excluded. |
+| Coffee Wagera Boat Basin and Ocean Mall | [Outlet and kiosk details](https://coffeewagera.com/locations/) | [Brand menu](https://coffeewagera.com/menu/) does not prove both sites have identical pricing. |
+| Bar.B.Q Tonight Boat Basin and Dolmen Mall | [Venue directory](https://www.barbq-tonight.com/branches) corroborated by [issuer address list](https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight) | Directory visible in indexed page, direct response needed JavaScript. No item extraction from the menu images. |
+| Ideas Cafe Dolmen Mall and Shahbaz | [Dine-in windows and contact](https://ideascafe.com/pages/reservation), [menu categories](https://ideascafe.com/collections/) | Call for exact dessert prices and storefront details. Online ordering alone is insufficient. |
+| Nueplex DHA | [DHA cinema contact](https://www.nueplex.com/contact.html), [admission terms](https://www.nueplex.com/termsandconditions.html) | Check the specific screening and supplements. |
+| Sports Reserve | [Sunset Club hours and rates](https://www.sportsreserve.pk/visit) | Time-dependent court rates are shared. Excluded until equipment and court assignment are known. |
+| LalQila | [Dinner](https://lalqila.com/karachi/dinner-menu/), [location](https://lalqila.com/karachi/contact-us/), [reservation sessions](https://lalqila.com/karachi/reservation/) | Taxes included. Confirm sitting times, drinks and service at 021 111 525 745. |
+| Rangoli and Hit Zone, Arena | [Dinner](https://arena.net.pk/rangolibuffet/), [bowling](https://arena.net.pk/bowlingalley/), [entry](https://arena.net.pk/entrance-fee/) and [games](https://arena.net.pk/games/) | Only dinner slot A retained. Conflicting Rs 1,200 and Rs 1,300 adult entry figures disqualify a bowling estimate. |
+| Del Frio SMCHS | [Venue contact list](https://www.delfrio.com.pk/) | Confirm café hours and seated menu. |
+| TDF MagnifiScience Centre | [Visits](https://www.magnifiscience.org/visit-info/) and [passes](https://www.magnifiscience.org/passes/) | Limited ticket rates vary by day. Check holidays and extras. |
+| State Bank Museum | [Admission and reservation FAQ](https://www.sbp.org.pk/museum/) and [archived address and hours](https://archive.sbp.org.pk/Museum/cntus.htm) | Free admission. Adult groups must reserve in advance. Only morning windows retained. |
+| Cheese O’Clock | [Rahat Commercial menu and payment terms](https://www.cheeseoclock.net/menu) | Counter pickup. The limited offer does not establish dine-in availability. |
+
+Every listed basket is a single adult order or equipment unit. Each line is in integer paisa and each basket also exposes a display value in rupees. Shared and date-dependent references in `rates` never enter the per-person price list. A true `chargesIncluded` means the quote is supported for planning. A false flag can also indicate a channel mismatch or unresolved restrictions, even when a menu says taxes are included.
+
+Times use minutes from local midnight. A lower closing value means the following day. Daily hours are conservative intersections of published windows, including gate cutoffs. Dated exceptions limit museum planning. December 25 is withheld pending holiday confirmation. Check special openings independently. Durations are planning allowances except where the venue sells a timed session. Capacity, special access and transport remain unconfirmed. No address establishes a verified map pin.
+
+## Bank evidence
+
+The first pass checked [Meezan](https://www.meezanbank.com/card-discounts/), [Alfalah](https://www.bankalfalah.com/personal-banking/credit-cards/visa-platinum-credit-card), [HBL](https://www.hbl.com/), [UBL](https://www.ubldigital.com/UBL-Signature-Banking/Signature-Alliances) and [Standard Chartered](https://www.sc.com/pk/credit-cards/mastercard-world/). Product-level headlines, images, iframe directories and historical merchant sheets did not supply a complete current transaction. No automated feed or reuse license was established.
+
+Bank AL Habib supplied usable branch evidence. The [Kababjees merchant sheet](https://kababjees.com/discount-images/karachi-hyderbad-discount.pdf) agrees with issuer listings for [Visa Signature debit](https://www.bankalhabib.com/signature-discount/kababjees_restaurant_signature) and [Mastercard Platinum credit](https://www.bankalhabib.com/platinum-credit-discount/kababjees_restaurant_platinum_creditcard). The [Visa Platinum debit listing](https://www.bankalhabib.com/discounts-platinum/kababjees_restaurant) confirms the cap but omits a percentage in accessible text. For Bar.B.Q Tonight, the [historical merchant sheet](https://bbqtonight.com/wp-content/uploads/2025/01/KARACHI-DISCOUNT-SHEET-WITH-BRANCH-NAME-01-FEB-2025.pdf) effective February 2025 conflicts with both [Signature](https://www.bankalhabib.com/signature-discount/bar_bq_tonight_signature) and [Platinum](https://www.bankalhabib.com/discounts-platinum/bar_bq_tonight) listings. No lead has a complete eligible base, exclusion list and verified tax order. All five remain outside real checkout.
+
+## Review and versioning
+
+Run `npm run audit:data` with Node 24 from the repository root. It validates local evidence, prints a SHA-256 revision and compares prices against [the frozen calculations](pricing.md). It makes no network requests. On December 17, malformed URL, duplicate ID and incorrect amount candidates were rejected in local checks. An edited note produced an explicit before/after preview. No test batch was promoted.
+
+1. Copy a complete candidate array into a private ignored folder. Never include customer data, access tokens or restricted source scans. Preserve the original evidence in Git. Do not import the demo namespace.
+2. Run `npm run audit:data -- catalogue .tmp/candidate.json` or use `offers` for the separate research ledger. Inspect the differences and the new revision. Review every numeric field and check dates, venue, dine-in status and payment terms against each original. Pricing changes in the validation set need fresh independent references and a preserved record of the retired set.
+3. After a responsible reviewer has resolved discrepancies, run `npm run audit:data -- catalogue .tmp/candidate.json DIGEST REVIEWER` with the displayed revision and a nonpersonal reviewer ID. The command archives the previous snapshot and receipt under ignored `.tmp/catalogue-history` and replaces the target JSON. A reviewer ID records a decision, with no identity verification. Limit write access at the repository level.
+4. Rerun verification. Commit the reviewed public facts and preserve the Git history. For reconstruction, use the original deployed commit, date and input snapshot. The offer import only accepts potential or conflicting records. Enabling a real offer also needs a reviewed integration and tests.
+5. Recheck all featured records on submission day. Revisit menu and activity sources within 14 days and card terms within seven. Expiry, contradictions and price changes override those windows immediately. Audit warnings identify aging content. Withdraw questionable records from pricing until reviewed. Use branch calls with consent for unresolved questions and keep private evidence outside Git.

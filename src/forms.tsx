@@ -38,7 +38,9 @@ export function parse(text: string, base: Setup) {
 		"seven",
 		"eight",
 	];
-	const n = t.match(/\b([3-8]|three|four|five|six|seven|eight)\b/);
+	const n = t.match(
+		/\b([3-8]|three|four|five|six|seven|eight)\b(?!\s*(?:[ap]m|:))/,
+	);
 	if (n) s.expected = Number(n[1]) || names.indexOf(n[1]);
 	const weekday = [
 		"sunday",
@@ -93,7 +95,7 @@ export function SetupForm({
 			expected: 5,
 			anchor: initial?.activity || "Dinner",
 			optional: initial ? [] : ["Gaming"],
-			start: 1140,
+			start: initial?.id === "sbp-museum" ? 600 : 1140,
 			branchId: initial?.id,
 			dates: [saturday()],
 		},
@@ -746,7 +748,8 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 								<>
 									<p>
 										Only bank and product names. No card numbers or credentials.
-										No issuer discounts are verified yet.
+										Add your product to check possible deals privately.
+										Unconfirmed discounts stay out of your total.
 									</p>
 									<label>
 										Bank
@@ -770,8 +773,14 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 									</label>
 									<label>
 										Product and tier
+										<datalist id="products">
+											<option value="Visa Signature Debit" />
+											<option value="Mastercard Platinum Credit" />
+											<option value="Visa Platinum Debit" />
+										</datalist>
 										<input
 											required
+											list="products"
 											pattern="[^0-9]+"
 											maxLength={40}
 											placeholder="Visa Gold debit"

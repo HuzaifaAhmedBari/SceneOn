@@ -1,14 +1,14 @@
-# GroupSync | Astra 6.3 Codex build brief
+# SceneOn | Astra 6.3 Codex build brief
 
 **Banao · Karachi, Pakistan · 17–20 December 2026 · Product, engineering, data verification and video production**
 
-> **Start here, Astra.** Build, deploy, test and document GroupSync. Produce the daily build clips alongside development and cut a separate final walkthrough from the working release. Use this document as the standalone project brief. The team wants an ambitious, dependable product. Assume strong implementation capacity. Spend it on accurate recommendations, privacy, polish and evidence that people can use the app together.
+> **Start here, Astra.** Build, deploy, test and document SceneOn. Produce the daily build clips alongside development and cut a separate final walkthrough from the working release. Use this document as the standalone project brief. The team wants an ambitious, dependable product. Assume strong implementation capacity. Spend it on accurate recommendations, privacy, polish and evidence that people can use the app together.
 
 **One-line submission**  
-GroupSync finds a time, real venues and a card deal that fit your friends’ plans, then shows each person what they can expect to pay.
+SceneOn finds a time, real venues and a card deal that fit your friends’ plans, then shows each person what they can expect to pay.
 
 **Opening pitch**  
-“200 WhatsApp messages to decide dinner, and nobody wants to say their budget out loud.” Send one link. Friends answer privately. GroupSync finds dinner for everyone, adds gaming for the people who want it, and shows what changes if someone can use a bank discount. Each person can approve their own evening in a tap.
+“200 WhatsApp messages to decide dinner, and nobody wants to say their budget out loud.” Send one link. Friends answer privately. SceneOn finds dinner for everyone, adds gaming for the people who want it, and shows what changes if someone can use a bank discount. Each person can approve their own evening in a tap.
 
 “200 messages” is a conversational hook. Use measured figures separately. **Less debating. More hanging out.**
 
@@ -45,7 +45,7 @@ The event details below come from the supplied Banao dashboard screenshots, “B
 | Submission closes | Sun 20 Dec 2026, 10 PM | Dashboard locks. Target a submitted, tested version by 8 PM. |
 | Results | Tue 22 Dec 2026, 10 PM | Keep the app, database, demo and links available through results. Check the Banao Discord and results page. |
 
-- Teams of 1–3. Open theme. The ticket’s overheard complaint is optional and unscored. Up to two apps may be submitted. Focus this submission on GroupSync.
+- Teams of 1–3. Open theme. The ticket’s overheard complaint is optional and unscored. Up to two apps may be submitted. Focus this submission on SceneOn.
 - AI-generated code, templates, libraries, no-code tools and external APIs are permitted. Preserve regular meaningful commits and any tool version history. Keep secret values in host settings. Describe Astra’s contributions accurately.
 - Deploy a public browser link on day one. No installation, local server, credentials or account creation for judges. Open it in a private window and on a real phone. Check that deployment protection is off for the public experience.
 - The Banao team opens the link and reads the repository. Top apps undergo a second judging round. Make the first screen tell a complete story even if nobody watches the video.
@@ -63,7 +63,7 @@ Each special category carries Rs 7,500. Emphasize **Forwarded many times** throu
 
 ## 3. The product someone should want to share
 
-Start with 3–8 friends, students, families or coworkers in Karachi. People may be free at different times, live far apart, have a private spending limit or prefer to leave after dinner. WhatsApp is where the invitation and final decision belong. Use GroupSync to do the coordination between them.
+Start with 3–8 friends, students, families or coworkers in Karachi. People may be free at different times, live far apart, have a private spending limit or prefer to leave after dinner. WhatsApp is where the invitation and final decision belong. Use SceneOn to do the coordination between them.
 
 The app answers **when, where, who joins each stop, what each person pays, how much the group saves and why this plan fits**. Its advantage is the combination of private constraints, real venue costs, conditional offers and different itineraries inside one evening. Avoid unsupported claims about competitors.
 
@@ -319,7 +319,7 @@ Use these as beats for the available slots. Record only features that work on th
 
 | Milestone | Show on the phone | Suggested narration |
 |---|---|---|
-| Opening, Dec 17 | First running screen, group creation and a real invitation. | “We’re building GroupSync because picking dinner can take longer than dinner itself. Here’s our first invite. Tomorrow we’ll check whether friends can answer privately without slowing down the group.” |
+| Opening, Dec 17 | First running screen, group creation and a real invitation. | “We’re building SceneOn because picking dinner can take longer than dinner itself. Here’s our first invite. Tomorrow we’ll check whether friends can answer privately without slowing down the group.” |
 | Dec 18 | Join on a second device, save a private response, show only the response count changing on the first device. | “A friend just answered from another phone. The organizer sees another response, while the friend’s spending limit stays private. Now we need venue prices we can trust.” |
 | Dec 19 | Open the cost breakdown, show eligible spend and cap, then skip gaming. | “A percentage alone can overstate the saving. Watch the cap change this bill. Now I’ll skip gaming. My share falls, and everyone else can still go.” |
 | Dec 20 | Show the deployed flow, a genuine fix or measured pilot finding, then approval and share. | “Here’s the change we made after testing. Everyone can see the dinner plan, and each person gets their own cost. I can approve and send the plan straight back to the group.” |
@@ -330,9 +330,9 @@ If only three daily slots exist, fold the opening into the first progress clip. 
 
 Use section 11 as the edit timeline. Show the real released app and a visible example label when using the synthetic calculation. Record a clean take after the final meaningful deployment. Use the following voiceover only if those values remain on screen.
 
-> Five friends want dinner. Nobody wants to announce a budget in the group chat. With GroupSync, I open one link, choose my evening and answer privately. All five can make dinner. In this example, the card’s 30 percent offer has a 2,500 rupee cap. That brings dinner down to 1,450 each. Three of us want gaming, so my estimate is 2,050. If I leave after dinner, I pay only my dinner share. Here’s the route, the price breakdown and the reason this plan works. One tap to approve, then the plan goes back to WhatsApp.
+> Five friends want dinner. Nobody wants to announce a budget in the group chat. With SceneOn, I open one link, choose my evening and answer privately. All five can make dinner. In this example, the card’s 30 percent offer has a 2,500 rupee cap. That brings dinner down to 1,450 each. Three of us want gaming, so my estimate is 2,050. If I leave after dinner, I pay only my dinner share. Here’s the route, the price breakdown and the reason this plan works. One tap to approve, then the plan goes back to WhatsApp.
 
-Deliver `daily-<slot>-<date>.mp4`, `groupsync-demo.mp4`, captions, transcript, thumbnail, source manifest and upload/link status. Let the owner know promptly if only device access or publishing authorization is missing.
+Deliver `daily-<slot>-<date>.mp4`, `sceneon-demo.mp4`, captions, transcript, thumbnail, source manifest and upload/link status. Let the owner know promptly if only device access or publishing authorization is missing.
 
 ## 13. Milestones and real-world evidence
 
@@ -363,7 +363,7 @@ Count real groups started, groups with multiple replies, plans approved and lock
 
 ### Dashboard copy
 
-**App name** — GroupSync
+**App name** — SceneOn
 
 **One line** — Plan dinner and optional activities with friends, compare eligible card savings and see your own estimated bill privately.
 

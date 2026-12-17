@@ -41,7 +41,7 @@ function browser() {
 				headers: {
 					cookie,
 					"content-type": "application/json",
-					"x-groupsync": "1",
+					"x-sceneon": "1",
 				},
 				body: JSON.stringify({ action, key: k, id, rev, value }),
 			}),
@@ -153,7 +153,7 @@ test("reject cross-origin writes, sensitive strings and malformed inputs", async
 					method: "POST",
 					headers: {
 						origin: "https://example.org",
-						"x-groupsync": "1",
+						"x-sceneon": "1",
 						"content-type": "application/json",
 					},
 				}),

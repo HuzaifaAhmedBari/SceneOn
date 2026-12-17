@@ -14,14 +14,7 @@ import {
 	LockKeyhole,
 	Clock3,
 } from "lucide-react";
-import {
-	clock,
-	dateText,
-	human,
-	money,
-	type State,
-	type SafePlan,
-} from "./types.ts";
+import { dateText, human, money, type State, type SafePlan } from "./types.ts";
 import type { Venue } from "../core/types.ts";
 export const route = (v: Venue) =>
 	"https://www.google.com/maps/dir/?api=1&destination=" +
@@ -32,6 +25,16 @@ export function VenueInfo({ v }: { v: Venue }) {
 	return (
 		<div className="info">
 			<p>{v.address}</p>
+			{"contact" in v && typeof v.contact === "string" && (
+				<p>
+					Contact ·{" "}
+					{/^[+\d ()-]+$/.test(v.contact) ? (
+						<a href={"tel:" + v.contact.replace(/[^+\d]/g, "")}>{v.contact}</a>
+					) : (
+						v.contact
+					)}
+				</p>
+			)}
 			{v.items.map((item) => (
 				<div className="row line" key={item.name}>
 					<span>{item.name}</span>
@@ -71,7 +74,7 @@ function calendar(p: SafePlan, g: State) {
 		s.going
 			? [
 					"BEGIN:VEVENT",
-					"UID:" + g.id + "-" + s.venue.activity + "@groupsync",
+					"UID:" + g.id + "-" + s.venue.activity + "@sceneon",
 					"SEQUENCE:" + g.version,
 					"DTSTAMP:" +
 						new Date().toISOString().replace(/[-:]/g, "").split(".")[0] +
@@ -99,7 +102,7 @@ function calendar(p: SafePlan, g: State) {
 				[
 					"BEGIN:VCALENDAR",
 					"VERSION:2.0",
-					"PRODID:-//GroupSync//Karachi//EN",
+					"PRODID:-//SceneOn//Karachi//EN",
 					...events,
 					"END:VCALENDAR",
 					"",
@@ -108,7 +111,7 @@ function calendar(p: SafePlan, g: State) {
 			{ type: "text/calendar" },
 		),
 	);
-	link.download = "GroupSync.ics";
+	link.download = "SceneOn.ics";
 	link.click();
 	setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
@@ -135,8 +138,8 @@ function MapView({ p, example }: { p: SafePlan; example: boolean }) {
 					role="img"
 					aria-label="Illustrative connection from Clifton to DHA, not to scale"
 				>
-					<rect width="400" height="145" rx="16" fill="#eee7fa" />
-					<path d="M0 83Q115 110 95 145H0" fill="#a8dce4" />
+					<rect width="400" height="145" rx="16" fill="#ffebe3" />
+					<path d="M0 83Q115 110 95 145H0" fill="#d4f376" />
 					<path
 						d="M30 0L340 145M130 0L370 110M260 0L220 145M30 110L218 0M120 145L400 15M280 145L400 90"
 						stroke="white"
@@ -156,7 +159,7 @@ function MapView({ p, example }: { p: SafePlan; example: boolean }) {
 							key={s.venue.id}
 							transform={i ? "translate(315 95)" : "translate(85 50)"}
 						>
-							<circle r="19" fill={idx === i ? "#ff5b35" : "#261832"} />
+							<circle r="19" fill={idx === i ? "#c63b18" : "#261832"} />
 							<text y="6" textAnchor="middle" fontSize="18" fill="white">
 								{i + 1}
 							</text>
@@ -164,7 +167,16 @@ function MapView({ p, example }: { p: SafePlan; example: boolean }) {
 					))}
 				</svg>
 			) : (
-				<a href={route(v)} target="_blank" rel="noreferrer">
+				<a
+					href={
+						route(v) +
+						(idx > 0 && p.stops[idx - 1]
+							? "&origin=" + encodeURIComponent(p.stops[idx - 1].venue.address)
+							: "")
+					}
+					target="_blank"
+					rel="noreferrer"
+				>
 					<MapPinned /> Open {v.name} in Google Maps
 				</a>
 			)}
@@ -240,7 +252,7 @@ export function PlanView({
 			: null;
 	const summary =
 		(g.demo ? "Simulated group and example offer · " : "") +
-		"GroupSync · " +
+		"SceneOn · " +
 		(locked ? "Agreed" : "Proposed") +
 		" · " +
 		dateText(p.date) +
@@ -342,6 +354,39 @@ export function PlanView({
 						</div>
 						<p>{p.why}</p>
 					</div>
+					{p.potential && (
+						<details open>
+							<summary>Potential savings · private</summary>
+							<b>
+								{p.potential.bank} · {p.potential.product}
+							</b>
+							<p>
+								{p.potential.percent}% off eligible spend, capped at{" "}
+								{money(p.potential.cap)}. Excluded from all totals.
+							</p>
+							{p.potential.advance != null && (
+								<p>
+									If every rupee qualified, the saving could be up to{" "}
+									{money(p.potential.ceiling)}. Be ready to advance{" "}
+									{money(p.potential.advance)} at full price.
+								</p>
+							)}
+							<p>
+								{p.potential.scope}. {p.potential.issues}
+							</p>
+							<p>
+								Checked {p.potential.checked} · listed through{" "}
+								{p.potential.through}
+							</p>
+							<a target="_blank" rel="noreferrer" href={p.potential.source}>
+								Issuer
+							</a>{" "}
+							·{" "}
+							<a target="_blank" rel="noreferrer" href={p.potential.merchant}>
+								Merchant sheet
+							</a>
+						</details>
+					)}
 					{g.demo && (
 						<button
 							type="button"
@@ -421,6 +466,41 @@ export function PlanView({
 					</details>
 				)}
 				<section className="panel stack">
+					{!p.complete && !g.demo && (
+						<details>
+							<summary>Confirm costs with the venue</summary>
+							{p.stops
+								.filter((s) => s.total === null)
+								.map((s) => {
+									const v = s.venue;
+									const question =
+										"Hi, can you confirm space at " +
+										v.name +
+										" for " +
+										s.count +
+										" on " +
+										p.date +
+										" at " +
+										human(s.start) +
+										"? What is the final per-person price for " +
+										(v.items[
+											v.id === g.setup.branchId ? (g.setup.itemIndex ?? 0) : 0
+										]?.name || v.activity) +
+										" including tax, service and all required charges? Please confirm hours and any card restrictions.";
+									return (
+										<div key={v.id} className="stack">
+											<p>{question}</p>
+											<button type="button" onClick={() => copy(question)}>
+												Copy question
+											</button>
+											{"contact" in v && typeof v.contact === "string" && (
+												<strong>Contact · {v.contact}</strong>
+											)}
+										</div>
+									);
+								})}
+						</details>
+					)}
 					{p.warnings.map((w) => (
 						<p className="warning" key={w}>
 							{w}
@@ -515,7 +595,9 @@ export function PlanView({
 								<p className="transit">
 									<Clock3 />{" "}
 									{s.transfer == null
-										? "Travel time unverified"
+										? mine?.transfers[i]
+											? mine.transfers[i] + " min · your buffer"
+											: "Travel time unverified"
 										: s.transfer + " min transfer · example"}
 								</p>
 							)}

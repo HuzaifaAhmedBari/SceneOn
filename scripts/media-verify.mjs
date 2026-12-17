@@ -47,7 +47,7 @@ const takes = readdirSync(join(root, 'manifest')).filter(file => file.endsWith('
   .map(file => json(manifest(file.slice(0, -5))))
   .filter(take => take.status === 'rendered').sort((a, b) => b.exportedAt.localeCompare(a.exportedAt))
 for (const id of args.length ? args : ['opening', 'demo']) {
-  const take = takes.find(take => take.scenario === id || take.id === id)
+  const take = takes.find(take => take.brand === 'SceneOn' && (take.scenario === id || take.id === id))
   requireTrue(take, `No completed ${id} edit`)
   verify(take)
 }

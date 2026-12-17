@@ -38,7 +38,7 @@ const clean = async (p) => {
 	const id = p.url().split("/").pop();
 	const post = async (action, rev) =>
 		p.request.post(url + "/api", {
-			headers: { "x-groupsync": "1" },
+			headers: { "x-sceneon": "1" },
 			data: {
 				action,
 				id,
@@ -56,11 +56,16 @@ try {
 	assert.equal(health.revision, sha);
 	await p.goto(url);
 	await p.getByTestId("create").waitFor();
+	await p.getByRole("button", { name: "SceneOn", exact: true }).waitFor();
 	await snap(p, "desktop");
 	await click(p, "demo");
 	await click(p, "save");
 	await cost(p, "2,050");
 	await snap(p, "submission");
+	await p.screenshot({
+		path: ".tmp/train.png",
+		clip: { x: 0, y: 0, width: 1440, height: 900 },
+	});
 	await click(p, "offer");
 	await cost(p, "2,550");
 	await click(p, "offer");
@@ -98,6 +103,12 @@ try {
 	await host.goto(url);
 	await snap(host, "mobile");
 	await click(host, "create");
+	const selected = host.locator('[aria-pressed="true"]').first();
+	const inactive = host.locator('[aria-pressed="false"]').first();
+	assert.notEqual(
+		await selected.evaluate((el) => getComputedStyle(el).backgroundColor),
+		await inactive.evaluate((el) => getComputedStyle(el).backgroundColor),
+	);
 	await snap(host, "create");
 	await click(host, "create-submit");
 	await click(host, "copy-invite");

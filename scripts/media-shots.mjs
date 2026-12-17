@@ -8,7 +8,7 @@ export const stories = {
     captions: [
       [0, 'The problem', 'Picking dinner can take\nlonger than dinner itself.'],
       [4, 'One organizer', 'Start with a date and\nhow many friends can join.'],
-      [10, 'The first build', 'One dinner plan.\nOne link for everyone.'],
+      [10, 'SceneOn', 'One dinner plan.\nOne link for everyone.'],
       [15, 'Invite', 'Copy the invite to send it\nback to the group chat.'],
       [20, 'Next test', 'Can a friend reply quickly\nand keep their budget private?'],
     ],
@@ -53,7 +53,7 @@ export const stories = {
     duration: 57, view: { width: 1440, height: 708 },
     captions: [
       [0, 'The problem', 'Five friends. Who wants to share their budget in a group chat?'],
-      [4, 'One link', 'Four friends have replied. I’m the fifth.'],
+      [4, 'SceneOn', 'Four friends have replied. I’m the fifth.'],
       [9, 'Private reply', 'Saturday works for me. Dinner and gaming, please.'],
       [14, 'My estimate', 'My share is Rs 2,050, including Rs 600 for gaming.'],
       [19, 'Full price', 'Without the card, I’d pay Rs 2,550.'],
@@ -88,7 +88,7 @@ export function monitor(page, origin) {
   const call = async (action, rev) => {
     requireTrue(createdId, 'No newly created test group in this session')
     const res = await page.request.post(new URL('/api', origin).href, {
-      headers: { 'x-groupsync': '1', 'content-type': 'application/json' },
+      headers: { 'x-sceneon': '1', 'content-type': 'application/json' },
       data: { action, id: createdId, rev, value: null, key: randomUUID().replaceAll('-', '') },
     })
     requireTrue(res.ok(), 'Could not verify this test group')
