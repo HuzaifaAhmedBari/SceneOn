@@ -6,6 +6,8 @@ const fail = (status, error) =>
 	Response.json({ error }, { status, headers: privateHeaders });
 
 export async function forward(request, path, send = fetch) {
+	if (!["/api", "/api/health", "/api/catalogue"].includes(path))
+		return fail(404, "Unknown request");
 	const write = path === "/api";
 	if (request.method !== (write ? "POST" : "GET"))
 		return fail(405, "Method not allowed");
@@ -43,10 +45,17 @@ export async function forward(request, path, send = fetch) {
 		const result = await upstream.json();
 		const responseHeaders = new Headers(privateHeaders);
 		if (write) {
-			const session = upstream.headers
-				.getSetCookie()
-				.find((value) => /^gs=[a-f0-9]{32};/.test(value));
-			if (session) responseHeaders.set("Set-Cookie", session);
+			const cookies = upstream.headers.getSetCookie?.() ?? [
+				upstream.headers.get("set-cookie") ?? "",
+			];
+			const session = cookies
+				.join(", ")
+				.match(/(?:^|,\s*)(gs=[a-f0-9]{32});/)?.[1];
+			if (session)
+				responseHeaders.set(
+					"Set-Cookie",
+					session + "; HttpOnly; SameSite=Lax; Path=/; Max-Age=5616000; Secure",
+				);
 		}
 		if (path === "/api/health" && upstream.ok) {
 			if (!result.revision) return fail(502, "Missing server revision");

@@ -1,6 +1,6 @@
 # SceneOn
 
-[Open SceneOn](https://sceneon.shibi-4474.chatgpt.site) · [Try the 60-second demo](https://sceneon.shibi-4474.chatgpt.site/demo) · [Split a bill](https://sceneon.shibi-4474.chatgpt.site/split) · [Karachi sources](docs/catalogue.md) · [Test and release log](docs/release.md)
+[Open SceneOn](https://sceneon-ten.vercel.app) · [Try the 60-second demo](https://sceneon-ten.vercel.app/demo) · [Split a bill](https://sceneon-ten.vercel.app/split) · [Karachi sources](docs/catalogue.md) · [Test and release log](docs/release.md)
 
 Five friends can agree on dinner without telling the group how much each of them can spend. SceneOn collects private replies, compares times and costs in Karachi, and gives each person a bill for the stops they choose.
 
@@ -12,9 +12,9 @@ Five friends can agree on dinner without telling the group how much each of them
 
 **Real outing.** Choose Plan with friends, send the invitation and add your own reply. Each friend must use their own browser. Choose a branch and enter the confirmed all-in price and hours if needed. The organizer can update the quote later. Add travel buffers if joining another activity. Unresolved charges, travel and requirements prevent a lock. Everyone included approves the same revision, with private acknowledgement for flexible overruns. A new proposal preserves the previous agreement while the group reconsiders it.
 
-**Split a bill.** Start with [five friends](https://sceneon.shibi-4474.chatgpt.site/split) or a blank receipt. Five burger meals at Rs 1,189 plus a three-controller hour at Rs 750 come to Rs 6,695 before unconfirmed charges. Two people owe Rs 1,189 each and three owe Rs 1,439 each. Change the participants at any stop or add separate orders. Enter each final receipt after tax, service and discounts to settle the exact amount. This calculator runs in your tab. Sharing the copied list reveals the names and amounts you entered.
+**Split a bill.** Start with [five friends](https://sceneon-ten.vercel.app/split) or a blank receipt. Five burger meals at Rs 1,189 plus a three-controller hour at Rs 750 come to Rs 6,695 before unconfirmed charges. Two people owe Rs 1,189 each and three owe Rs 1,439 each. Change the participants at any stop or add separate orders. Enter each final receipt after tax, service and discounts to settle the exact amount. This calculator runs in your tab. Sharing the copied list reveals the names and amounts you entered.
 
-**[Karachi catalogue](https://sceneon.shibi-4474.chatgpt.site/venues).** The December 18 source check covers 43 listings at 42 addresses. Thirty-three include per-person examples. Explore [food](docs/food.md), [activities](docs/activities.md) and [card terms](docs/offers.md). Only free museum admission met the complete-price threshold. For paid outings, listed prices are leads. Use the contact and question provided, then enter the branch's confirmed all-in quote. Two matching issuer and merchant rate/cap pairs can appear privately as potential savings for a willing attendee with the corresponding product. The five researched offers remain excluded from automatic real checkout. [Coverage](docs/coverage.md) · [Price checks](docs/pricing.md) · [Scoring and constraints](docs/optimizer.md)
+**[Karachi catalogue](https://sceneon-ten.vercel.app/venues).** The December 18 source check covers 43 listings at 42 addresses. Thirty-three include per-person examples. Explore [food](docs/food.md), [activities](docs/activities.md) and [card terms](docs/offers.md). Only free museum admission met the complete-price threshold. For paid outings, listed prices are leads. Use the contact and question provided, then enter the branch's confirmed all-in quote. Two matching issuer and merchant rate/cap pairs can appear privately as potential savings for a willing attendee with the corresponding product. The five researched offers remain excluded from automatic real checkout. [Coverage](docs/coverage.md) · [Price checks](docs/pricing.md) · [Scoring and constraints](docs/optimizer.md)
 
 ## Run locally
 
@@ -53,9 +53,9 @@ Real groups expire after 65 days, demos after two hours. Reads deny expired rows
 
 ### Vercel
 
-Import this repository from GitHub using the root directory and leave the build settings in vercel.json. Node 24, npm ci and the Vite client build produce dist/client. Direct links to /demo, /venues and /split load the app.
+Import this repository from GitHub using the root directory and leave the build settings in vercel.json. A single npm ci installs the locked dependencies. Run npm run build:vercel to generate the static site and three dependency-free edge handlers in .vercel/output. Direct links to /demo, /venues and /split load the app.
 
-The functions in api/ connect to the existing SceneOn Worker over HTTPS. Keep the Worker running. It owns the catalogue, limits, group data and calculations. No database key is needed on Vercel. Each domain has its own browser sessions. Continue existing outings on the domain where you joined. Only the SceneOn session cookie is forwarded. The Worker may see multiple visitors sharing a Vercel egress IP for rate limiting.
+The functions built from server/vercel.js connect to the existing SceneOn Worker over HTTPS. Keep the Worker running. It owns the catalogue, limits, group data and calculations. No database key is needed on Vercel. Each domain has its own browser sessions. Continue existing outings on the domain where you joined. Only the SceneOn session cookie is forwarded. The Worker may see multiple visitors sharing a Vercel egress IP for rate limiting.
 
 After deployment, /api/health returns the Vercel Git SHA in revision and the Worker SHA in backendRevision. Check both releases when changing the API. Set BASE_URL to the Vercel production origin and run npm run test:e2e to verify group access and pricing.
 
