@@ -37,9 +37,19 @@ try {
 
 	await page.getByTestId("demo").click();
 	await page.getByTestId("save").click();
-	page.once("dialog", (dialog) => dialog.accept());
 	await page.getByTestId("decline").click();
-	await page.getByRole("heading", { name: "You’ve not approved this plan" }).waitFor();
+	const dialog = page.getByRole("dialog", {
+		name: "Remove yourself from this plan?",
+	});
+	await dialog.getByRole("button", { name: "Keep me in" }).click();
+	await page.getByTestId("decline").click();
+	await dialog.getByRole("button", { name: "Yes, remove me" }).click();
+	await page
+		.getByText("Your costs are excluded. You can still view this plan.")
+		.waitFor();
+	await page.getByRole("button", { name: "Itinerary", exact: true }).click();
+	await page.getByRole("heading", { name: "Itinerary", exact: true }).waitFor();
+	await page.getByRole("button", { name: "Bill", exact: true }).click();
 	await page.getByRole("button", { name: "Rejoin plan" }).click();
 	await page.getByRole("button", { name: "Edit my reply" }).click();
 	await back().click();

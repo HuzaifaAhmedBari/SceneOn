@@ -710,15 +710,20 @@ button.theme:focus:not(:focus-visible) {
 	--danger-ink: #94201e;
 	--danger-bg: #fff0ec;
 	--danger-edge: #c13b31;
+	--warning-ink: #694900;
+	--warning-bg: #fff1bf;
+	--warning-edge: #d3a62c;
 }
 :root[data-theme="dark"] {
 	--danger-ink: #ffb6ae;
 	--danger-bg: #461f29;
 	--danger-edge: #fa9389;
+	--warning-ink: #ffe39a;
+	--warning-bg: #3c3018;
+	--warning-edge: #c69b39;
 }
 :root button.destructive,
 :root p[role="alert"],
-:root .warning,
 :root .toast.danger {
 	color: var(--danger-ink);
 	background-color: var(--danger-bg);
@@ -731,12 +736,71 @@ button.theme:focus:not(:focus-visible) {
 	padding: 10px 14px;
 	font-size: 0.92rem;
 }
-:root .warning,
 :root p[role="alert"],
 :root .toast.danger {
 	border-inline-start-width: 5px;
 	padding: 12px 14px;
 	line-height: 1.4;
+}
+:root .warning {
+	color: var(--warning-ink);
+	background: var(--warning-bg);
+	border: 1px solid var(--warning-edge);
+	border-inline-start-width: 5px;
+	border-radius: 11px;
+	padding: 12px 14px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+:root button.opt-out {
+	background: var(--warning-bg);
+	color: var(--warning-ink);
+	border: 1px solid var(--warning-edge);
+}
+:root button.opt-out:hover:not(:disabled) {
+	background: var(--warning-ink);
+	color: var(--warning-bg);
+}
+.opt-out-note {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 14px;
+	border: 1px solid var(--hair);
+	border-radius: 12px;
+}
+.decision-dialog {
+	width: min(92vw, 440px);
+	max-height: 90vh;
+	overflow: auto;
+	padding: clamp(20px, 5vw, 30px);
+	border: 1px solid var(--hair);
+	border-radius: 20px;
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: 0 18px 60px #170d2345;
+}
+.decision-dialog::backdrop {
+	background: #21152899;
+}
+.dialog-icon {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	margin-bottom: 16px;
+	border-radius: 12px;
+	background: var(--warning-bg);
+	color: var(--warning-ink);
+}
+.dialog-actions {
+	display: flex;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 22px;
 }
 :root .toast.danger {
 	box-shadow: 0 4px 22px #170d2340;

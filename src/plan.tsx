@@ -1,6 +1,6 @@
 import offers from "../data/offers.json";
 import { MapLink } from "./controls.tsx";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
 	BadgePercent,
 	IceCreamBowl,
@@ -15,13 +15,64 @@ import {
 	Utensils,
 	Gamepad2,
 	MapPin,
-	LockKeyhole,
+	CircleMinus,
+	TriangleAlert,
 	Clock3,
 } from "lucide-react";
 import { dateText, human, money, type State, type SafePlan } from "./types.ts";
 import type { Venue } from "../core/types.ts";
 import { BankListings, MenuChooser } from "./prices.tsx";
 import { planShareText } from "./share.ts";
+function DeclineDialog({
+	onClose,
+	onConfirm,
+}: {
+	onClose: () => void;
+	onConfirm: () => void;
+}) {
+	const ref = useRef<HTMLDialogElement>(null);
+	useEffect(() => {
+		const dialog = ref.current;
+		dialog?.showModal();
+		return () => {
+			if (dialog?.open) dialog.close();
+		};
+	}, []);
+	function finish(remove: boolean) {
+		ref.current?.close();
+		onClose();
+		if (remove) onConfirm();
+	}
+	return (
+		<dialog
+			ref={ref}
+			className="decision-dialog"
+			aria-labelledby="decline-title"
+			aria-describedby="decline-description"
+			onCancel={(event) => {
+				event.preventDefault();
+				finish(false);
+			}}
+		>
+			<div className="dialog-icon">
+				<CircleMinus />
+			</div>
+			<h2 id="decline-title">Remove yourself from this plan?</h2>
+			<p id="decline-description">
+				Your costs will be removed and the group bill recalculated. You can
+				still view the plan and rejoin later.
+			</p>
+			<div className="dialog-actions">
+				<button type="button" onClick={() => finish(false)}>
+					Keep me in
+				</button>
+				<button type="button" className="opt-out" onClick={() => finish(true)}>
+					Yes, remove me
+				</button>
+			</div>
+		</dialog>
+	);
+}
 function ActivityIcon({ activity }: { activity: Venue["activity"] }) {
 	const Icon = {
 		Dinner: Utensils,
@@ -368,6 +419,7 @@ export function PlanView({
 	correct: () => void;
 }) {
 	const [tab, selectTab] = useState("Bill");
+	const [declineOpen, setDeclineOpen] = useState(false);
 	const [over, accept] = useState(false),
 		[payer, pay] = useState(false),
 		[tentative, confirm] = useState(false);
@@ -385,7 +437,7 @@ export function PlanView({
 			)}
 		</div>
 	);
-	if (g.declined)
+	if (g.declined && !p)
 		return (
 			<section className="panel stack">
 				<h1>You’ve not approved this plan</h1>
@@ -443,6 +495,12 @@ export function PlanView({
 	};
 	return (
 		<div className="plan-tabs">
+			{declineOpen && (
+				<DeclineDialog
+					onClose={() => setDeclineOpen(false)}
+					onConfirm={() => act("decline")}
+				/>
+			)}
 			<section className="tab-row" aria-label="Plan sections">
 				{["Bill", "Itinerary", "Share"].map((t) => (
 					<button
@@ -546,6 +604,29 @@ export function PlanView({
 						Estimates use listed prices or your group’s quotes. Extra charges
 						may apply.
 					</p>
+					{g.declined ? (
+						<div className="opt-out-note">
+							<p>Your costs are excluded. You can still view this plan.</p>
+							<button
+								type="button"
+								className="secondary"
+								onClick={() => act("rejoin")}
+							>
+								Rejoin plan
+							</button>
+						</div>
+					) : (
+						mine && (
+							<button
+								type="button"
+								className="opt-out"
+								data-testid="decline"
+								onClick={() => setDeclineOpen(true)}
+							>
+								<CircleMinus /> Not approve · remove me
+							</button>
+						)
+					)}
 					{p.saved > 0 && (
 						<p className="saving">
 							Group saves {money(p.saved)} · card estimate
@@ -608,26 +689,27 @@ export function PlanView({
 							</button>
 						</>
 					)}
-					{g.setup.optional.map((a) => (
-						<button
-							type="button"
-							key={a}
-							className="switch"
-							data-testid={a.toLowerCase()}
-							role="switch"
-							aria-checked={reply.interests[a] !== "skip"}
-							onClick={() => toggle(a)}
-						>
-							<span>
-								<ActivityIcon activity={a} />{" "}
-								{p.stops.some((x) => x.venue.activity === a)
-									? "Join"
-									: "Interested in"}{" "}
-								{a.toLowerCase()}
-							</span>
-							<i />
-						</button>
-					))}
+					{!g.declined &&
+						g.setup.optional.map((a) => (
+							<button
+								type="button"
+								key={a}
+								className="switch"
+								data-testid={a.toLowerCase()}
+								role="switch"
+								aria-checked={reply.interests[a] !== "skip"}
+								onClick={() => toggle(a)}
+							>
+								<span>
+									<ActivityIcon activity={a} />{" "}
+									{p.stops.some((x) => x.venue.activity === a)
+										? "Join"
+										: "Interested in"}{" "}
+									{a.toLowerCase()}
+								</span>
+								<i />
+							</button>
+						))}
 				</section>
 				{g.demo && p.exampleSplit && (
 					<section
@@ -725,14 +807,9 @@ export function PlanView({
 					)}
 					{p.warnings.map((w) => (
 						<p className="warning" key={w}>
-							{w}
+							<TriangleAlert /> {w}
 						</p>
 					))}
-					{g.conflict && (
-						<p role="alert">
-							Your private conflict is recorded. Edit your reply to clear it.
-						</p>
-					)}
 					{mine?.over && (
 						<label className="check warning">
 							<input
@@ -781,7 +858,6 @@ export function PlanView({
 											g.approved ||
 											!mine ||
 											!p.lockable ||
-											g.conflict ||
 											(mine.over && !over) ||
 											(!!mine.advance && !payer) ||
 											(mine.tentative && !tentative)
@@ -804,39 +880,7 @@ export function PlanView({
 							</p>
 						</>
 					)}
-					{mine && (
-						<button
-							type="button"
-							className="destructive"
-							data-testid="decline"
-							onClick={() => {
-								if (
-									window.confirm(
-										"Remove your attendance and costs from this plan?",
-									)
-								)
-									act("decline");
-							}}
-						>
-							<LockKeyhole /> Not approve · remove me
-						</button>
-					)}
 					{tools}
-					{!g.conflict && mine && (
-						<button
-							type="button"
-							className="destructive"
-							onClick={() => act("conflict")}
-						>
-							<LockKeyhole /> Flag a conflict privately
-						</button>
-					)}
-					{!g.conflict && mine && (
-						<small>
-							Pauses agreement until you edit your reply. Your reply details stay
-							private.
-						</small>
-					)}
 				</section>
 			</div>
 			<div className="stack" hidden={tab !== "Itinerary"}>
@@ -897,7 +941,7 @@ export function PlanView({
 							</div>
 							<div className="row">
 								<b>
-							{s.venue.activity} · {s.count}/{g.planningCount}
+									{s.venue.activity} · {s.count}/{g.planningCount}
 								</b>
 								<strong>{s.going ? money(mine?.byStop[i]) : "Skipping"}</strong>
 							</div>

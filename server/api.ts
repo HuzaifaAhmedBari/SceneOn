@@ -34,6 +34,7 @@ type Group = {
 	replies: Reply[];
 	conflicts: string[];
 	declined?: string[];
+	emptyPlan?: Plan;
 	approvals: string[];
 	choice: number;
 	keys: string[];
@@ -168,6 +169,8 @@ function setup(value: unknown): Setup {
 	return s;
 }
 function calculate(g: Group) {
+	if (g.replies.length && g.replies.every((r) => g.declined?.includes(r.id)))
+		return g.emptyPlan ? [g.emptyPlan] : [];
 	const input = g.demo
 		? {
 				venues: g.choices
@@ -218,13 +221,11 @@ function applyDefaults(g: Group, p?: Plan) {
 			!share.over &&
 			!share.tentative &&
 			!share.advance &&
-			!g.conflicts.includes(id) &&
 			!g.approvals.includes(id)
 		)
 			g.approvals.push(id);
 	}
 	if (
-		!g.conflicts.length &&
 		g.replies.length === g.setup.expected &&
 		Object.keys(p.shares).length &&
 		Object.keys(p.shares).every((id) => g.approvals.includes(id))
@@ -300,7 +301,6 @@ function view(g: Group, rev: number, session: string, plans: Plan[]): State {
 		reply: g.replies.find((r) => r.id === id),
 		names: g.replies.map((r) => r.name),
 		approved: g.approvals.includes(id),
-		conflict: g.conflicts.includes(id),
 		declined: !!g.declined?.includes(id),
 		planningCount: Math.max(0, g.setup.expected - (g.declined?.length || 0)),
 		plans: plans.map((p) => ({
@@ -467,6 +467,8 @@ export async function api(req: Request, db: Binding, revision: string) {
 		} else {
 			check(row, "This plan has expired or no longer exists.", 404);
 			g = JSON.parse(row.payload);
+			// Retire legacy private conflict flags when reading older groups.
+			g.conflicts = [];
 		}
 		g.choice = 0;
 		const id = g.members[session];
@@ -531,8 +533,8 @@ export async function api(req: Request, db: Binding, revision: string) {
 				}
 				delete g.members[session];
 				g.replies = g.replies.filter((r) => r.id !== id);
+			g.declined = (g.declined || []).filter((x) => x !== id);
 				g.locked = undefined;
-				g.conflicts = g.conflicts.filter((x) => x !== id);
 			} else if (action === "save") {
 				const nickname = (value as { name?: unknown })?.name;
 				check(
@@ -555,7 +557,6 @@ export async function api(req: Request, db: Binding, revision: string) {
 					"Maximum must be at least your preferred spend.",
 				);
 				g.replies = [...g.replies.filter((r) => r.id !== id), { ...reply, id }];
-				g.conflicts = g.conflicts.filter((x) => x !== id);
 			} else if (action === "setup") {
 				check(g.owner === session && !g.demo, "Host only", 403);
 				const next = setup(value);
@@ -642,15 +643,33 @@ export async function api(req: Request, db: Binding, revision: string) {
 			} else if (action === "choose") {
 				check(g.owner === session, "Host only", 403);
 				g.choice = int(0, 0).parse(value);
-			} else if (action === "conflict") {
-				check(g.replies.some((r) => r.id === id));
-				if (!g.conflicts.includes(id)) g.conflicts.push(id);
 			} else if (action === "decline" || action === "rejoin") {
 				check(g.replies.some((r) => r.id === id));
+				if (action === "decline") {
+					const previous = calculate(g)[0];
+					if (previous)
+						g.emptyPlan = {
+							...previous,
+							total: 0,
+							full: 0,
+							saved: 0,
+							shares: {},
+							payer: undefined,
+							lockable: false,
+							warnings: [],
+							why: "No participants currently included.",
+							stops: previous.stops.map((s) => ({
+								...s,
+								ids: [],
+								total: 0,
+								full: 0,
+								saved: 0,
+							})),
+						};
+				}
 				g.declined = (g.declined || []).filter((x) => x !== id);
 				if (action === "decline") {
 					g.declined.push(id);
-					g.conflicts = g.conflicts.filter((x) => x !== id);
 					g.locked = undefined;
 				}
 			} else check(fresh || action === "approve", "Unknown action");
@@ -667,7 +686,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 				409,
 			);
 			check(
-				p?.shares[id] && p.lockable && !g.conflicts.length,
+				p?.shares[id] && p.lockable,
 				"Resolve outstanding details before approval.",
 			);
 			const consent = z

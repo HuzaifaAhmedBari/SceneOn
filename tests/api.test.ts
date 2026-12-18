@@ -76,7 +76,7 @@ const answer = (name: string, budget = 2367) => ({
 });
 const approve = { over: false, payer: false, tentative: false };
 
-test("default approval, private conflict and removing and rejoining a plan", async () => {
+test("default approval and removing and rejoining a plan", async () => {
 	const host = browser(),
 		guest = browser();
 	let g = await host("create", undefined, undefined, { ...setup, expected: 2 });
@@ -87,11 +87,7 @@ test("default approval, private conflict and removing and rejoining a plan", asy
 	assert.equal(g.approved, true);
 	assert.equal(g.lockedVersion, g.version);
 	assert.equal(g.plans[0].total, 240000);
-	g = await guest("conflict", id, g.rev);
-	assert.equal(g.conflict, true);
-	assert.notEqual(g.lockedVersion, g.version);
-	assert.equal((await host("read", id)).conflict, false);
-	await host("approve", id, g.rev, approve, 400);
+	await guest("conflict", id, g.rev, null, 400);
 	g = await guest("decline", id, g.rev);
 	assert.equal(g.declined, true);
 	assert.equal(g.planningCount, 1);
@@ -104,6 +100,23 @@ test("default approval, private conflict and removing and rejoining a plan", asy
 	assert.equal(g.planningCount, 2);
 	assert.equal(g.approved, true);
 	assert.equal(g.plans[0].total, 240000);
+	g = await guest("decline", id, g.rev);
+	await guest("leave", id, g.rev);
+	assert.equal((await host("read", id)).planningCount, 2);
+});
+
+test("the itinerary remains viewable when everyone opts out", async () => {
+	const host = browser();
+	let g = await host("create", undefined, undefined, { ...setup, expected: 1 });
+	g = await host("save", g.id, g.rev, answer("Host"));
+	const venue = g.plans[0].stops[0].venue.id;
+	g = await host("decline", g.id, g.rev);
+	assert.equal(g.plans[0].stops[0].venue.id, venue);
+	assert.equal(g.plans[0].stops[0].count, 0);
+	assert.equal(g.plans[0].total, 0);
+	assert.equal(g.plans[0].mine, undefined);
+	g = await host("rejoin", g.id, g.rev);
+	assert.equal(g.plans[0].total, 120000);
 });
 
 test("spending above a preferred budget still requires explicit consent", async () => {
