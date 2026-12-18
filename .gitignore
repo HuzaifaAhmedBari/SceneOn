@@ -2,6 +2,9 @@ node_modules/
 dist/
 .hosting/
 media/
+scripts/media*.mjs
+docs/media.md
+SceneOn_Astra_6.3_Codex.md
 .env*
 !.env.example
 *.sqlite*

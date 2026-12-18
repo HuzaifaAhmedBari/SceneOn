@@ -31,12 +31,9 @@ Open http://localhost:4173. The server creates an ignored SQLite file and applie
 ```sh
 npm run test:e2e
 npm run audit:data
-npx playwright install ffmpeg
-npm run capture
-npm run video:verify
 ```
 
-Use CHROME_CHANNEL to change the test browser and MEDIA_BROWSER for capture. For deployed checks set BASE_URL to the HTTPS origin without a trailing slash. Run npm run test:live to check the deployed commit and catalogue. Its second part intentionally fails closed until LIVE_MAPS=1, MAPS_SERVER_KEY and MAPS_REQUEST_LIMIT are set. This separate server-side diagnostic accepts 1–12 calls including retries. A full two-branch probe needs at least five requests. Configure billing, quotas, key restrictions and alerts before enabling it. No Maps credentials are shipped. [Google Text Search](https://developers.google.com/maps/documentation/places/web-service/text-search), [Place Details](https://developers.google.com/maps/documentation/places/web-service/place-details), [route matrix](https://developers.google.com/maps/documentation/routes/compute_route_matrix) and [data policies](https://developers.google.com/maps/documentation/places/web-service/policies) govern that experiment. The app opens [Google directions links](https://developers.google.com/maps/documentation/urls/get-started) and labels the fictional route illustration.
+Use CHROME_CHANNEL to change the test browser. For deployed checks set BASE_URL to the HTTPS origin without a trailing slash. Run npm run test:live to check the deployed commit and catalogue. Its second part intentionally fails closed until LIVE_MAPS=1, MAPS_SERVER_KEY and MAPS_REQUEST_LIMIT are set. This separate server-side diagnostic accepts 1–12 calls including retries. A full two-branch probe needs at least five requests. Configure billing, quotas, key restrictions and alerts before enabling it. No Maps credentials are shipped. [Google Text Search](https://developers.google.com/maps/documentation/places/web-service/text-search), [Place Details](https://developers.google.com/maps/documentation/places/web-service/place-details), [route matrix](https://developers.google.com/maps/documentation/routes/compute_route_matrix) and [data policies](https://developers.google.com/maps/documentation/places/web-service/policies) govern that experiment. The app opens [Google directions links](https://developers.google.com/maps/documentation/urls/get-started) and labels the fictional route illustration.
 
 ## Privacy and deployment
 
@@ -54,10 +51,20 @@ React and Vite build the interface. A Worker serves the app and same-origin API.
 
 Real groups expire after 65 days, demos after two hours. Reads deny expired rows and incoming traffic cleans them up. The organizer can delete the group. Friends can leave and remove their response. The browser keeps a last-group ID for convenience. Server logs should never record API bodies, invite fragments, cookies or private evidence.
 
-For publishing, build a clean, pushed SHA and verify it locally. The deployment package contains the self-contained ES module at dist/server/index.js, the ordered drizzle migration and a Sites hosting manifest with the D1 binding DB. The private .hosting checkout is separate from this repo. Run node scripts/stage.mjs after a passing test report, package with scripts/package-site.mjs in that checkout, validate the Worker and publish. Confirm /api/health reports the exact GitHub SHA and rerun browser tests against the public origin. Roll back to a compatible previously verified Worker if necessary. Never roll back by deleting active group data. See [release notes](docs/release.md) and [capture instructions](docs/media.md).
+### Vercel
+
+Import this repository from GitHub using the root directory and leave the build settings in vercel.json. Node 24, npm ci and the Vite client build produce dist/client. Direct links to /demo, /venues and /split load the app.
+
+The functions in api/ connect to the existing SceneOn Worker over HTTPS. Keep the Worker running. It owns the catalogue, limits, group data and calculations. No database key is needed on Vercel. Each domain has its own browser sessions. Continue existing outings on the domain where you joined. Only the SceneOn session cookie is forwarded. The Worker may see multiple visitors sharing a Vercel egress IP for rate limiting.
+
+After deployment, /api/health returns the Vercel Git SHA in revision and the Worker SHA in backendRevision. Check both releases when changing the API. Set BASE_URL to the Vercel production origin and run npm run test:e2e to verify group access and pricing.
+
+### Worker and D1
+
+For publishing, build a clean, pushed SHA and verify it locally. The deployment package contains the self-contained ES module at dist/server/index.js, the ordered drizzle migration and a Sites hosting manifest with the D1 binding DB. The private .hosting checkout is separate from this repo. Run node scripts/stage.mjs after a passing test report, package with scripts/package-site.mjs in that checkout, validate the Worker and publish. Confirm /api/health reports the exact GitHub SHA and rerun browser tests against the public origin. Roll back to a compatible previously verified Worker if necessary. Never roll back by deleting active group data. See [release notes](docs/release.md).
 
 ## Design and credits
 
 The main interface uses deep plum (#261832) for text and primary actions, red-orange (#C63B18) for emphasis, and lime (#D4F376) for selected states and savings. Warm paper and white provide neutral surfaces. A Karachi rooftop illustration and itemized receipt connect the outing to its cost.
 
-Codex implemented the interface, planner, tests, source checks and recording workflow with AI assistance. The rooftop illustration was generated for SceneOn. DM Sans and Bricolage Grotesque are bundled via Fontsource. Icons are from Lucide. No pilot, receipt, human review or merchant partnership is implied.
+Codex implemented the interface, planner, tests and source checks with AI assistance. The rooftop illustration was generated for SceneOn. DM Sans and Bricolage Grotesque are bundled via Fontsource. Icons are from Lucide. No pilot, receipt, human review or merchant partnership is implied.

@@ -1,0 +1,12 @@
+media/
+scripts/media*.mjs
+scripts/node_modules/
+docs/
+SceneOn_Astra_6.3_Codex.md
+.hosting/
+.tmp/
+.env*
+*.sqlite*
+test-results/
+playwright-report/
+dist/
