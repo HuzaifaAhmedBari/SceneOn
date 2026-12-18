@@ -13,7 +13,7 @@ export type Reply = {
   transferMinutes?: number
   origin?: string
   needs?: string
-  card?: { bank: string; product: string; willing: boolean }
+  card?: { bank: string; product: string; willing: boolean; confirmed?: boolean }
 }
 export type Venue = {
   id: string

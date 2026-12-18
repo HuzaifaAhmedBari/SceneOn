@@ -1,7 +1,2 @@
-import { forward } from "../server/vercel.js";
-
-export default {
-	fetch(request) {
-		return forward(request, "/api");
-	},
-};
+import {handle} from "../server/vercel.js";
+export default {fetch: handle};

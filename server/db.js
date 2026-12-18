@@ -13,7 +13,7 @@ export function database() {
 export const storage = {
  prepare(statement) {
   let n=0;
-  const query=statement.replace("INSERT OR IGNORE","INSERT")
+  const query=statement.replace("json_extract(payload,'$.invite')","(payload::jsonb->>'invite')").replace("INSERT OR IGNORE","INSERT")
    .replace("count=count+1","count=limits.count+1")
    .replace(/\b(outings|limits)\b(?!\.)/g,"sceneon.$1")
    .replace(/\?/g,()=>"$"+(++n))+(statement.startsWith("INSERT OR IGNORE")?" ON CONFLICT DO NOTHING":"");

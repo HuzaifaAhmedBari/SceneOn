@@ -66,7 +66,7 @@ const label = (len: number) =>
 const activity = z.enum(activities);
 const setupSchema = z.strictObject({
 	dates: z.array(date).min(1).max(7),
-	expected: int(3, 8),
+	expected: int(1, 25),
 	anchor: activity,
 	optional: z.array(activity).max(2),
 	start: int(0, 1439),
@@ -87,7 +87,7 @@ const setupSchema = z.strictObject({
 	quoteHours: z.tuple([int(), int(1, 2880)]).optional(),
 });
 const responseSchema = z.strictObject({
-	name: label(24),
+	name: z.string().trim().regex(/^[a-zA-Z]+$/),
 	budget: int(1, 100000),
 	max: int(1, 200000).optional(),
 	windows: z
@@ -103,7 +103,7 @@ const responseSchema = z.strictObject({
 		.strictObject({
 			bank: label(40),
 			product: label(40).refine((v) => !/[0-9]/.test(v)),
-			willing: z.boolean(),
+			willing: z.boolean(), confirmed:z.boolean().optional(),
 		})
 		.optional(),
 });
@@ -122,7 +122,9 @@ function check(
 	if (!ok) throw new Problem(message, status);
 }
 function setup(value: unknown): Setup {
-	const s = setupSchema.parse(value);
+	const size=(value as Setup)?.expected;
+check(Number.isInteger(size)&&size>=1&&size<=25,"Enter a whole number from 1 to 25.");
+const s = setupSchema.parse(value);
 	check(
 		s.dates.every((d) => d >= day() && d <= day(60)),
 		"Choose dates within the next 60 days.",
@@ -171,7 +173,7 @@ function calculate(g: Group) {
 		...g.setup,
 		replies: g.replies,
 		disableOffer: !g.offer,
-	});
+	}).slice(0,1);
 }
 function safe(p: Plan, id: string, approved: string[]): SafePlan {
 	return {
@@ -321,9 +323,13 @@ export async function api(req: Request, db: Binding, revision: string) {
 			await sql("DELETE FROM limits WHERE expires < ?", now).run();
 		}
 		const fresh = action === "create" || action === "demo";
-		const gid = fresh
+		const compact=action==="join" && !data.id;
+const code=compact?uuid.parse(value):undefined;
+const found=code ? await sql("SELECT id FROM outings WHERE json_extract(payload,'$.invite')=? AND expires>?",code,now).first() as {id:string}|undefined : undefined;
+if(compact)check(found,"This invitation has expired or been replaced.",403);
+const gid = fresh
 			? (await hash(session + key)).slice(0, 32)
-			: uuid.parse(data.id);
+			: found?.id ?? uuid.parse(data.id);
 		const row = (await sql(
 			"SELECT rev,payload FROM outings WHERE id=? AND expires>?",
 			gid,
@@ -361,6 +367,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 			check(row, "This plan has expired or no longer exists.", 404);
 			g = JSON.parse(row.payload);
 		}
+		g.choice=0;
 		const id = g.members[session];
 		const duplicate = g.keys.includes(session + key);
 		if (action === "join" && !id) {
@@ -426,7 +433,10 @@ export async function api(req: Request, db: Binding, revision: string) {
 				g.locked = undefined;
 				g.conflicts = g.conflicts.filter((x) => x !== id);
 			} else if (action === "save") {
-				const reply = responseSchema.parse(value);
+				const nickname = (value as {name?:unknown})?.name;
+check(typeof nickname==="string" && nickname.trim(),"Enter your nickname.");
+check(/^[A-Za-z]+$/.test(nickname.trim()),"Use letters A–Z only, without spaces, numbers or symbols.");
+const reply = responseSchema.parse(value);
 				check(
 					reply.windows.every(
 						(w) => g.setup.dates.includes(w.date) && w.end > w.start,
@@ -454,7 +464,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 				g.offer = z.boolean().parse(value);
 			} else if (action === "choose") {
 				check(g.owner === session, "Host only", 403);
-				g.choice = int(0, 2).parse(value);
+				g.choice = int(0, 0).parse(value);
 			} else if (action === "conflict") {
 				check(g.replies.some((r) => r.id === id));
 				if (!g.conflicts.includes(id)) g.conflicts.push(id);
