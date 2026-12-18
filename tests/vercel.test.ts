@@ -41,19 +41,23 @@ test("Vercel rejects wrong methods, cross-site and oversized writes before forwa
 test("only the group session travels to the fixed endpoint and back", async () => {
 	const session =
 		token + "; HttpOnly; SameSite=Lax; Path=/; Max-Age=5616000; Secure";
-	const res = await forward(post(), "/api", async (url, opts = {}) => {
-		assert.equal(url, "https://sceneon.shibi-4474.chatgpt.site/api");
-		assert.equal(opts.redirect, "error");
-		assert.equal(opts.body, payload);
-		assert.deepEqual(Object.fromEntries(new Headers(opts.headers)), {
-			"content-type": "application/json",
-			cookie: token,
-			"x-sceneon": "1",
-		});
-		const headers = new Headers({ "Set-Cookie": "other=unrelated" });
-		headers.append("Set-Cookie", session);
-		return Response.json({ error: "Stale" }, { headers, status: 409 });
-	});
+	const res = await forward(
+		post(),
+		"/api",
+		async (url: string, opts: RequestInit) => {
+			assert.equal(url, "https://sceneon.shibi-4474.chatgpt.site/api");
+			assert.equal(opts.redirect, "error");
+			assert.equal(opts.body, payload);
+			assert.deepEqual(Object.fromEntries(new Headers(opts.headers)), {
+				"content-type": "application/json",
+				cookie: token,
+				"x-sceneon": "1",
+			});
+			const headers = new Headers({ "Set-Cookie": "other=unrelated" });
+			headers.append("Set-Cookie", session);
+			return Response.json({ error: "Stale" }, { headers, status: 409 });
+		},
+	);
 	assert.equal(res.status, 409);
 	assert.equal(res.headers.get("cache-control"), "private, no-store");
 	assert.deepEqual(res.headers.getSetCookie(), [session]);
@@ -62,10 +66,14 @@ test("only the group session travels to the fixed endpoint and back", async () =
 
 test("health distinguishes the Worker from Vercel and fails closed on upstream errors", async () => {
 	const req = new Request(site + "/api/health", { headers: { cookie: token } });
-	const result = await forward(req, "/api/health", async (_url, opts = {}) => {
-		assert.equal(new Headers(opts.headers).has("cookie"), false);
-		return Response.json({ revision: "worker" });
-	});
+	const result = await forward(
+		req,
+		"/api/health",
+		async (_url: string, opts: RequestInit) => {
+			assert.equal(new Headers(opts.headers).has("cookie"), false);
+			return Response.json({ revision: "worker" });
+		},
+	);
 	assert.deepEqual(await result.json(), {
 		revision: process.env.VERCEL_GIT_COMMIT_SHA ?? null,
 		backendRevision: "worker",

@@ -5,7 +5,11 @@ const privateHeaders = { "Cache-Control": "private, no-store" };
 const fail = (status, error) =>
 	Response.json({ error }, { status, headers: privateHeaders });
 
-export async function forward(request, path, send = fetch) {
+export async function forward(
+	request,
+	path,
+	send = (url, options) => fetch(url, options),
+) {
 	if (!["/api", "/api/health", "/api/catalogue"].includes(path))
 		return fail(404, "Unknown request");
 	const write = path === "/api";
@@ -32,13 +36,15 @@ export async function forward(request, path, send = fetch) {
 			?.match(/(?:^|;\s*)(gs=[a-f0-9]{32})(?:;|$)/)?.[1];
 		if (session) headers.set("Cookie", session);
 	}
+	const controller = new AbortController();
+	const timeout = setTimeout(() => controller.abort(), 10000);
 	try {
 		const upstream = await send(backend + path, {
 			method: request.method,
 			headers,
 			body,
 			redirect: "error",
-			signal: AbortSignal.timeout(10000),
+			signal: controller.signal,
 		});
 		if (!upstream.headers.get("content-type")?.startsWith("application/json"))
 			return fail(502, "Unexpected response from SceneOn");
@@ -71,7 +77,11 @@ export async function forward(request, path, send = fetch) {
 			status: upstream.status,
 			headers: responseHeaders,
 		});
-	} catch {
+	} catch (error) {
+		if (path === "/api/health")
+			console.error("SceneOn health check", error.name);
 		return fail(503, "SceneOn is temporarily unavailable. Please retry.");
+	} finally {
+		clearTimeout(timeout);
 	}
 }
