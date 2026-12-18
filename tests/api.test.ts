@@ -140,23 +140,27 @@ test("demo isolation and real server recomputation", async () => {
 	const p = await a("save", g.id, g.rev, {
 		...answer("Judge", 2600),
 		windows: [{ date, start: 1080, end: 1410 }],
-		interests: { Dinner: "yes", Gaming: "yes" },
+		interests: { Dinner: "yes", Dessert: "yes", Gaming: "yes" },
 	});
-	assert.equal(p.plans[0].mine.total, 205000);
+	assert.equal(p.plans[0].mine.total, 142120);
 	assert.equal(p.plans[0].stops[1].count, 3);
-	assert.equal((await a("approve", g.id, p.rev, approve)).locked.total, 905000);
+	assert.deepEqual(
+		p.plans[0].stops.map((s: { venue: { id: string } }) => s.venue.id),
+		["kababjees-do-darya", "panda-dha", "soft-swirl-dha"],
+	);
+	assert.equal((await a("approve", g.id, p.rev, approve)).locked.total, 660600);
 	const prev = await a("read", g.id);
 	const changed = await a("save", g.id, prev.rev, {
 		...answer("Judge", 2600),
 		windows: [{ date, start: 1080, end: 1410 }],
-		interests: { Dinner: "yes", Gaming: "skip" },
+		interests: { Dinner: "yes", Dessert: "yes", Gaming: "skip" },
 	});
-	assert.equal(changed.locked.total, 905000);
-	assert.equal(changed.plans[0].mine.total, 145000);
-	assert.equal(changed.plans[0].total, 845000);
+	assert.equal(changed.locked.total, 660600);
+	assert.equal(changed.plans[0].mine.total, 117120);
+	assert.equal(changed.plans[0].total, 635600);
 	assert.equal(
 		(await a("approve", g.id, changed.rev, approve)).locked.total,
-		845000,
+		635600,
 	);
 	assert.equal((await b("read", h.id)).names.length, 4);
 });

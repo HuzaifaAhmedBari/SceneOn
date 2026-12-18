@@ -413,6 +413,14 @@ test('one person gets dinner, gaming and dessert, or a reason for missing stops'
   const [best] = plan(input)
   assert.deepEqual(best.stops.map(s => s.venue.activity), ['Dinner', 'Gaming', 'Dessert'])
   checkSum(best)
+  assert.ok(best.stops.every(s => s.venue.area === 'DHA'))
+  for (const [i,s] of best.stops.entries()) {
+    if (!i) continue
+    assert.ok(s.transfer && s.start >= best.stops[i-1].end + s.transfer)
+  }
+  input.replies[0].budget = 1550
+  assert.ok(plan(input)[0].stops.every(s => s.venue.area === 'DHA'))
+  input.replies[0].budget = 1300
   input.replies[0].max = 1300
   const [limited] = plan(input)
   assert.equal(limited.stops.length, 1)

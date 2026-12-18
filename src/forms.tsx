@@ -501,8 +501,8 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 			return rest;
 		}
 		return {
-			name: g.demo ? "Judge" : "",
-			budget: g.demo ? 2600 : 2000,
+			name: g.demo ? "Guest" : "",
+			budget: 2000,
 			interests: Object.fromEntries(
 				[s.anchor, ...s.optional].map((a) => [a, "yes"]),
 			),
@@ -598,7 +598,13 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 					<Users />
 					{g.names.length} of {s.expected} replies · Karachi
 				</small>
-				<h1>{g.demo ? "You’re the fifth friend." : "What works for you?"}</h1>
+				<h1>{g.demo ? "Join four friends in DHA." : "What works for you?"}</h1>
+				{g.demo && (
+					<p>
+						Dinner at Kababjees Do Darya, an hour at Panda Gaming Zone and
+						dessert at Soft Swirl. Choose which stops you’ll join.
+					</p>
+				)}
 				<p>
 					<LockKeyhole /> Only your nickname, reply status and group results are
 					shared.

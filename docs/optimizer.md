@@ -2,6 +2,10 @@
 
 The server calculates a fresh recommendation from the supplied date, responses and catalogue. The full result contains private fields. Only the server projection may leave the server. It strips IDs, the payer, the score and everyone else's shares. A private share contains the amount due at each stop, full exposure, transfer estimates and any confirmation needed. Group totals can imply the price of a publicly listed item, so the product makes no claim that attendance or common menu prices are secret.
 
+## Driving estimates
+
+The planner reserves the travel time shown on each leg. Neighbourhood centres approximate the starting and ending areas. The estimator multiplies their straight-line separation by 1.3, uses an assumed speed of 18 km/h, adds five minutes for parking and rounds up to five minutes. It reserves at least ten minutes between venues and zero within a shared site. These are planning assumptions. Check traffic in Google Maps before leaving. After activity and attendance coverage, the planner minimizes driving time with up to ten minutes of penalty in proportion to the share of people over their flexible budget. Strict limits remain mandatory.
+
 ## Scheduling
 
 All times are minutes from midnight on the outing date in Asia/Karachi. Times beyond 1440 refer to the following day. Exact availability starts, latest feasible starts, venue opening, preferred time and a 30-minute anchor grid generate candidates. A real plan cannot start in the past. A date-specific closure overrides regular hours. The planner considers overnight service from both the current and preceding business day.

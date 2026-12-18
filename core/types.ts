@@ -1,4 +1,4 @@
-export type Activity = 'Dinner' | 'Gaming' | 'Dessert' | 'Bowling' | 'Coffee' | 'Activity'
+export type Activity = 'Dinner' | 'Gaming' | 'Dessert' | 'Coffee' | 'Activity'
 export type Interest = 'yes' | 'maybe' | 'skip'
 export type Window = { date: string; start: number; end: number }
 export type Reply = {
@@ -17,6 +17,7 @@ export type Reply = {
 }
 export type Venue = {
   siteId?: string
+  locationUrl?: string
   id: string
   name: string
   area: string

@@ -72,18 +72,18 @@ try {
 	await snap(p, "desktop");
 	await click(p, "demo");
 	await click(p, "save");
-	await cost(p, "2,050");
+	await cost(p, "1,421.20");
 	await snap(p, "submission");
 	const demoShares = await p
 		.getByTestId("example-split")
 		.locator(".share-row strong")
 		.allTextContents();
 	assert.deepEqual(demoShares.sort(), [
-		"Rs 1,450",
-		"Rs 1,450",
-		"Rs 2,050",
-		"Rs 2,050",
-		"Rs 2,050",
+		"Rs 1,171.20",
+		"Rs 1,171.20",
+		"Rs 1,421.20",
+		"Rs 1,421.20",
+		"Rs 1,421.20",
 	]);
 	const split = await open(390, 844);
 	await split.goto(url + "/split");
@@ -107,7 +107,7 @@ try {
 	await receipt.filter({ hasText: "9,050" }).waitFor();
 	assert.deepEqual(
 		(await receipt.locator(".share-row strong").allTextContents()).sort(),
-		demoShares,
+		["Rs 1,450", "Rs 1,450", "Rs 2,050", "Rs 2,050", "Rs 2,050"],
 	);
 	await receipt.getByText("Copy split").click();
 	assert.match(await clip(split), /Bill total · Rs 9,050/);
@@ -137,17 +137,17 @@ try {
 		clip: { x: 0, y: 0, width: 1440, height: 900 },
 	});
 	await click(p, "offer");
-	await cost(p, "2,550");
+	await cost(p, "1,659");
 	await click(p, "offer");
-	await cost(p, "2,050");
+	await cost(p, "1,421.20");
 	await click(p, "gaming");
-	await cost(p, "1,450");
+	await cost(p, "1,171.20");
 	await p.getByText("Gaming · 2/5").waitFor();
 	await click(p, "offer");
-	await cost(p, "1,950");
-	await p.getByText("Rs 10,950", { exact: true }).first().waitFor();
+	await cost(p, "1,409");
+	await p.getByText("Rs 7,545", { exact: true }).first().waitFor();
 	await click(p, "offer");
-	await cost(p, "1,450");
+	await cost(p, "1,171.20");
 	await p.getByRole("button", { name: "Itinerary", exact: true }).click();
 	await click(p, "why");
 	await click(p, "route");
@@ -163,9 +163,13 @@ try {
 	const saving = p.waitForEvent("download");
 	await p.getByText("My calendar").click();
 	const contents = readFileSync(await (await saving).path(), "utf8");
-	assert(contents.includes("T140000Z") && !contents.includes("Pixel Pier"));
+	assert(
+		contents.includes("T140000Z") &&
+			!contents.includes("Panda Gaming Zone") &&
+			contents.includes("Soft Swirl"),
+	);
 	await p.reload();
-	await cost(p, "1,450");
+	await cost(p, "1,171.20");
 	const before = p.url();
 	await p.getByText("Reset demo").click();
 	await p.getByTestId("save").waitFor();
@@ -185,7 +189,14 @@ try {
 	await snap(host, "create");
 	await click(host, "create-submit");
 	await click(host, "copy-invite");
-	const invite = await clip(host);
+	const message = await clip(host);
+	const invite = message.split("\n").at(-1);
+	assert.equal(
+		new URL(
+			await host.locator(".share-actions a").getAttribute("href"),
+		).searchParams.get("text"),
+		message,
+	);
 	assert(invite.startsWith(url + "/#j/"));
 	const payload = [];
 	host.on("response", async (r) => {

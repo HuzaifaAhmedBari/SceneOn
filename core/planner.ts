@@ -1,3 +1,4 @@
+import { driveMinutes } from './travel.ts'
 import offers from '../data/offers.json' with {type:'json'}
 import type {Offer} from './money.ts'
 import { exampleOffer } from './demo.ts'
@@ -84,7 +85,8 @@ function legs(input: Input, venue: Venue, previous: Stop[]): Leg[] {
 }
 
 function starts(input: Input, date: string, v: Venue, candidates: Leg[], previous: Stop[]) {
-  const earliest = previous.at(-1)?.end ?? 0
+  const last = previous.at(-1)
+  const earliest = last ? last.end + (transfer(input,last.venue.id,v.id) ?? 0) : 0
   const first = hours(input, v, date)?.[0]
   const times = new Set<number>([earliest, first ?? earliest])
   if (!previous.length) times.add(input.start ?? 1140)
@@ -163,7 +165,7 @@ function evaluate(input: Input, date: string, base: Plan | undefined, venue: Ven
     people: group.map(({ person }) => ({
       id: person.id, eligible: cost, excluded: 0, card: input.simulation || person.card?.confirmed ? person.card : undefined
     }))
-  }, input.simulation ? (input.disableOffer?[]:[exampleOffer]) : source==="catalogue" ? dinnerOffers(venue,group,date,input.now??Date.now()) : [])
+  }, input.simulation ? (input.disableOffer?[]:[exampleOffer]) : source==="catalogue" && !input.disableOffer ? dinnerOffers(venue,group,date,input.now??Date.now()) : [])
   const ids = group.map(l => l.person.id)
   const stop: Stop = {
     venue, start, end, ids, item, source, hoursKnown,
@@ -291,11 +293,17 @@ function expand(input: Input, date: string, activity: Activity, base?: Plan, che
 function rank(preferred: number) {
   const attendance = (p: Plan) => p.stops.reduce((sum, stop) => sum + stop.ids.length, 0)
   const local = (p: Plan) => p.stops.filter(s => s.venue.area === p.stops[0].venue.area).length
+  const transit = (p: Plan) => p.stops.reduce((n,s) => n + (s.transfer ?? 30),0)
+  const over = (p: Plan) => Object.values(p.shares).filter(s=>s.over).length
+  // A flexible target should never send someone across town to save a few rupees.
+  // Strict ceilings have already ruled out unaffordable stops in expand().
+  const journey = (p: Plan) => transit(p) + 10 * over(p) / Math.max(1,Object.keys(p.shares).length)
   const deviation = (p: Plan) => Math.abs(p.stops[0].start - preferred)
   return (a: Plan, b: Plan) => b.stops[0].ids.length - a.stops[0].ids.length ||
     b.stops.length - a.stops.length || attendance(b) - attendance(a) ||
     Number(b.lockable) - Number(a.lockable) || Number(b.complete) - Number(a.complete) ||
-    b.score - a.score || local(b) - local(a) || deviation(a) - deviation(b) ||
+    journey(a) - journey(b) || local(b) - local(a) ||
+    b.score - a.score || deviation(a) - deviation(b) ||
     (a.total ?? Infinity) - (b.total ?? Infinity) ||
     a.date.localeCompare(b.date) || a.stops[0].start - b.stops[0].start ||
     a.stops[0].venue.id.localeCompare(b.stops[0].venue.id)
@@ -318,12 +326,13 @@ export function plan(snapshot: Input): Plan[] {
     venues: snapshot.venues.filter(v => v.id.startsWith('example:') === !!snapshot.simulation),
     optional: [...new Set(snapshot.optional)].filter(a => a !== snapshot.anchor)
   }
-  // Separate activities at the same physical venue need no transfer.
   const travel = {...input.travel}
-  for (const v of input.venues) {
-    if (!v.siteId) continue
-    for (const other of input.venues) {
-      if (other.siteId === v.siteId) travel[v.id + ':' + other.id] = 0
+  if (!input.simulation) {
+    const active = input.venues.filter(v => v.activity === input.anchor || input.optional.includes(v.activity))
+    for (const v of active) for (const other of active) {
+      if (v.activity === other.activity) continue
+      const minutes = driveMinutes(v,other)
+      if (minutes !== null) travel[v.id + ':' + other.id] ??= minutes
     }
   }
   input.travel = travel
@@ -335,7 +344,20 @@ export function plan(snapshot: Input): Plan[] {
       for (const activity of input.optional) {
         if (!options.length) break
         const beam = input.replies.length <= 5 && input.optional.length === 1 ? 64 : 16
-        const branches = options.slice(0, beam)
+        const branches: Plan[] = []
+        // Avoid spending the whole beam on time shifts at the same address.
+        const routes = new Set<string>()
+        for (const option of options) {
+          const key = option.stops.map(s=>s.venue.id).join(':')
+          if (routes.has(key)) continue
+          routes.add(key)
+          branches.push(option)
+          if (branches.length >= beam) break
+        }
+        for (const option of options) {
+          if (branches.length >= beam) break
+          if (!branches.includes(option)) branches.push(option)
+        }
         // Keep an early start for each activity sequence, even if it still needs a quoted price.
         for (const length of new Set(options.map(p => p.stops.length))) {
           const earliest = options.filter(p => p.stops.length === length)

@@ -1,7 +1,7 @@
 import { potential } from "./potential.ts";
 import { z } from "zod";
 import { plan } from "../core/planner.ts";
-import { demo } from "../core/demo.ts";
+import { outingDemo } from "../core/outingDemo.ts";
 import type { Plan, Reply, Venue } from "../core/types.ts";
 import {
 	activities,
@@ -164,27 +164,33 @@ function setup(value: unknown): Setup {
 }
 function calculate(g: Group) {
 	const input = g.demo
-		? demo(g.setup.dates[0])
+		? { venues: outingDemo(g.setup.dates[0], venues).venues }
 		: {
-				venues: venues.filter(
-					(v) =>
-						(v.id !== "cheese-oclock" &&
-							(!g.setup.area ||
-								!venues.some(
-									(x) =>
-										x.activity === v.activity &&
-										x.area.toLowerCase().includes(g.setup.area!.toLowerCase()),
-								) ||
-								v.area.toLowerCase().includes(g.setup.area.toLowerCase()))) ||
-						g.setup.additionalQuotes?.some((q) => q.branchId === v.id) ||
-						v.id === g.setup.branchId,
-				),
+				venues: venues.filter((v) => {
+					if (
+						v.id === g.setup.branchId ||
+						g.setup.additionalQuotes?.some((q) => q.branchId === v.id)
+					)
+						return true;
+					if (v.id === "cheese-oclock") return false;
+					// Area constrains the main stop. Search nearby districts for subsequent stops.
+					if (v.activity !== g.setup.anchor || !g.setup.area) return true;
+					const area = g.setup.area.toLowerCase();
+					return (
+						v.area.toLowerCase().includes(area) ||
+						!venues.some(
+							(x) =>
+								x.activity === g.setup.anchor &&
+								x.area.toLowerCase().includes(area),
+						)
+					);
+				}),
 			};
 	return plan({
 		...input,
 		...g.setup,
 		replies: g.replies,
-		disableOffer: !g.offer,
+		disableOffer: g.demo && !g.offer,
 	}).slice(0, 1);
 }
 function safe(p: Plan, id: string, approved: string[]): SafePlan {
@@ -357,7 +363,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 		let g: Group,
 			rev = row?.rev || 0;
 		if (fresh && !row) {
-			const example = demo(saturday());
+			const example = outingDemo(saturday(), venues);
 			const sim = action === "demo";
 			g = {
 				id: gid,
@@ -373,7 +379,9 @@ export async function api(req: Request, db: Binding, revision: string) {
 					? {
 							dates: example.dates,
 							anchor: "Dinner",
-							optional: ["Gaming"],
+							branchId: "kababjees-do-darya",
+							area: "DHA",
+							optional: ["Gaming", "Dessert"],
 							expected: 5,
 							start: 1140,
 						}

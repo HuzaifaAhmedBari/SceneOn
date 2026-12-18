@@ -104,6 +104,9 @@ export function MenuLines({
 					{money(per + rate(per, v.taxBps.cash))} in cash, before other fees.
 				</p>
 			)}
+			{(v.locationUrl ||
+				v.id.startsWith("sweet-creme-") ||
+				v.id === "marios-teen-hatti") && <p>{v.notes}</p>}
 			<p className="source-note">
 				<a target="_blank" rel="noreferrer" href={v.url}>
 					View source <ExternalLink />

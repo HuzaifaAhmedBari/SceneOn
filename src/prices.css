@@ -697,3 +697,85 @@ button.theme {
 .bank-list small {
 	color: var(--soft);
 }
+
+:root {
+	--danger-ink: #94201e;
+	--danger-bg: #fff0ec;
+	--danger-edge: #c13b31;
+}
+:root[data-theme="dark"] {
+	--danger-ink: #ffb6ae;
+	--danger-bg: #461f29;
+	--danger-edge: #fa9389;
+}
+:root button.destructive,
+:root p[role="alert"],
+:root .warning,
+:root .toast.danger {
+	color: var(--danger-ink);
+	background-color: var(--danger-bg);
+	border: 1px solid var(--danger-edge);
+	border-radius: 11px;
+	font-weight: 700;
+}
+:root button.destructive {
+	min-height: 46px;
+	padding: 10px 14px;
+	font-size: 0.92rem;
+}
+:root .warning,
+:root p[role="alert"],
+:root .toast.danger {
+	border-inline-start-width: 5px;
+	padding: 12px 14px;
+	line-height: 1.4;
+}
+:root .toast.danger {
+	box-shadow: 0 4px 22px #170d2340;
+}
+:root .toast.danger .text {
+	color: inherit;
+	min-width: 38px;
+}
+.transit {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 7px;
+	font-weight: 700;
+}
+.transit a {
+	margin-left: auto;
+	font-size: 0.86rem;
+	color: var(--secondary);
+}
+@media (hover: hover) {
+	:root :is(button, .button):not(:disabled, .brand, .text):hover {
+		background-image: linear-gradient(
+			rgb(198 59 24 / 10%),
+			rgb(198 59 24 / 10%)
+		);
+	}
+	:root .tab-row button:hover:not(:disabled) {
+		transform: none;
+		background-color: var(--wash);
+		color: var(--ink);
+		box-shadow: none;
+	}
+	:root .tab-row button[aria-pressed="true"]:hover:not(:disabled) {
+		background-color: #463051;
+		color: var(--accent);
+	}
+	:root[data-theme="dark"]
+		.tab-row
+		button[aria-pressed="true"]:hover:not(:disabled) {
+		background-color: #e2fa99;
+		color: #261832;
+	}
+	:root button.destructive:hover:not(:disabled) {
+		background-color: var(--danger-ink);
+		color: var(--danger-bg);
+	}
+}
+
+.bill-row small {display:block}

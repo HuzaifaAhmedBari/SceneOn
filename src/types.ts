@@ -4,7 +4,6 @@ export const activities: Activity[] = [
 	"Gaming",
 	"Dessert",
 	"Coffee",
-	"Bowling",
 	"Activity",
 ];
 export type Setup = {

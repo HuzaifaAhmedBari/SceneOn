@@ -1,4 +1,4 @@
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, IceCreamBowl, TriangleAlert } from "lucide-react";
 import { MapLink } from "./controls.tsx";
 import { createRoot } from "react-dom/client";
 import { useCallback, useState, useEffect, useRef } from "react";
@@ -229,13 +229,11 @@ function App() {
 	const running = useRef(false),
 		statusTimer = useRef<number>(0);
 	const [search, find] = useState("");
-	const [priced, pricedOnly] = useState(false);
 	const [orders, setOrders] = useState<Record<string, number>>({});
 	const order = initial ? orders[initial.id] : undefined;
 	const matches = venues.filter(
 		(v) =>
 			(filter === "All" || v.activity === filter) &&
-			(!priced || v.items.length || v.rates?.length) &&
 			[
 				v.name,
 				v.area,
@@ -433,7 +431,7 @@ function App() {
 	const share =
 		"Join our " +
 		g?.setup.anchor.toLowerCase() +
-		" plan in Karachi. Answer privately on SceneOn. " +
+		" plan in Karachi. Reply privately on SceneOn.\n" +
 		invite;
 	function start(v?: Venue) {
 		pick(v);
@@ -485,7 +483,9 @@ function App() {
 				</nav>
 			</header>
 			{g?.demo && (
-				<div className="example">Simulated group and example offer</div>
+				<div className="example">
+					Demo · Sample replies, real DHA venues and listed prices
+				</div>
 			)}
 			{busy && <div className="progress" />}
 			{message && (
@@ -495,6 +495,7 @@ function App() {
 			)}
 			{error && (
 				<div role="alert" className="toast danger">
+					<TriangleAlert />
 					{error}{" "}
 					<button
 						type="button"
@@ -577,19 +578,21 @@ function App() {
 								<div className="ticket">
 									<div>
 										<small>Example · Your share</small>
-										<strong>Rs 2,050</strong>
+										<strong>Rs 1,659</strong>
 									</div>
 									<div className="parts">
 										<div>
-											<Utensils /> Dinner <b>Rs 1,450</b>
+											<Utensils /> Dinner <b>Rs 1,189</b>
 										</div>
 										<div>
-											<Gamepad2 /> Gaming <b>Rs 600</b>
+											<Gamepad2 /> Gaming <b>Rs 250</b>
+										</div>
+										<div>
+											<IceCreamBowl /> Dessert <b>Rs 220</b>
 										</div>
 									</div>
 									<span className="save">
-										<Check />
-										Rs 500 saved
+										<Check />3 stops in DHA
 									</span>
 								</div>
 							</div>
@@ -676,7 +679,7 @@ function App() {
 								type="button"
 								className="primary"
 								data-testid="copy-invite"
-								onClick={() => copy(invite)}
+								onClick={() => copy(share)}
 							>
 								<Copy />
 								Copy invite
@@ -698,7 +701,7 @@ function App() {
 										navigator.share({ text: share }).catch(() => {})
 									}
 								>
-									<Share2 />
+									<Share2 /> Share
 								</button>
 							)}
 						</div>
@@ -715,7 +718,7 @@ function App() {
 						</p>
 						<button
 							type="button"
-							className="text"
+							className="destructive"
 							onClick={() => act("rotate")}
 						>
 							Revoke link & create another
@@ -744,7 +747,7 @@ function App() {
 						)}
 						<button
 							type="button"
-							className="text"
+							className="destructive"
 							onClick={() => {
 								if (
 									confirm(
@@ -789,14 +792,6 @@ function App() {
 								value={search}
 								onChange={(e) => find(e.target.value)}
 							/>
-							<label className="check">
-								<input
-									type="checkbox"
-									checked={priced}
-									onChange={(e) => pricedOnly(e.target.checked)}
-								/>{" "}
-								With prices
-							</label>
 						</div>
 						<div className="chips">
 							{["All", ...activities].map((a) => (
@@ -826,27 +821,19 @@ function App() {
 									<h2>
 										{v.name} <MapLink v={v} />
 									</h2>
-									<p>{v.address}</p>
-									{v.items.length > 0 ? (
-										<div className="price-tag">
-											<b>
-												{money(
-													Math.min(
-														...v.items.map((a) => Math.round(a.rupees * 100)),
-													),
-												)}
-											</b>{" "}
-											{v.items.length > 1
-												? "lowest listed choice"
-												: "listed per person"}
-										</div>
-									) : (
-										<p>
-											{v.rates?.length
-												? "See conditional rates"
-												: "Request a price"}
-										</p>
-									)}
+
+									<div className="price-tag">
+										<b>
+											{money(
+												Math.min(
+													...v.items.map((a) => Math.round(a.rupees * 100)),
+												),
+											)}
+										</b>{" "}
+										{v.items.length > 1
+											? "lowest listed choice"
+											: "listed per person"}
+									</div>
 									<details>
 										<summary>Menu & directions</summary>
 										<VenueInfo

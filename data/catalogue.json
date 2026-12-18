@@ -862,32 +862,6 @@
     "section": "Desserts · single order"
   },
   {
-    "id": "nueplex",
-    "name": "Nueplex Cinemas · The Place",
-    "area": "DHA",
-    "address": "The Place, Khayaban-e-Shaheen, Phase 8, DHA, Karachi",
-    "url": "https://www.nueplex.com/contact.html",
-    "activity": "Activity",
-    "minutes": 150,
-    "checkedAt": "2026-12-18T04:16:22+05:00",
-    "items": [],
-    "chargesIncluded": false,
-    "notes": "Choose a screening first. Listed glasses are extras. Confirm show time, duration and ticket price.",
-    "contact": "021 111 683 683",
-    "venueUrl": "https://www.nueplex.com/termsandconditions.html",
-    "rates": [
-      {
-        "name": "3D glasses only · standard",
-        "paisa": 45000
-      },
-      {
-        "name": "3D glasses only · clip-on",
-        "paisa": 55000
-      }
-    ],
-    "section": "Terms and conditions · 3D glasses"
-  },
-  {
     "id": "coffee-ocean",
     "name": "Coffee Wagera · Ocean Mall",
     "area": "Clifton",
@@ -1025,35 +999,6 @@
     }
   },
   {
-    "id": "sports-reserve",
-    "name": "Sports Reserve · Sunset Club",
-    "area": "DHA",
-    "address": "Defence Authority Sunset Club, Khayaban-e-Jami, Phase 2 Extension, DHA, Karachi",
-    "url": "https://www.sportsreserve.pk/visit",
-    "activity": "Activity",
-    "minutes": 60,
-    "checkedAt": "2026-12-18T04:16:22+05:00",
-    "items": [],
-    "chargesIncluded": false,
-    "hours": [
-      360,
-      240
-    ],
-    "notes": "Padel has a shared court rate. Check club access, online pricing, equipment and the number of courts.",
-    "contact": "0320 8252524",
-    "section": "Pricing",
-    "rates": [
-      {
-        "name": "Online hourly court, 6 am to 4 pm",
-        "paisa": 375000
-      },
-      {
-        "name": "Online hourly court, 4 pm to 4 am",
-        "paisa": 600000
-      }
-    ]
-  },
-  {
     "id": "lalqila",
     "name": "LalQila · Shahrah-e-Faisal",
     "area": "MACHS",
@@ -1080,27 +1025,6 @@
     "addressUrl": "https://lalqila.com/karachi/contact-us/",
     "venueUrl": "https://lalqila.com/karachi/reservation/",
     "section": "Karachi adult dinner"
-  },
-  {
-    "id": "arena-bowling",
-    "section": "Bowling alley and entrance fee comparison",
-    "name": "Arena · Hit Zone",
-    "area": "Karsaz",
-    "address": "FEC-01, Habib Ibrahim Rehmatullah Road, next to Bahria Auditorium, Main Karsaz, Karachi",
-    "url": "https://arena.net.pk/bowlingalley/",
-    "activity": "Bowling",
-    "minutes": 60,
-    "checkedAt": "2026-12-18T04:16:22+05:00",
-    "items": [],
-    "chargesIncluded": false,
-    "hours": [
-      900,
-      1380
-    ],
-    "notes": "The site lists 16 lanes and free shoe use. Adult entry is listed as both Rs 1,200 and Rs 1,300. Confirm the redeemable credit, lane cost and capacity before booking.",
-    "contact": "021 99245251",
-    "venueUrl": "https://arena.net.pk/entrance-fee/",
-    "conflictUrl": "https://arena.net.pk/games/"
   },
   {
     "id": "rangoli",
@@ -1468,95 +1392,6 @@
     "venueUrl": "https://kababjees.com/",
     "addressUrl": "https://www.bankalhabib.com/discounts-platinum/kababjees_restaurant",
     "section": "PDF pages 4, 8, 11, 12"
-  },
-  {
-    "id": "magnifiscience",
-    "name": "TDF MagnifiScience Centre",
-    "area": "Railway Quarter",
-    "address": "Plot 1, RY–15, Railway Quarter, Karachi",
-    "url": "https://www.magnifiscience.org/visit-info/",
-    "activity": "Activity",
-    "minutes": 120,
-    "checkedAt": "2026-12-18T04:16:22+05:00",
-    "items": [],
-    "chargesIncluded": false,
-    "notes": "Closed Fridays. The limited pass costs Rs 800 on Mon–Thu and Rs 900 on Sat–Sun. Full passes cost Rs 1,300 and Rs 1,400 respectively. Confirm holiday hours and extras.",
-    "contact": "021 38899672",
-    "section": "Visit Info · entry passes and tours",
-    "rates": [
-      {
-        "name": "Per visitor, ground plus two floors, Mon–Thu",
-        "paisa": 80000
-      },
-      {
-        "name": "Per visitor, ground plus two floors, Sat–Sun",
-        "paisa": 90000
-      },
-      {
-        "name": "Full pass per visitor · Mon–Thu",
-        "paisa": 130000
-      },
-      {
-        "name": "Full pass per visitor · Sat–Sun",
-        "paisa": 140000
-      },
-      {
-        "name": "Optional tour for up to 10 · admission separate",
-        "paisa": 250000
-      }
-    ],
-    "exceptions": {
-      "2026-12-18": null,
-      "2026-12-19": [
-        600,
-        1170
-      ],
-      "2026-12-20": [
-        600,
-        1170
-      ],
-      "2026-12-21": [
-        540,
-        1020
-      ],
-      "2026-12-22": [
-        540,
-        1020
-      ],
-      "2026-12-23": [
-        540,
-        1020
-      ],
-      "2026-12-24": [
-        540,
-        1020
-      ],
-      "2026-12-25": null,
-      "2026-12-26": [
-        600,
-        1170
-      ],
-      "2026-12-27": [
-        600,
-        1170
-      ],
-      "2026-12-28": [
-        540,
-        1020
-      ],
-      "2026-12-29": [
-        540,
-        1020
-      ],
-      "2026-12-30": [
-        540,
-        1020
-      ],
-      "2026-12-31": [
-        540,
-        1020
-      ]
-    }
   },
   {
     "id": "sbp-museum",
@@ -3030,32 +2865,6 @@
     "section": "Branch menu · first image"
   },
   {
-    "id": "nueplex-askari",
-    "name": "Nueplex Cinemas · Askari 4",
-    "area": "Askari 4",
-    "address": "Rashid Minhas Road, Askari 4, Karachi",
-    "url": "https://www.nueplex.com/contact.html",
-    "activity": "Activity",
-    "minutes": 150,
-    "checkedAt": "2026-12-18T04:16:22+05:00",
-    "items": [],
-    "chargesIncluded": false,
-    "notes": "Choose a screening first. Listed glasses are extras. Confirm show time, duration and ticket price.",
-    "contact": "021 111 683 683",
-    "venueUrl": "https://www.nueplex.com/termsandconditions.html",
-    "rates": [
-      {
-        "name": "3D glasses only · standard",
-        "paisa": 45000
-      },
-      {
-        "name": "3D glasses only · clip-on",
-        "paisa": 55000
-      }
-    ],
-    "section": "Terms and conditions · 3D glasses"
-  },
-  {
     "id": "zaib-gaming",
     "name": "Zaib Gaming Zone",
     "area": "Clifton",
@@ -3211,27 +3020,6 @@
     "checkedAt": "2026-12-18T04:16:22+05:00"
   },
   {
-    "id": "rush-duckpin",
-    "name": "RUSH Arcade · Duckpin",
-    "area": "DHA",
-    "address": "69-C, Lane 4, Al Murtaza Commercial, Phase 8, DHA, Karachi",
-    "url": "https://rusharcade.pk/games/",
-    "activity": "Bowling",
-    "minutes": 60,
-    "items": [],
-    "chargesIncluded": false,
-    "contact": "021 111 393 377",
-    "section": "Duckpin bowling and FAQ",
-    "notes": "Four lanes of up to four players each. Ask for the one-hour rate per lane. Five players need two lanes. Advance booking requires full payment. Ages 12+ with supervision at 12–14.",
-    "venueUrl": "https://rusharcade.pk/faq/",
-    "offersUrl": "https://rusharcade.pk/bank-discounts/",
-    "hours": [
-      720,
-      60
-    ],
-    "checkedAt": "2026-12-18T04:16:22+05:00"
-  },
-  {
     "id": "tdf-ghar",
     "name": "TDF Ghar",
     "area": "Jamshed Quarters",
@@ -3305,154 +3093,6 @@
       ]
     },
     "termsUrl": "https://www.dawoodfoundation.org/doc/terms-and-conditions-for-tdf-ghar-entry.pdf",
-    "checkedAt": "2026-12-18T04:16:22+05:00"
-  },
-  {
-    "id": "mohatta-palace",
-    "name": "Mohatta Palace Museum",
-    "area": "Clifton",
-    "address": "7 Hatim Alvi Road, Block 5, Old Clifton, Karachi",
-    "url": "https://mohattapalacemuseum.com/Visite%20the%20Museum.html",
-    "activity": "Activity",
-    "minutes": 90,
-    "items": [],
-    "chargesIncluded": false,
-    "contact": "021 35837669",
-    "section": "Admission and Opening Hours",
-    "notes": "Older visitor information lists Rs 30 for adults. The current museum home page does not confirm this rate. Check before visiting. Closed Mondays.",
-    "exceptions": {
-      "2026-12-18": [
-        660,
-        1080
-      ],
-      "2026-12-19": [
-        660,
-        1080
-      ],
-      "2026-12-20": [
-        660,
-        1080
-      ],
-      "2026-12-21": null,
-      "2026-12-22": [
-        660,
-        1080
-      ],
-      "2026-12-23": [
-        660,
-        1080
-      ],
-      "2026-12-24": [
-        660,
-        1080
-      ],
-      "2026-12-25": null,
-      "2026-12-26": [
-        660,
-        1080
-      ],
-      "2026-12-27": [
-        660,
-        1080
-      ],
-      "2026-12-28": null,
-      "2026-12-29": [
-        660,
-        1080
-      ],
-      "2026-12-30": [
-        660,
-        1080
-      ],
-      "2026-12-31": [
-        660,
-        1080
-      ]
-    },
-    "venueUrl": "https://mohattapalacemuseum.org/",
-    "checkedAt": "2026-12-18T04:16:22+05:00"
-  },
-  {
-    "id": "first-karting",
-    "name": "First Karting Centre",
-    "area": "Super Highway",
-    "address": "Behind Baqai Medical University, Toll Plaza, Super Highway, Karachi",
-    "url": "https://www.firstkartingcentre.com/pricing.html",
-    "activity": "Activity",
-    "minutes": 30,
-    "items": [],
-    "chargesIncluded": false,
-    "contact": "0333 3941405",
-    "section": "Pricing · day and night",
-    "notes": "A 30-minute session is listed at Rs 3,000 by day and Rs 3,200 after sunset. The tariff page is dated only by its search snapshot. Call to confirm rates, equipment, age rules and timing.",
-    "hours": [
-      660,
-      1260
-    ],
-    "rates": [
-      {
-        "name": "Day · 10 minutes per session",
-        "paisa": 100000
-      },
-      {
-        "name": "Night · 10 minutes per session",
-        "paisa": 120000
-      },
-      {
-        "name": "Day · 30 minutes per session",
-        "paisa": 300000
-      },
-      {
-        "name": "Night · 30 minutes per session",
-        "paisa": 320000
-      },
-      {
-        "name": "Day · 60 minutes per session",
-        "paisa": 500000
-      },
-      {
-        "name": "Night · 60 minutes per session",
-        "paisa": 540000
-      }
-    ],
-    "checkedAt": "2026-12-18T04:16:22+05:00"
-  },
-  {
-    "id": "chunky-seaview",
-    "name": "Chunky Monkey · Sea View",
-    "area": "DHA",
-    "address": "B-1, Khayban-e-Sahil, Seaview Road, DHA, Karachi",
-    "url": "https://chunkymonkey.com.pk/contact-us/",
-    "activity": "Activity",
-    "minutes": 60,
-    "items": [],
-    "chargesIncluded": false,
-    "contact": "021 35248116",
-    "section": "Our Locations · Karachi",
-    "notes": "Ask this branch for ride fees, entry terms and any height restrictions. The one-hour visit is a planning allowance.",
-    "hours": [
-      960,
-      1440
-    ],
-    "checkedAt": "2026-12-18T04:16:22+05:00"
-  },
-  {
-    "id": "chunky-phase4",
-    "name": "Chunky Monkey · Phase 4",
-    "area": "DHA",
-    "address": "Adjacent to Nisar Shaheed Park, Phase 4, DHA, Karachi",
-    "url": "https://chunkymonkey.com.pk/contact-us/",
-    "activity": "Activity",
-    "minutes": 60,
-    "items": [],
-    "chargesIncluded": false,
-    "contact": "021 35899583",
-    "section": "Our Locations · Karachi",
-    "notes": "Ask this branch for ride fees, entry terms and any height restrictions. The one-hour visit is a planning allowance.",
-    "hours": [
-      960,
-      1440
-    ],
     "checkedAt": "2026-12-18T04:16:22+05:00"
   },
   {
@@ -4040,5 +3680,1819 @@
     ],
     "chargesIncluded": false,
     "notes": "Confirm capacity for simultaneous sessions."
+  },
+  {
+    "id": "soft-swirl-dha",
+    "name": "Soft Swirl · DHA",
+    "area": "DHA",
+    "address": "Khayaban-e-Ittehad, Muslim Commercial, Phase 6, DHA, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-clifton",
+    "name": "Soft Swirl · Clifton",
+    "area": "Clifton",
+    "address": "Khaliq-uz-Zaman Road, Block 8, Clifton, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-gulshan",
+    "name": "Soft Swirl · Gulshan-e-Iqbal",
+    "area": "Gulshan-e-Iqbal",
+    "address": "Sumera Square, Allama Shabbir Ahmed Usmani Road, Block 4, Gulshan-e-Iqbal, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-johar",
+    "name": "Soft Swirl · Gulistan-e-Johar",
+    "area": "Gulistan-e-Johar",
+    "address": "Shalimar Shopping Centre, Block 17, Gulistan-e-Johar, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-jamshed",
+    "name": "Soft Swirl · Jamshed Quarters",
+    "area": "Jamshed Quarters",
+    "address": "Shop 7, Al Mustafa Terrace, Jamshed Road, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-north",
+    "name": "Soft Swirl · North Karachi",
+    "area": "North Karachi",
+    "address": "Sector 11-B, North Karachi, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-nazimabad",
+    "name": "Soft Swirl · North Nazimabad",
+    "area": "North Nazimabad",
+    "address": "KDA Roundabout, Shahrah-e-Sher Shah Suri, Block E, North Nazimabad, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-garden",
+    "name": "Soft Swirl · Garden East",
+    "area": "Garden East",
+    "address": "Al Zahra Arcade, Nishtar Road, Soldier Bazaar, Garden East, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-fb",
+    "name": "Soft Swirl · Federal B Area",
+    "area": "Federal B Area",
+    "address": "Ruqaiya Square, Pakistan Avenue, Block 14, Federal B Area, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-sharfabad",
+    "name": "Soft Swirl · Sharfabad",
+    "area": "Sharfabad",
+    "address": "Sharfabad Chowrangi, Block 3, BMCHS, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-shah-faisal",
+    "name": "Soft Swirl · Shah Faisal Colony",
+    "area": "Shah Faisal Colony",
+    "address": "Block 1, Shah Faisal Colony, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "soft-swirl-burns",
+    "name": "Soft Swirl · Burns Road",
+    "area": "Burns Road",
+    "address": "Burns Road, Karachi",
+    "contact": "contactus@softswirlpk.com",
+    "url": "https://softswirlpk.com/category/Swirls-432475",
+    "locationUrl": "https://blogpakistan.pk/soft-swirl-karachi-complete-guide-branches-menu-prices/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu estimate. Confirm this outlet and its prices before travelling.",
+    "items": [
+      {
+        "name": "Chocolate swirl",
+        "rupees": 220,
+        "lines": [
+          {
+            "name": "Chocolate swirl",
+            "paisa": 22000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Oreo swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate Oreo swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate nutty swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate nutty swirl",
+            "paisa": 29000
+          }
+        ]
+      },
+      {
+        "name": "Chocolate flakes swirl",
+        "rupees": 290,
+        "lines": [
+          {
+            "name": "Chocolate flakes swirl",
+            "paisa": 29000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu estimate. Confirm this outlet and its prices before travelling."
+  },
+  {
+    "id": "sweet-creme-dha",
+    "name": "Sweet Creme · DHA Phase 6",
+    "area": "DHA",
+    "address": "Phase 6, DHA, Karachi",
+    "contact": "0311 1666656",
+    "url": "https://www.foodpanda.pk/restaurant/axi1/sweet-creme-dha-phase-6",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda starting prices. Counter prices and size upgrades may differ.",
+    "items": [
+      {
+        "name": "Molten lava · vanilla base",
+        "rupees": 610,
+        "lines": [
+          {
+            "name": "Molten lava · vanilla base",
+            "paisa": 61000
+          }
+        ]
+      },
+      {
+        "name": "Cookie & cream blizzard",
+        "rupees": 630,
+        "lines": [
+          {
+            "name": "Cookie & cream blizzard",
+            "paisa": 63000
+          }
+        ]
+      },
+      {
+        "name": "Kit Kat blizzard",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Kit Kat blizzard",
+            "paisa": 69000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda starting prices. Counter prices and size upgrades may differ."
+  },
+  {
+    "id": "sweet-creme-gulshan",
+    "name": "Sweet Creme · Gulshan",
+    "area": "Gulshan-e-Iqbal",
+    "address": "Block 4, Gulshan-e-Iqbal, Karachi",
+    "contact": "0311 1666656",
+    "url": "https://www.foodpanda.pk/restaurant/e1k0/sweet-creme-gulshan-e-iqbal",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda starting prices. Counter prices and size upgrades may differ.",
+    "items": [
+      {
+        "name": "Molten lava · vanilla base",
+        "rupees": 610,
+        "lines": [
+          {
+            "name": "Molten lava · vanilla base",
+            "paisa": 61000
+          }
+        ]
+      },
+      {
+        "name": "Cookie & cream blizzard",
+        "rupees": 630,
+        "lines": [
+          {
+            "name": "Cookie & cream blizzard",
+            "paisa": 63000
+          }
+        ]
+      },
+      {
+        "name": "Kit Kat blizzard",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Kit Kat blizzard",
+            "paisa": 69000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda starting prices. Counter prices and size upgrades may differ."
+  },
+  {
+    "id": "sweet-creme-13d",
+    "name": "Sweet Creme · Gulshan 13-D",
+    "area": "Gulshan-e-Iqbal",
+    "address": "Block 13-D, Gulshan-e-Iqbal, Karachi",
+    "contact": "0311 1666656",
+    "url": "https://www.foodpanda.pk/restaurant/cjj3/sweet-creme-gulshan-e-iqbal-13-d",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda starting prices. Counter prices and size upgrades may differ.",
+    "items": [
+      {
+        "name": "Molten lava · vanilla base",
+        "rupees": 610,
+        "lines": [
+          {
+            "name": "Molten lava · vanilla base",
+            "paisa": 61000
+          }
+        ]
+      },
+      {
+        "name": "Cookie & cream blizzard",
+        "rupees": 630,
+        "lines": [
+          {
+            "name": "Cookie & cream blizzard",
+            "paisa": 63000
+          }
+        ]
+      },
+      {
+        "name": "Kit Kat blizzard",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Kit Kat blizzard",
+            "paisa": 69000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda starting prices. Counter prices and size upgrades may differ."
+  },
+  {
+    "id": "sweet-creme-johar",
+    "name": "Sweet Creme · Johar",
+    "area": "Gulistan-e-Johar",
+    "address": "Shalimar Shopping Center, Block 17, Gulistan-e-Johar, Karachi",
+    "contact": "0311 1666656",
+    "url": "https://www.foodpanda.pk/restaurant/babh/sweet-creme-gulstan-e-jauhar",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda starting prices. Counter prices and size upgrades may differ.",
+    "items": [
+      {
+        "name": "Molten lava · vanilla base",
+        "rupees": 610,
+        "lines": [
+          {
+            "name": "Molten lava · vanilla base",
+            "paisa": 61000
+          }
+        ]
+      },
+      {
+        "name": "Cookie & cream blizzard",
+        "rupees": 630,
+        "lines": [
+          {
+            "name": "Cookie & cream blizzard",
+            "paisa": 63000
+          }
+        ]
+      },
+      {
+        "name": "Kit Kat blizzard",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Kit Kat blizzard",
+            "paisa": 69000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda starting prices. Counter prices and size upgrades may differ."
+  },
+  {
+    "id": "sweet-creme-hadeed",
+    "name": "Sweet Creme · Gulshan-e-Hadeed",
+    "area": "Gulshan-e-Hadeed",
+    "address": "Gulshan-e-Hadeed, Karachi",
+    "contact": "0311 1666656",
+    "url": "https://www.foodpanda.pk/restaurant/rg8e/sweet-creme-gulshan-e-hadeed-rg8e",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda starting prices. Counter prices and size upgrades may differ.",
+    "items": [
+      {
+        "name": "Molten lava · vanilla base",
+        "rupees": 610,
+        "lines": [
+          {
+            "name": "Molten lava · vanilla base",
+            "paisa": 61000
+          }
+        ]
+      },
+      {
+        "name": "Cookie & cream blizzard",
+        "rupees": 630,
+        "lines": [
+          {
+            "name": "Cookie & cream blizzard",
+            "paisa": 63000
+          }
+        ]
+      },
+      {
+        "name": "Kit Kat blizzard",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Kit Kat blizzard",
+            "paisa": 69000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda starting prices. Counter prices and size upgrades may differ."
+  },
+  {
+    "id": "sweet-creme-malir",
+    "name": "Sweet Creme · Malir Cantt",
+    "area": "Malir Cantt",
+    "address": "Malir Cantt, Karachi",
+    "contact": "0311 1666656",
+    "url": "https://www.foodpanda.pk/restaurant/ldr6/sweet-creme-malir-cantt",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda starting prices. Counter prices and size upgrades may differ.",
+    "items": [
+      {
+        "name": "Molten lava · vanilla base",
+        "rupees": 610,
+        "lines": [
+          {
+            "name": "Molten lava · vanilla base",
+            "paisa": 61000
+          }
+        ]
+      },
+      {
+        "name": "Cookie & cream blizzard",
+        "rupees": 630,
+        "lines": [
+          {
+            "name": "Cookie & cream blizzard",
+            "paisa": 63000
+          }
+        ]
+      },
+      {
+        "name": "Kit Kat blizzard",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Kit Kat blizzard",
+            "paisa": 69000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda starting prices. Counter prices and size upgrades may differ."
+  },
+  {
+    "id": "sweet-creme-garden",
+    "name": "Sweet Creme · Garden East",
+    "area": "Garden East",
+    "address": "Garden East, Karachi",
+    "contact": "0311 1666656",
+    "url": "https://www.foodpanda.pk/restaurant/szwr/sweet-creme-garden-east",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda starting prices. Counter prices and size upgrades may differ.",
+    "items": [
+      {
+        "name": "Molten lava · vanilla base",
+        "rupees": 610,
+        "lines": [
+          {
+            "name": "Molten lava · vanilla base",
+            "paisa": 61000
+          }
+        ]
+      },
+      {
+        "name": "Cookie & cream blizzard",
+        "rupees": 630,
+        "lines": [
+          {
+            "name": "Cookie & cream blizzard",
+            "paisa": 63000
+          }
+        ]
+      },
+      {
+        "name": "Kit Kat blizzard",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Kit Kat blizzard",
+            "paisa": 69000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda starting prices. Counter prices and size upgrades may differ."
+  },
+  {
+    "id": "sweet-creme-tipu",
+    "name": "Sweet Creme · Tipu Sultan",
+    "area": "Tipu Sultan",
+    "address": "Tipu Sultan Road, Karachi",
+    "contact": "0311 1666656",
+    "url": "https://www.foodpanda.pk/restaurant/luej/sweet-creme-tipu-sultan",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda starting prices. Counter prices and size upgrades may differ.",
+    "items": [
+      {
+        "name": "Molten lava · vanilla base",
+        "rupees": 610,
+        "lines": [
+          {
+            "name": "Molten lava · vanilla base",
+            "paisa": 61000
+          }
+        ]
+      },
+      {
+        "name": "Cookie & cream blizzard",
+        "rupees": 630,
+        "lines": [
+          {
+            "name": "Cookie & cream blizzard",
+            "paisa": 63000
+          }
+        ]
+      },
+      {
+        "name": "Kit Kat blizzard",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Kit Kat blizzard",
+            "paisa": 69000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda starting prices. Counter prices and size upgrades may differ."
+  },
+  {
+    "id": "loop-phase8",
+    "name": "Loop Coffee Co. · Phase 8",
+    "area": "DHA",
+    "address": "Ground floor, 3C, 10 Zulfiqar Street 1, Phase 8, DHA, Karachi",
+    "contact": "@drinkloop.co",
+    "url": "https://menumoment.com/2104/loop-coffee-co-menu-in-karachi/",
+    "locationUrl": "https://loopcoffee.vercel.app/",
+    "activity": "Coffee",
+    "minutes": 40,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "MenuMoment chain estimate. Confirm branch prices.",
+    "items": [
+      {
+        "name": "Hot latte",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Hot latte",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 150,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 15000
+          }
+        ]
+      },
+      {
+        "name": "Hot Loop latte",
+        "rupees": 410,
+        "lines": [
+          {
+            "name": "Hot Loop latte",
+            "paisa": 41000
+          }
+        ]
+      },
+      {
+        "name": "Iced Loop latte",
+        "rupees": 420,
+        "lines": [
+          {
+            "name": "Iced Loop latte",
+            "paisa": 42000
+          }
+        ]
+      },
+      {
+        "name": "Iced classic Americano",
+        "rupees": 250,
+        "lines": [
+          {
+            "name": "Iced classic Americano",
+            "paisa": 25000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "MenuMoment chain estimate. Confirm branch prices."
+  },
+  {
+    "id": "loop-bukhari",
+    "name": "Loop Coffee Co. · Bukhari",
+    "area": "DHA",
+    "address": "Bukhari Commercial, DHA, Karachi",
+    "contact": "@drinkloop.co",
+    "url": "https://menumoment.com/2104/loop-coffee-co-menu-in-karachi/",
+    "locationUrl": "https://loopcoffee.vercel.app/",
+    "activity": "Coffee",
+    "minutes": 40,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "MenuMoment chain estimate. Confirm branch prices.",
+    "items": [
+      {
+        "name": "Hot latte",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Hot latte",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 150,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 15000
+          }
+        ]
+      },
+      {
+        "name": "Hot Loop latte",
+        "rupees": 410,
+        "lines": [
+          {
+            "name": "Hot Loop latte",
+            "paisa": 41000
+          }
+        ]
+      },
+      {
+        "name": "Iced Loop latte",
+        "rupees": 420,
+        "lines": [
+          {
+            "name": "Iced Loop latte",
+            "paisa": 42000
+          }
+        ]
+      },
+      {
+        "name": "Iced classic Americano",
+        "rupees": 250,
+        "lines": [
+          {
+            "name": "Iced classic Americano",
+            "paisa": 25000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "MenuMoment chain estimate. Confirm branch prices."
+  },
+  {
+    "id": "loop-spar",
+    "name": "Loop Coffee Co. · SPAR",
+    "area": "North Nazimabad",
+    "address": "Near SPAR, North Nazimabad, Karachi",
+    "contact": "@drinkloop.co",
+    "url": "https://menumoment.com/2104/loop-coffee-co-menu-in-karachi/",
+    "locationUrl": "https://loopcoffee.vercel.app/",
+    "activity": "Coffee",
+    "minutes": 40,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "MenuMoment chain estimate. Confirm branch prices.",
+    "items": [
+      {
+        "name": "Hot latte",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Hot latte",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 150,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 15000
+          }
+        ]
+      },
+      {
+        "name": "Hot Loop latte",
+        "rupees": 410,
+        "lines": [
+          {
+            "name": "Hot Loop latte",
+            "paisa": 41000
+          }
+        ]
+      },
+      {
+        "name": "Iced Loop latte",
+        "rupees": 420,
+        "lines": [
+          {
+            "name": "Iced Loop latte",
+            "paisa": 42000
+          }
+        ]
+      },
+      {
+        "name": "Iced classic Americano",
+        "rupees": 250,
+        "lines": [
+          {
+            "name": "Iced classic Americano",
+            "paisa": 25000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "MenuMoment chain estimate. Confirm branch prices."
+  },
+  {
+    "id": "loop-five",
+    "name": "Loop Coffee Co. · Five Star",
+    "area": "North Nazimabad",
+    "address": "Five Star Chowrangi, North Nazimabad, Karachi",
+    "contact": "@drinkloop.co",
+    "url": "https://menumoment.com/2104/loop-coffee-co-menu-in-karachi/",
+    "locationUrl": "https://loopcoffee.vercel.app/",
+    "activity": "Coffee",
+    "minutes": 40,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "MenuMoment chain estimate. Confirm branch prices.",
+    "items": [
+      {
+        "name": "Hot latte",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Hot latte",
+            "paisa": 35000
+          }
+        ]
+      },
+      {
+        "name": "Espresso",
+        "rupees": 150,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 15000
+          }
+        ]
+      },
+      {
+        "name": "Hot Loop latte",
+        "rupees": 410,
+        "lines": [
+          {
+            "name": "Hot Loop latte",
+            "paisa": 41000
+          }
+        ]
+      },
+      {
+        "name": "Iced Loop latte",
+        "rupees": 420,
+        "lines": [
+          {
+            "name": "Iced Loop latte",
+            "paisa": 42000
+          }
+        ]
+      },
+      {
+        "name": "Iced classic Americano",
+        "rupees": 250,
+        "lines": [
+          {
+            "name": "Iced classic Americano",
+            "paisa": 25000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "MenuMoment chain estimate. Confirm branch prices."
+  },
+  {
+    "id": "melbrew-bukhari",
+    "name": "Melbrew · Bukhari",
+    "area": "DHA",
+    "address": "Shop A-2, 21-C, Lane 13, Bukhari Commercial, DHA Phase 6, Karachi",
+    "contact": "@melbrew",
+    "url": "https://order.melbrewcoffee.com/",
+    "locationUrl": "https://melbrewcoffee.com/",
+    "activity": "Coffee",
+    "minutes": 40,
+    "hours": [
+      450,
+      90
+    ],
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu starting prices. Sizes and seasonal availability vary.",
+    "items": [
+      {
+        "name": "Spanish latte",
+        "rupees": 580,
+        "lines": [
+          {
+            "name": "Spanish latte",
+            "paisa": 58000
+          }
+        ]
+      },
+      {
+        "name": "Lotus latte",
+        "rupees": 700,
+        "lines": [
+          {
+            "name": "Lotus latte",
+            "paisa": 70000
+          }
+        ]
+      },
+      {
+        "name": "Birthday cake iced latte",
+        "rupees": 750,
+        "lines": [
+          {
+            "name": "Birthday cake iced latte",
+            "paisa": 75000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu starting prices. Sizes and seasonal availability vary."
+  },
+  {
+    "id": "melbrew-clifton",
+    "name": "Melbrew · E Street",
+    "area": "Clifton",
+    "address": "E Street, Block 4, Clifton, Karachi",
+    "contact": "@melbrew",
+    "url": "https://order.melbrewcoffee.com/",
+    "locationUrl": "https://www.foodpanda.pk/restaurant/wct0/melbrew-e-street",
+    "activity": "Coffee",
+    "minutes": 40,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu starting prices. Sizes and seasonal availability vary.",
+    "items": [
+      {
+        "name": "Spanish latte",
+        "rupees": 580,
+        "lines": [
+          {
+            "name": "Spanish latte",
+            "paisa": 58000
+          }
+        ]
+      },
+      {
+        "name": "Lotus latte",
+        "rupees": 700,
+        "lines": [
+          {
+            "name": "Lotus latte",
+            "paisa": 70000
+          }
+        ]
+      },
+      {
+        "name": "Birthday cake iced latte",
+        "rupees": 750,
+        "lines": [
+          {
+            "name": "Birthday cake iced latte",
+            "paisa": 75000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu starting prices. Sizes and seasonal availability vary."
+  },
+  {
+    "id": "melbrew-btk",
+    "name": "Melbrew · Bahria",
+    "area": "Bahria Town",
+    "address": "Ali Block, PSO Pump, Bahria Town, Karachi",
+    "contact": "@melbrew",
+    "url": "https://order.melbrewcoffee.com/",
+    "locationUrl": "https://www.foodpanda.pk/restaurant/aap9/melbrew-btk",
+    "activity": "Coffee",
+    "minutes": 40,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Chain menu starting prices. Sizes and seasonal availability vary.",
+    "items": [
+      {
+        "name": "Spanish latte",
+        "rupees": 580,
+        "lines": [
+          {
+            "name": "Spanish latte",
+            "paisa": 58000
+          }
+        ]
+      },
+      {
+        "name": "Lotus latte",
+        "rupees": 700,
+        "lines": [
+          {
+            "name": "Lotus latte",
+            "paisa": 70000
+          }
+        ]
+      },
+      {
+        "name": "Birthday cake iced latte",
+        "rupees": 750,
+        "lines": [
+          {
+            "name": "Birthday cake iced latte",
+            "paisa": 75000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Chain menu starting prices. Sizes and seasonal availability vary."
+  },
+  {
+    "id": "panda-dha",
+    "name": "Panda Gaming Zone",
+    "area": "DHA",
+    "address": "2nd floor, opposite Ibex, Shahbaz Commercial, Phase 6, DHA, Karachi",
+    "contact": "0335 6665259",
+    "url": "https://pandagamingzone.vercel.app/",
+    "activity": "Gaming",
+    "minutes": 60,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Standard hourly rates without membership.",
+    "items": [
+      {
+        "name": "Standard PC · one hour",
+        "rupees": 250,
+        "lines": [
+          {
+            "name": "Standard PC · one hour",
+            "paisa": 25000
+          }
+        ]
+      },
+      {
+        "name": "Pro PC · one hour",
+        "rupees": 300,
+        "lines": [
+          {
+            "name": "Pro PC · one hour",
+            "paisa": 30000
+          }
+        ]
+      },
+      {
+        "name": "PS5 · one console per person for an hour",
+        "rupees": 500,
+        "lines": [
+          {
+            "name": "PS5 · one console per person for an hour",
+            "paisa": 50000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Standard hourly rates without membership."
+  },
+  {
+    "id": "level-x",
+    "name": "Level X Gaming Arena",
+    "area": "Federal B Area",
+    "address": "Block 12, Federal B Area, Karachi",
+    "contact": "0342 2631057",
+    "url": "https://www.levelxgamingarena.com/",
+    "activity": "Gaming",
+    "minutes": 60,
+    "hours": [
+      0,
+      1440
+    ],
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "One station per player. Confirm current offer.",
+    "items": [
+      {
+        "name": "PC · one hour",
+        "rupees": 200,
+        "lines": [
+          {
+            "name": "PC · one hour",
+            "paisa": 20000
+          }
+        ]
+      },
+      {
+        "name": "PS5 · one console each for an hour",
+        "rupees": 700,
+        "lines": [
+          {
+            "name": "PS5 · one console each for an hour",
+            "paisa": 70000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "One station per player. Confirm current offer."
+  },
+  {
+    "id": "o2-dastagir",
+    "name": "O2 Esports · Dastagir",
+    "area": "Federal B Area",
+    "address": "Block 7, Dastagir, Federal B Area, Karachi",
+    "contact": "0321 8142317",
+    "url": "https://o2esportsgamingarena.com/",
+    "activity": "Gaming",
+    "minutes": 60,
+    "hours": [
+      0,
+      1440
+    ],
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Hourly PC rates per station. Confirm availability.",
+    "items": [
+      {
+        "name": "Mid Tier PC · one hour",
+        "rupees": 200,
+        "lines": [
+          {
+            "name": "Mid Tier PC · one hour",
+            "paisa": 20000
+          }
+        ]
+      },
+      {
+        "name": "Platinum Lounge PC · one hour",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Platinum Lounge PC · one hour",
+            "paisa": 40000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Hourly PC rates per station. Confirm availability."
+  },
+  {
+    "id": "chipy-maskan",
+    "name": "Chipy · Maskan",
+    "area": "Gulshan-e-Iqbal",
+    "address": "Shop 30, Allah Noor Apartments, Block 7, Maskan Chowrangi, Gulshan-e-Iqbal, Karachi",
+    "contact": "0311 1124479",
+    "url": "https://chipyeat.com/",
+    "activity": "Dinner",
+    "minutes": 45,
+    "hours": [
+      900,
+      270
+    ],
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Burger menu. Hours use the latest opening across the week.",
+    "items": [
+      {
+        "name": "Crispy Original",
+        "rupees": 545,
+        "lines": [
+          {
+            "name": "Crispy Original",
+            "paisa": 54500
+          }
+        ]
+      },
+      {
+        "name": "Cheezy Dream",
+        "rupees": 738,
+        "lines": [
+          {
+            "name": "Cheezy Dream",
+            "paisa": 73800
+          }
+        ]
+      },
+      {
+        "name": "Hot N’ Crispy",
+        "rupees": 596,
+        "lines": [
+          {
+            "name": "Hot N’ Crispy",
+            "paisa": 59600
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Burger menu. Hours use the latest opening across the week."
+  },
+  {
+    "id": "sufraq",
+    "name": "Sufraq · Disco Bakers",
+    "area": "Gulshan-e-Iqbal",
+    "address": "Near Disco Bakers, Block 4, Gulshan-e-Iqbal, Karachi",
+    "contact": "0311 1222588",
+    "url": "https://sufraq.com/best-bbq-in-karachi/",
+    "activity": "Dinner",
+    "minutes": 60,
+    "hours": [
+      960,
+      240
+    ],
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "BBQ menu. Sides priced separately.",
+    "items": [
+      {
+        "name": "Tikka leg",
+        "rupees": 549,
+        "lines": [
+          {
+            "name": "Tikka leg",
+            "paisa": 54900
+          }
+        ]
+      },
+      {
+        "name": "Tikka chest",
+        "rupees": 649,
+        "lines": [
+          {
+            "name": "Tikka chest",
+            "paisa": 64900
+          }
+        ]
+      },
+      {
+        "name": "Malai boti",
+        "rupees": 699,
+        "lines": [
+          {
+            "name": "Malai boti",
+            "paisa": 69900
+          }
+        ]
+      },
+      {
+        "name": "Reshmi kebab",
+        "rupees": 699,
+        "lines": [
+          {
+            "name": "Reshmi kebab",
+            "paisa": 69900
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "BBQ menu. Sides priced separately."
+  },
+  {
+    "id": "hot-n-roll",
+    "name": "Hot n Roll · Gulshan",
+    "area": "Gulshan-e-Iqbal",
+    "address": "Shop 29, near Disco Bakery, Block 3, Gulshan-e-Iqbal, Karachi",
+    "contact": "0335 2320605",
+    "url": "https://hotnrollgulshanofficial.wordpress.com/",
+    "locationUrl": "https://www.bizsouthasia.com/PK/hot-n-roll-gulshan-e-iqbal-0335-2320605",
+    "activity": "Dinner",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Published menu estimate. Check current counter prices.",
+    "items": [
+      {
+        "name": "Zinger burger",
+        "rupees": 430,
+        "lines": [
+          {
+            "name": "Zinger burger",
+            "paisa": 43000
+          }
+        ]
+      },
+      {
+        "name": "Zinger cheese burger",
+        "rupees": 530,
+        "lines": [
+          {
+            "name": "Zinger cheese burger",
+            "paisa": 53000
+          }
+        ]
+      },
+      {
+        "name": "Chicken burger",
+        "rupees": 350,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 35000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Published menu estimate. Check current counter prices."
+  },
+  {
+    "id": "marios-teen-hatti",
+    "name": "Mario’s Burger and Noodles",
+    "area": "Teen Hatti",
+    "address": "F-112, Jahangir Road 2, behind Noori Shah Baba Mazar, Teen Hatti, Karachi",
+    "contact": "Contact via Foodpanda",
+    "url": "https://www.foodpanda.pk/restaurant/c3mx/marios-burger-and-noodles-c3mx",
+    "activity": "Dinner",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T16:12:22+05:00",
+    "section": "Foodpanda regular price. Confirm pickup and seating before visiting.",
+    "items": [
+      {
+        "name": "Chicken fried Maggi",
+        "rupees": 560,
+        "lines": [
+          {
+            "name": "Chicken fried Maggi",
+            "paisa": 56000
+          }
+        ]
+      },
+      {
+        "name": "Chicken Schezwan Maggi",
+        "rupees": 680,
+        "lines": [
+          {
+            "name": "Chicken Schezwan Maggi",
+            "paisa": 68000
+          }
+        ]
+      },
+      {
+        "name": "Mayo roll",
+        "rupees": 299,
+        "lines": [
+          {
+            "name": "Mayo roll",
+            "paisa": 29900
+          }
+        ]
+      },
+      {
+        "name": "Chatni roll",
+        "rupees": 249,
+        "lines": [
+          {
+            "name": "Chatni roll",
+            "paisa": 24900
+          }
+        ]
+      },
+      {
+        "name": "Zinger roll",
+        "rupees": 399,
+        "lines": [
+          {
+            "name": "Zinger roll",
+            "paisa": 39900
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Foodpanda regular price. Confirm pickup and seating before visiting."
   }
 ]

@@ -1,7 +1,11 @@
+import offers from "../data/offers.json";
 import { MapLink } from "./controls.tsx";
 import { useState } from "react";
 import {
 	BadgePercent,
+	IceCreamBowl,
+	Coffee,
+	Ticket,
 	Check,
 	MapPinned,
 	CalendarPlus,
@@ -17,6 +21,16 @@ import {
 import { dateText, human, money, type State, type SafePlan } from "./types.ts";
 import type { Venue } from "../core/types.ts";
 import { MenuChooser } from "./prices.tsx";
+function ActivityIcon({ activity }: { activity: Venue["activity"] }) {
+	const Icon = {
+		Dinner: Utensils,
+		Gaming: Gamepad2,
+		Dessert: IceCreamBowl,
+		Coffee,
+		Activity: Ticket,
+	}[activity];
+	return <Icon />;
+}
 export const route = (v: Venue) =>
 	"https://www.google.com/maps/dir/?api=1&destination=" +
 	encodeURIComponent(v.name + ", " + v.address);
@@ -47,6 +61,11 @@ export function VenueInfo({
 				<p>
 					{v.items[0].name} · {money(v.items[0].rupees * 100)}
 				</p>
+			)}
+			{v.locationUrl && (
+				<a href={v.locationUrl} rel="noreferrer" target="_blank">
+					Branch details
+				</a>
 			)}
 			<p>{v.address}</p>
 			{"contact" in v && typeof v.contact === "string" && (
@@ -121,7 +140,7 @@ function calendar(p: SafePlan, g: State) {
 	link.click();
 	setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
-function MapView({ p, example }: { p: SafePlan; example: boolean }) {
+function MapView({ p }: { p: SafePlan }) {
 	const [idx, set] = useState(0),
 		v = p.stops[idx]?.venue || p.stops[0].venue;
 	return (
@@ -138,60 +157,19 @@ function MapView({ p, example }: { p: SafePlan; example: boolean }) {
 					</button>
 				))}
 			</div>
-			{example ? (
-				<svg
-					viewBox="0 0 400 145"
-					role="img"
-					aria-label="Illustrative connection from Clifton to DHA, not to scale"
-				>
-					<rect width="400" height="145" rx="16" fill="#ffebe3" />
-					<path d="M0 83Q115 110 95 145H0" fill="#d4f376" />
-					<path
-						d="M30 0L340 145M130 0L370 110M260 0L220 145M30 110L218 0M120 145L400 15M280 145L400 90"
-						stroke="white"
-						strokeWidth="14"
-					/>
-					{p.stops.length > 1 && (
-						<path
-							d="M85 50Q170 10 180 75T315 95"
-							stroke="#261832"
-							strokeWidth="4"
-							strokeDasharray="7 5"
-							fill="none"
-						/>
-					)}
-					{p.stops.map((s, i) => (
-						<g
-							key={s.venue.id}
-							transform={i ? "translate(315 95)" : "translate(85 50)"}
-						>
-							<circle r="19" fill={idx === i ? "#c63b18" : "#261832"} />
-							<text y="6" textAnchor="middle" fontSize="18" fill="white">
-								{i + 1}
-							</text>
-						</g>
-					))}
-				</svg>
-			) : (
-				<a
-					href={
-						route(v) +
-						(idx > 0 && p.stops[idx - 1]
-							? "&origin=" + encodeURIComponent(p.stops[idx - 1].venue.address)
-							: "")
-					}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<MapPinned /> Open {v.name} in Google Maps
-				</a>
-			)}
-			<p>
-				{v.address} ·{" "}
-				{example
-					? "Illustration only, not to scale"
-					: "Check traffic before leaving"}
-			</p>
+			<a
+				href={
+					route(v) +
+					(idx > 0 && p.stops[idx - 1]
+						? "&origin=" + encodeURIComponent(p.stops[idx - 1].venue.address)
+						: "")
+				}
+				target="_blank"
+				rel="noreferrer"
+			>
+				<MapPinned /> Open {v.name} in Google Maps
+			</a>
+			<p>{v.address} · Check traffic before leaving</p>
 		</div>
 	);
 }
@@ -330,8 +308,17 @@ export function PlanView({
 		locked = g.lockedVersion === g.version;
 	const listing = (v: Venue) =>
 		v.items[v.id === g.setup.branchId ? (g.setup.itemIndex ?? 0) : 0];
+	const demoOffer =
+		g.demo &&
+		offers.find(
+			(o) =>
+				o.id === "bahl-kababjees-signature" &&
+				o.through >= p.date &&
+				o.status === "potential" &&
+				o.branches.includes(p.stops[0].venue.id),
+		);
 	const summary =
-		(g.demo ? "Simulated group and example offer · " : "") +
+		(g.demo ? "Demo group · " : "") +
 		"SceneOn · " +
 		(locked ? "Agreed" : "Proposed") +
 		" · " +
@@ -340,6 +327,7 @@ export function PlanView({
 		p.stops
 			.map(
 				(s) =>
+					(s.transfer ? "Approx. " + s.transfer + " min drive\n" : "") +
 					s.venue.name +
 					" · " +
 					human(s.start) +
@@ -348,7 +336,8 @@ export function PlanView({
 					" · " +
 					s.count +
 					" going" +
-					(g.demo ? "" : "\n" + s.venue.address),
+					"\n" +
+					s.venue.address,
 			)
 			.join("\n") +
 		"\nGroup estimate · " +
@@ -450,6 +439,13 @@ export function PlanView({
 								<span>
 									{s.venue.activity}
 									<small>{s.count} joining</small>
+									{i > 0 && s.transfer !== null && (
+										<small>
+											{s.transfer === 0
+												? "Same venue"
+												: "~" + s.transfer + " min drive"}
+										</small>
+									)}
 								</span>
 								<span>{money(s.total)}</span>
 								<span>{s.going ? money(mine?.byStop[i]) : "Skipped"}</span>
@@ -461,16 +457,13 @@ export function PlanView({
 							<strong>{mine ? money(mine.total) : "—"}</strong>
 						</div>
 					</div>
-					{!g.demo && (
-						<p>
-							Estimates use listed prices or your group’s quotes. Extra charges
-							may apply.
-						</p>
-					)}
+					<p>
+						Estimates use listed prices or your group’s quotes. Extra charges
+						may apply.
+					</p>
 					{p.saved > 0 && (
 						<p className="saving">
-							Group saves {money(p.saved)}
-							{g.demo ? "" : " · card estimate"}
+							Group saves {money(p.saved)} · card estimate
 						</p>
 					)}
 					{!p.saved && p.potential && (
@@ -506,20 +499,29 @@ export function PlanView({
 							</a>
 						</details>
 					)}
-					{g.demo && (
-						<button
-							type="button"
-							className="switch"
-							role="switch"
-							aria-checked={g.offer}
-							data-testid="offer"
-							onClick={() => act("offer", !g.offer)}
-						>
-							<span>
-								<BadgePercent /> 30% off · Rs 2,500 cap
-							</span>
-							<i />
-						</button>
+					{demoOffer && (
+						<>
+							{" "}
+							<p>
+								Try a Visa Signature Debit discount on dinner. This example
+								assumes the branch accepts the card for the entire order.
+							</p>
+							<button
+								type="button"
+								className="switch"
+								role="switch"
+								aria-checked={g.offer}
+								data-testid="offer"
+								onClick={() => act("offer", !g.offer)}
+							>
+								<span>
+									<BadgePercent /> {demoOffer.bank} ·{" "}
+									{Number(demoOffer.issuerBps) / 100}% up to{" "}
+									{money(demoOffer.issuerCapPaisa)}
+								</span>
+								<i />
+							</button>
+						</>
 					)}
 					{g.setup.optional.map((a) => (
 						<button
@@ -532,7 +534,7 @@ export function PlanView({
 							onClick={() => toggle(a)}
 						>
 							<span>
-								<Gamepad2 />{" "}
+								<ActivityIcon activity={a} />{" "}
 								{p.stops.some((x) => x.venue.activity === a)
 									? "Join"
 									: "Interested in"}{" "}
@@ -642,12 +644,12 @@ export function PlanView({
 						</p>
 					))}
 					{g.conflict && (
-						<p>
+						<p role="alert">
 							Your private conflict is recorded. Edit your reply to clear it.
 						</p>
 					)}
 					{mine?.over && (
-						<label className="check">
+						<label className="check warning">
 							<input
 								type="checkbox"
 								checked={over}
@@ -712,7 +714,7 @@ export function PlanView({
 					{!locked && (
 						<button
 							type="button"
-							className="text"
+							className="destructive"
 							onClick={() => act("conflict")}
 						>
 							<LockKeyhole /> Flag a conflict privately
@@ -738,18 +740,33 @@ export function PlanView({
 							{i > 0 && (
 								<p className="transit">
 									<Clock3 />{" "}
-									{s.transfer == null
-										? mine?.transfers[i]
-											? mine.transfers[i] + " min · your buffer"
-											: "30 min planned for travel"
-										: s.transfer === 0
-											? "Same venue"
-											: s.transfer + " min transfer · example"}
+									{s.transfer === 0
+										? "Same venue"
+										: s.transfer == null
+											? "Allow 30 min · route unknown"
+											: "About " + s.transfer + " min drive"}
+									{s.transfer !== 0 && (
+										<a
+											target="_blank"
+											rel="noreferrer"
+											href={
+												route(s.venue) +
+												"&travelmode=driving&origin=" +
+												encodeURIComponent(
+													p.stops[i - 1].venue.name +
+														", " +
+														p.stops[i - 1].venue.address,
+												)
+											}
+										>
+											Check traffic
+										</a>
+									)}
 								</p>
 							)}
 							<div className="stop-head">
 								<span className="tile">
-									{i === 0 ? <Utensils /> : <Gamepad2 />}
+									<ActivityIcon activity={s.venue.activity} />
 								</span>
 								<div>
 									<strong>
@@ -797,7 +814,9 @@ export function PlanView({
 						<p>
 							{p.why} We prioritize attendance at the main stop, then fit as
 							many chosen activities as possible. We also compare cost,
-							interests, travel and venue details.{" "}
+							interests, travel and venue details. Driving times use approximate
+							neighbourhood distances, a road allowance and five minutes for
+							parking. Traffic can change them.{" "}
 							{p.saved > 0
 								? "The dinner discount is limited to " +
 									money(p.saved) +
@@ -810,7 +829,7 @@ export function PlanView({
 						<summary data-testid="route">
 							<MapPinned /> View route
 						</summary>
-						<MapView p={p} example={g.demo} />
+						<MapView p={p} />
 					</details>
 					<p>Booking unconfirmed · Check with each venue.</p>
 				</section>

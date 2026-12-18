@@ -4,17 +4,16 @@
 
 Five friends can agree on dinner without telling the group how much each of them can spend. SceneOn collects private replies, compares times and costs in Karachi, and gives each person a bill for the stops they choose.
 
-![SceneOn demo with a personal estimate and two stops](docs/sceneon.png)
 
 ## Try it
 
-**Demo.** Save the prefilled Saturday response. The example card cuts five dinners from Rs 9,750 to Rs 7,250 because a Rs 2,500 cap limits the 30% discount. Your dinner share is Rs 1,450. Add gaming for Rs 600, then skip it or withdraw the offer. Approve, copy a safe summary or export just your stops. The names, venues and card are simulated.
+**Demo.** Join four sample friends for Kababjees Do Darya, Panda Gaming Zone and Soft Swirl in DHA. Before card savings the listed order is Rs 1,659 per participant joining all three stops. The demo assumes one guest confirms the Bank AL Habib Visa Signature Debit offer for the dinner order. Toggle it off to compare. Maps, menu sources and estimates use real listings. Replies and card eligibility are simulated.
 
 **Real outing.** Plan for 1–25 people. Choose a time, area and activity. Share the short invite privately. Each friend joins from a separate browser. Prices start with listed amounts, with optional all-in quotes. Strict caps use the full amount before discounts. Eligible Bank AL Habib cardholders can confirm a matching Kababjees offer before applying it to an estimate. Review the bill, itinerary and sharing tools separately. Check final charges and timing with each venue.
 
 **Split a bill.** Start with [five friends](https://sceneon-ten.vercel.app/split) or a blank receipt. Five burger meals at Rs 1,189 plus a three-controller hour at Rs 750 come to Rs 6,695 before unconfirmed charges. Two people owe Rs 1,189 each and three owe Rs 1,439 each. Change the participants at any stop or add separate orders. Enter each final receipt after tax, service and discounts to settle the exact amount. This calculator runs in your tab. Sharing the copied list reveals the names and amounts you entered.
 
-**[Karachi catalogue](https://sceneon-ten.vercel.app/venues).** The December 18 source check covers 52 listings at 49 addresses. Forty-two include 216 priced examples. Explore [food](docs/food.md), [activities](docs/activities.md) and [card terms](docs/offers.md). Only free museum admission met the complete-price threshold. For paid outings, listed prices are leads. Use the contact and question provided, then enter the branch's confirmed all-in quote. Two matching issuer and merchant rate/cap pairs can appear privately as potential savings for a willing attendee with the corresponding product. Four additional bank listings for Xander’s and Del Frio show caps and expiry dates without reducing estimates. No payment is processed. [Coverage](docs/coverage.md) · [Price checks](docs/pricing.md) · [Scoring and constraints](docs/optimizer.md)
+**[Karachi catalogue](https://sceneon-ten.vercel.app/venues).** The December 18 source check covers 76 priced listings in 29 areas, with 339 orders and activities. Chain and delivery menus are estimates. Check local prices and branch availability before leaving. Explore [food](docs/food.md), [activities](docs/activities.md) and [card terms](docs/offers.md). Only free museum admission met the complete-price threshold. For paid outings, listed prices are leads. Use the contact and question provided, then enter the branch's confirmed all-in quote. Two matching issuer and merchant rate/cap pairs can appear privately as potential savings for a willing attendee with the corresponding product. Four additional bank listings for Xander’s and Del Frio show caps and expiry dates without reducing estimates. No payment is processed. [Coverage](docs/coverage.md) · [Price checks](docs/pricing.md) · [Scoring and constraints](docs/optimizer.md)
 
 ## Run locally
 
