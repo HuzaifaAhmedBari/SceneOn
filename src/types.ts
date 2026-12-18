@@ -86,4 +86,8 @@ export const dateText = (d: string) =>
 export const money = (x?: number | null) =>
 	x == null
 		? "Price not listed"
-		: "Rs " + (x / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
+		: "Rs " +
+			(x / 100).toLocaleString("en-US", {
+				minimumFractionDigits: x % 100 ? 2 : 0,
+				maximumFractionDigits: 2,
+			});

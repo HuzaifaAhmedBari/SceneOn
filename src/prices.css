@@ -597,3 +597,7 @@ form p[role="alert"],
 .toast:not(.danger) {
 	pointer-events: none;
 }
+
+.tab-row button {
+	transition: none;
+}

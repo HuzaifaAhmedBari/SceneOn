@@ -54,7 +54,11 @@ async function request(
 		signal: AbortSignal.timeout(12000),
 	});
 	const body = await res.json();
-	if (!res.ok) throw new Error(body.error || "Could not update. Please retry.");
+	if (!res.ok)
+		throw Object.assign(
+			new Error(body.error || "Could not update. Please retry."),
+			{ status: res.status },
+		);
 	return body;
 }
 function recent() {
@@ -175,7 +179,24 @@ function App() {
 		warn("");
 		try {
 			const old = g?.plans[g.chosen]?.mine?.total;
-			const next = await request(action, id, g?.rev, value);
+			const key = freshKey();
+			const next = await request(action, id, g?.rev, value, key).catch(
+				async (error) => {
+					// A guest taking a seat increments rev without changing the proposal.
+					// Never retry an approval or overwrite a different reply.
+					if (action !== "save" || error.status !== 409 || !g || !id)
+						throw error;
+					const latest = await request("read", id);
+					group(latest);
+					if (
+						latest.version !== g.version ||
+						JSON.stringify(latest.setup) !== JSON.stringify(g.setup) ||
+						JSON.stringify(latest.reply) !== JSON.stringify(g.reply)
+					)
+						throw error;
+					return request(action, id, latest.rev, value, key);
+				},
+			);
 			if (next.left) {
 				try {
 					localStorage.removeItem("lastGroup");
