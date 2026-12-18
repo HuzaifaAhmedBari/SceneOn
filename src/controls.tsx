@@ -2,6 +2,7 @@ import { useState, useId } from "react";
 import { Minus, Plus, ChevronDown, CalendarDays, MapPin } from "lucide-react";
 import { dateText } from "./types.ts";
 import type { Venue } from "../core/types.ts";
+import { mapSearchUrl } from "./share.ts";
 export function People({
 	value,
 	change,
@@ -208,10 +209,7 @@ export function MapLink({ v }: { v: Venue }) {
 			className="map-link"
 			target="_blank"
 			rel="noreferrer"
-			href={
-				"https://www.google.com/maps/search/?api=1&query=" +
-				encodeURIComponent(v.name + ", " + v.address + ", Karachi, Pakistan")
-			}
+			href={mapSearchUrl(v)}
 		>
 			<MapPin />
 			Map

@@ -21,6 +21,7 @@ import {
 import { dateText, human, money, type State, type SafePlan } from "./types.ts";
 import type { Venue } from "../core/types.ts";
 import { BankListings, MenuChooser } from "./prices.tsx";
+import { planShareText } from "./share.ts";
 function ActivityIcon({ activity }: { activity: Venue["activity"] }) {
 	const Icon = {
 		Dinner: Utensils,
@@ -415,32 +416,7 @@ export function PlanView({
 				o.status === "potential" &&
 				o.branches.includes(p.stops[0].venue.id),
 		);
-	const summary =
-		(g.demo ? "Demo group · " : "") +
-		"SceneOn · " +
-		(locked ? "Agreed" : "Proposed") +
-		" · " +
-		dateText(p.date) +
-		" PKT\n" +
-		p.stops
-			.map(
-				(s) =>
-					(s.transfer ? "Approx. " + s.transfer + " min drive\n" : "") +
-					s.venue.name +
-					" · " +
-					human(s.start) +
-					"–" +
-					human(s.end) +
-					" · " +
-					s.count +
-					" going" +
-					"\n" +
-					s.venue.address,
-			)
-			.join("\n") +
-		"\nGroup estimate · " +
-		money(p.total) +
-		" · Booking unconfirmed";
+	const summary = planShareText(p, locked, g.demo);
 	const toggle = (activity: string) => {
 		const { id, ...safe } = reply;
 		act("save", {
