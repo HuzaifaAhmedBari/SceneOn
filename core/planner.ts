@@ -61,7 +61,7 @@ function basket(input: Input, v: Venue) {
     return { source: 'group' as const, item: 'Group quote · all charges included',
       cost: Math.round(supplied * 100) }
   }
-  const item = v.items[input.branchId === v.id ? input.itemIndex ?? 0 : 0]
+  const item = v.items[input.choiceItems?.[v.activity] ?? (input.branchId === v.id ? input.itemIndex ?? 0 : 0)]
   if (!item) {
     return { source: 'unknown' as const, item: 'Price not listed', cost: null }
   }
@@ -75,7 +75,8 @@ function legs(input: Input, venue: Venue, previous: Stop[]): Leg[] {
   for (const person of input.replies) {
     if (interest(input, person, venue.activity) === 'skip') continue
     const last = previous.findLast(s => s.ids.includes(person.id))
-    const minutes = last ? transfer(input, last.venue.id, venue.id) ?? person.transferMinutes ?? null :
+    const route = last ? transfer(input, last.venue.id, venue.id) : null
+    const minutes = last ? route === null ? person.transferMinutes ?? null : Math.max(route, person.transferMinutes ?? 0) :
       person.origin ? transfer(input, person.origin, venue.id) ?? 0 : 0
     // Reserve 30 minutes for an unverified connection. Never use it as a route estimate.
     out.push({ person, minutes, approach: !last && minutes ? minutes : 0,
@@ -246,7 +247,7 @@ function fullDominates(base: Plan, group: Leg[], cost: number | null) {
 function expand(input: Input, date: string, activity: Activity, base?: Plan, checks?: Set<string>) {
   const out: Plan[] = []
   const previous = base?.stops ?? []
-  const chosen = base ? input.venues.find(v => v.activity === activity && quote(input,v))?.id : input.branchId
+  const chosen = input.choices?.[activity] ?? (base ? input.venues.find(v => v.activity === activity && quote(input,v))?.id : input.branchId)
   for (const venue of input.venues) {
     if (venue.activity !== activity || (chosen && venue.id !== chosen)) continue
     checks?.add("venue")

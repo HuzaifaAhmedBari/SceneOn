@@ -142,7 +142,11 @@ try {
 	await cost(p, "1,421.20");
 	await click(p, "gaming");
 	await cost(p, "1,171.20");
-	await p.getByText("Gaming · 2/5").waitFor();
+	await p
+		.locator(".bill-row")
+		.filter({ hasText: "Gaming" })
+		.filter({ hasText: "2 joining" })
+		.waitFor();
 	await click(p, "offer");
 	await cost(p, "1,409");
 	await p.getByText("Rs 7,545", { exact: true }).first().waitFor();
@@ -244,6 +248,7 @@ try {
 		await gaming.getByRole("checkbox").check();
 		await gaming.getByRole("button").click();
 		await cost(quotes, "1,889");
+		await quotes.getByText("Update estimates · optional").click();
 		const dinner = quotes.getByTestId("quote-Dinner");
 		await dinner.getByLabel("All-in price").fill("1200.19");
 		await dinner.getByRole("checkbox").check();

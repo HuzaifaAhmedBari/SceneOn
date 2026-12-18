@@ -164,6 +164,75 @@ test("demo isolation and real server recomputation", async () => {
 	);
 	assert.equal((await b("read", h.id)).names.length, 4);
 });
+test("changing one stop preserves the others and resets approval", async () => {
+	const host = browser(),
+		guest = browser();
+	let g = await host("demo");
+	g = await host("save", g.id, g.rev, {
+		...answer("Guest", 4000),
+		windows: [{ date, start: 1080, end: 1410 }],
+		interests: { Dinner: "yes", Gaming: "yes", Dessert: "yes" },
+	});
+	const before = g.plans[0];
+	const dessert = before.stops.find(
+		(s: { venue: { activity: string } }) => s.venue.activity === "Dessert",
+	);
+	const alternative = dessert.alternatives.find(
+		(v: { id: string; area: string }) => v.area === "DHA",
+	);
+	assert.ok(alternative);
+	await guest(
+		"stop",
+		g.id,
+		g.rev,
+		{ activity: "Dessert", venueId: alternative.id },
+		403,
+	);
+	g = await host("approve", g.id, g.rev, approve);
+	g = await host("stop", g.id, g.rev, {
+		activity: "Dessert",
+		venueId: alternative.id,
+		itemIndex: 0,
+	});
+	assert.equal(
+		g.plans[0].stops.find(
+			(s: { venue: { activity: string } }) => s.venue.activity === "Dessert",
+		).venue.id,
+		alternative.id,
+	);
+	assert.deepEqual(
+		g.plans[0].stops
+			.slice(0, 2)
+			.map((s: { venue: { id: string } }) => s.venue.id),
+		before.stops.slice(0, 2).map((s: { venue: { id: string } }) => s.venue.id),
+	);
+	assert.equal(g.approved, false);
+	assert.ok(g.lockedVersion < g.version);
+	const dessertMenu = dessert.alternatives.find(
+		(v: { area: string; items: unknown[] }) =>
+			v.area === "DHA" && v.items.length > 1,
+	);
+	assert.ok(dessertMenu);
+	g = await host("stop", g.id, g.rev, {
+		activity: "Dessert",
+		venueId: dessertMenu.id,
+		itemIndex: 1,
+	});
+	assert.equal(
+		g.plans[0].stops.find(
+			(s: { venue: { activity: string } }) => s.venue.activity === "Dessert",
+		).item,
+		dessertMenu.items[1].name,
+	);
+	await host(
+		"stop",
+		g.id,
+		g.rev,
+		{ activity: "Dessert", venueId: "missing" },
+		400,
+	);
+	assert.equal((await host("read", g.id)).rev, g.rev);
+});
 test("reject cross-origin writes, sensitive strings and malformed inputs", async () => {
 	assert.equal(
 		(

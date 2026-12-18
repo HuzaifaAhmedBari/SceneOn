@@ -49,7 +49,8 @@ export function BankListings({
 			{active.map((o) => (
 				<a key={o.url} href={o.url} target="_blank" rel="noreferrer">
 					{branch ? o.product : o.name} · {o.percent}% up to{" "}
-					{money(o.cap * 100)} · through {dateText(o.through)} <ExternalLink />
+					{money(o.cap * 100)} · through {dateText(o.through)}{" "}
+					{"scope" in o && String(o.scope)} <ExternalLink />
 				</a>
 			))}
 			{matched.map((o) => (

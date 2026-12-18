@@ -5494,5 +5494,945 @@
     ],
     "chargesIncluded": false,
     "notes": "Foodpanda regular price. Confirm pickup and seating before visiting."
+  },
+  {
+    "id": "nu-dinner",
+    "name": "Cafe Nu · DHA",
+    "area": "DHA",
+    "address": "Shop 1, ground floor, 6C Old Sunset Boulevard, DHA Phase 2, Karachi",
+    "contact": "0336 3299555",
+    "url": "https://cafenuofficial.com/menu",
+    "activity": "Dinner",
+    "minutes": 75,
+    "hours": [
+      480,
+      1380
+    ],
+    "siteId": "cafe-nu",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Tex-Mex fried chicken with garlic rice",
+        "rupees": 1550,
+        "lines": [
+          {
+            "name": "Tex-Mex fried chicken with garlic rice",
+            "paisa": 155000
+          }
+        ]
+      },
+      {
+        "name": "Grilled chicken with sambal",
+        "rupees": 1650,
+        "lines": [
+          {
+            "name": "Grilled chicken with sambal",
+            "paisa": 165000
+          }
+        ]
+      },
+      {
+        "name": "Chimichurri beef steak",
+        "rupees": 2645,
+        "lines": [
+          {
+            "name": "Chimichurri beef steak",
+            "paisa": 264500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nu-coffee",
+    "name": "Cafe Nu · Coffee",
+    "area": "DHA",
+    "address": "Shop 1, ground floor, 6C Old Sunset Boulevard, DHA Phase 2, Karachi",
+    "contact": "0336 3299555",
+    "url": "https://cafenuofficial.com/menu",
+    "activity": "Coffee",
+    "minutes": 40,
+    "hours": [
+      480,
+      1380
+    ],
+    "siteId": "cafe-nu",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Espresso",
+        "rupees": 595,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 59500
+          }
+        ]
+      },
+      {
+        "name": "Cappuccino",
+        "rupees": 645,
+        "lines": [
+          {
+            "name": "Cappuccino",
+            "paisa": 64500
+          }
+        ]
+      },
+      {
+        "name": "Spanish latte",
+        "rupees": 695,
+        "lines": [
+          {
+            "name": "Spanish latte",
+            "paisa": 69500
+          }
+        ]
+      },
+      {
+        "name": "Cafe latte",
+        "rupees": 750,
+        "lines": [
+          {
+            "name": "Cafe latte",
+            "paisa": 75000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nu-dessert",
+    "name": "Cafe Nu · Dessert",
+    "area": "DHA",
+    "address": "Shop 1, ground floor, 6C Old Sunset Boulevard, DHA Phase 2, Karachi",
+    "contact": "0336 3299555",
+    "url": "https://cafenuofficial.com/menu",
+    "activity": "Dessert",
+    "minutes": 30,
+    "hours": [
+      480,
+      1380
+    ],
+    "siteId": "cafe-nu",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chocolate cookies",
+        "rupees": 245,
+        "lines": [
+          {
+            "name": "Chocolate cookies",
+            "paisa": 24500
+          }
+        ]
+      },
+      {
+        "name": "Dark chocolate brownie",
+        "rupees": 395,
+        "lines": [
+          {
+            "name": "Dark chocolate brownie",
+            "paisa": 39500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "saltanat-stadium",
+    "name": "Saltanat · Stadium Road",
+    "area": "Stadium Road",
+    "address": "Plot 118, near Old Drive Inn Cinemas, Stadium Road, Karachi",
+    "contact": "0334 1271277",
+    "url": "https://saltanatrestaurant.com/menu/",
+    "activity": "Dinner",
+    "minutes": 90,
+    "hours": [
+      1110,
+      60
+    ],
+    "siteId": "saltanat",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chicken cheese strips",
+        "rupees": 1599,
+        "lines": [
+          {
+            "name": "Chicken cheese strips",
+            "paisa": 159900
+          }
+        ]
+      },
+      {
+        "name": "Honey mustard wings",
+        "rupees": 999,
+        "lines": [
+          {
+            "name": "Honey mustard wings",
+            "paisa": 99900
+          }
+        ]
+      },
+      {
+        "name": "Chicken nuggets",
+        "rupees": 999,
+        "lines": [
+          {
+            "name": "Chicken nuggets",
+            "paisa": 99900
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "saltanat-dessert",
+    "name": "Saltanat · Ice cream",
+    "area": "Stadium Road",
+    "address": "Plot 118, near Old Drive Inn Cinemas, Stadium Road, Karachi",
+    "contact": "0334 1271277",
+    "url": "https://saltanatrestaurant.com/menu/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "hours": [
+      1110,
+      60
+    ],
+    "siteId": "saltanat",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chocolate chip ice cream",
+        "rupees": 249,
+        "lines": [
+          {
+            "name": "Chocolate chip ice cream",
+            "paisa": 24900
+          }
+        ]
+      },
+      {
+        "name": "Lotus ice cream",
+        "rupees": 349,
+        "lines": [
+          {
+            "name": "Lotus ice cream",
+            "paisa": 34900
+          }
+        ]
+      },
+      {
+        "name": "Oreo cookies ice cream",
+        "rupees": 249,
+        "lines": [
+          {
+            "name": "Oreo cookies ice cream",
+            "paisa": 24900
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kfh-burns",
+    "name": "Karachi Fried House · Burns Road",
+    "area": "Burns Road",
+    "address": "Plot 26, Sky View Building, shops 4C and 4D, Burns Road, Karachi",
+    "contact": "0311 1100534",
+    "url": "https://karachifriedhouse.pk/branches/burns-road",
+    "activity": "Dinner",
+    "minutes": 45,
+    "hours": [
+      660,
+      90
+    ],
+    "siteId": "kfh-burns",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Zinger burger meal",
+        "rupees": 649,
+        "lines": [
+          {
+            "name": "Zinger burger meal",
+            "paisa": 64900
+          }
+        ]
+      },
+      {
+        "name": "Quarter broast meal",
+        "rupees": 599,
+        "lines": [
+          {
+            "name": "Quarter broast meal",
+            "paisa": 59900
+          }
+        ]
+      },
+      {
+        "name": "Chicken sandwich with fries",
+        "rupees": 500,
+        "lines": [
+          {
+            "name": "Chicken sandwich with fries",
+            "paisa": 50000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kfh-kheer",
+    "name": "Karachi Fried House · Kheer",
+    "area": "Burns Road",
+    "address": "Plot 26, Sky View Building, shops 4C and 4D, Burns Road, Karachi",
+    "contact": "0311 1100534",
+    "url": "https://karachifriedhouse.pk/branches/burns-road",
+    "activity": "Dessert",
+    "minutes": 30,
+    "hours": [
+      660,
+      90
+    ],
+    "siteId": "kfh-burns",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Kheer pair",
+        "rupees": 110,
+        "lines": [
+          {
+            "name": "Kheer pair",
+            "paisa": 11000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "espresso-shahbaz",
+    "name": "Espresso · DHA",
+    "area": "DHA",
+    "address": "7-C, Main Khayaban-e-Shahbaz, Phase 6, DHA, Karachi",
+    "contact": "021 111 393377",
+    "url": "https://orders.espresso.pk/product/espresso",
+    "activity": "Coffee",
+    "minutes": 40,
+    "siteId": "espresso-shahbaz",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Espresso",
+        "rupees": 295,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 29500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "espresso-tipu",
+    "name": "Espresso · Tipu Sultan",
+    "area": "Tipu Sultan",
+    "address": "Plot 93, Block 7/8, Jinnah CHS, Tipu Sultan Road, Karachi",
+    "contact": "021 111 393377",
+    "url": "https://orders.espresso.pk/product/espresso",
+    "activity": "Coffee",
+    "minutes": 40,
+    "siteId": "espresso-tipu",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Espresso",
+        "rupees": 295,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 29500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "espresso-dmc",
+    "name": "Espresso · Clifton",
+    "area": "Clifton",
+    "address": "Mezzanine, The Harbour Front, H-3, Dolmen City Mall, Clifton Block 4, Karachi",
+    "contact": "021 111 393377",
+    "url": "https://orders.espresso.pk/product/espresso",
+    "activity": "Coffee",
+    "minutes": 40,
+    "siteId": "espresso-dmc",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "section": "Published menu",
+    "notes": "Published menu estimate. Confirm branch availability and additional charges.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Espresso",
+        "rupees": 295,
+        "lines": [
+          {
+            "name": "Espresso",
+            "paisa": 29500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-clifton-dinner",
+    "siteId": "nandos-clifton",
+    "name": "Nando’s · Clifton · Dinner",
+    "area": "Clifton",
+    "address": "Ground floor, F&B-2, Dolmen Mall, Clifton Block 4, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "locationUrl": "https://dolmenmalls.com/nandos/",
+    "activity": "Dinner",
+    "minutes": 75,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chicken burger",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken pita",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken pita",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken trinchado",
+        "rupees": 1390,
+        "lines": [
+          {
+            "name": "Chicken trinchado",
+            "paisa": 139000
+          }
+        ]
+      },
+      {
+        "name": "Half chicken with two sides",
+        "rupees": 2020,
+        "lines": [
+          {
+            "name": "Half chicken with two sides",
+            "paisa": 202000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-clifton-dessert",
+    "siteId": "nandos-clifton",
+    "name": "Nando’s · Clifton · Dessert",
+    "area": "Clifton",
+    "address": "Ground floor, F&B-2, Dolmen Mall, Clifton Block 4, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "locationUrl": "https://dolmenmalls.com/nandos/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chocolate cake slice",
+        "rupees": 490,
+        "lines": [
+          {
+            "name": "Chocolate cake slice",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Coffee cake slice",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Coffee cake slice",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Creamy cheese cake slice",
+        "rupees": 780,
+        "lines": [
+          {
+            "name": "Creamy cheese cake slice",
+            "paisa": 78000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-boat-dinner",
+    "siteId": "nandos-boat",
+    "name": "Nando’s · Boat Basin · Dinner",
+    "area": "Boat Basin",
+    "address": "QM Building, BC-15, Service Lane, Boat Basin, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "activity": "Dinner",
+    "minutes": 75,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chicken burger",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken pita",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken pita",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken trinchado",
+        "rupees": 1390,
+        "lines": [
+          {
+            "name": "Chicken trinchado",
+            "paisa": 139000
+          }
+        ]
+      },
+      {
+        "name": "Half chicken with two sides",
+        "rupees": 2020,
+        "lines": [
+          {
+            "name": "Half chicken with two sides",
+            "paisa": 202000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-boat-dessert",
+    "siteId": "nandos-boat",
+    "name": "Nando’s · Boat Basin · Dessert",
+    "area": "Boat Basin",
+    "address": "QM Building, BC-15, Service Lane, Boat Basin, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chocolate cake slice",
+        "rupees": 490,
+        "lines": [
+          {
+            "name": "Chocolate cake slice",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Coffee cake slice",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Coffee cake slice",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Creamy cheese cake slice",
+        "rupees": 780,
+        "lines": [
+          {
+            "name": "Creamy cheese cake slice",
+            "paisa": 78000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-dha-dinner",
+    "siteId": "nandos-dha",
+    "name": "Nando’s · DHA · Dinner",
+    "area": "DHA",
+    "address": "Khayaban-e-Seher, DHA Phase 6, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "activity": "Dinner",
+    "minutes": 75,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chicken burger",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken pita",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken pita",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken trinchado",
+        "rupees": 1390,
+        "lines": [
+          {
+            "name": "Chicken trinchado",
+            "paisa": 139000
+          }
+        ]
+      },
+      {
+        "name": "Half chicken with two sides",
+        "rupees": 2020,
+        "lines": [
+          {
+            "name": "Half chicken with two sides",
+            "paisa": 202000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-dha-dessert",
+    "siteId": "nandos-dha",
+    "name": "Nando’s · DHA · Dessert",
+    "area": "DHA",
+    "address": "Khayaban-e-Seher, DHA Phase 6, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chocolate cake slice",
+        "rupees": 490,
+        "lines": [
+          {
+            "name": "Chocolate cake slice",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Coffee cake slice",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Coffee cake slice",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Creamy cheese cake slice",
+        "rupees": 780,
+        "lines": [
+          {
+            "name": "Creamy cheese cake slice",
+            "paisa": 78000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-nazimabad-dinner",
+    "siteId": "nandos-nazimabad",
+    "name": "Nando’s · North Nazimabad · Dinner",
+    "area": "North Nazimabad",
+    "address": "D-11, Block D, North Nazimabad, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "activity": "Dinner",
+    "minutes": 75,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chicken burger",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken pita",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken pita",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken trinchado",
+        "rupees": 1390,
+        "lines": [
+          {
+            "name": "Chicken trinchado",
+            "paisa": 139000
+          }
+        ]
+      },
+      {
+        "name": "Half chicken with two sides",
+        "rupees": 2020,
+        "lines": [
+          {
+            "name": "Half chicken with two sides",
+            "paisa": 202000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-nazimabad-dessert",
+    "siteId": "nandos-nazimabad",
+    "name": "Nando’s · North Nazimabad · Dessert",
+    "area": "North Nazimabad",
+    "address": "D-11, Block D, North Nazimabad, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chocolate cake slice",
+        "rupees": 490,
+        "lines": [
+          {
+            "name": "Chocolate cake slice",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Coffee cake slice",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Coffee cake slice",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Creamy cheese cake slice",
+        "rupees": 780,
+        "lines": [
+          {
+            "name": "Creamy cheese cake slice",
+            "paisa": 78000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-smchs-dinner",
+    "siteId": "nandos-smchs",
+    "name": "Nando’s · SMCHS · Dinner",
+    "area": "SMCHS",
+    "address": "Plot 8, Sub Block D, Ghulam Ali Memon Road, Block A, SMCHS, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "activity": "Dinner",
+    "minutes": 75,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chicken burger",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken burger",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken pita",
+        "rupees": 850,
+        "lines": [
+          {
+            "name": "Chicken pita",
+            "paisa": 85000
+          }
+        ]
+      },
+      {
+        "name": "Chicken trinchado",
+        "rupees": 1390,
+        "lines": [
+          {
+            "name": "Chicken trinchado",
+            "paisa": 139000
+          }
+        ]
+      },
+      {
+        "name": "Half chicken with two sides",
+        "rupees": 2020,
+        "lines": [
+          {
+            "name": "Half chicken with two sides",
+            "paisa": 202000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nandos-smchs-dessert",
+    "siteId": "nandos-smchs",
+    "name": "Nando’s · SMCHS · Dessert",
+    "area": "SMCHS",
+    "address": "Plot 8, Sub Block D, Ghulam Ali Memon Road, Block A, SMCHS, Karachi",
+    "contact": "021 111 626367",
+    "url": "https://www.nandos.pk/eat/menu",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "section": "National menu",
+    "notes": "National menu prices exclude GST. Confirm local availability and hours.",
+    "chargesIncluded": false,
+    "items": [
+      {
+        "name": "Chocolate cake slice",
+        "rupees": 490,
+        "lines": [
+          {
+            "name": "Chocolate cake slice",
+            "paisa": 49000
+          }
+        ]
+      },
+      {
+        "name": "Coffee cake slice",
+        "rupees": 690,
+        "lines": [
+          {
+            "name": "Coffee cake slice",
+            "paisa": 69000
+          }
+        ]
+      },
+      {
+        "name": "Creamy cheese cake slice",
+        "rupees": 780,
+        "lines": [
+          {
+            "name": "Creamy cheese cake slice",
+            "paisa": 78000
+          }
+        ]
+      }
+    ]
   }
 ]

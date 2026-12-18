@@ -420,8 +420,8 @@ test('one person gets dinner, gaming and dessert, or a reason for missing stops'
   }
   input.replies[0].budget = 1550
   assert.ok(plan(input)[0].stops.every(s => s.venue.area === 'DHA'))
-  input.replies[0].budget = 1300
-  input.replies[0].max = 1300
+  input.replies[0].budget = 1189
+  input.replies[0].max = 1189
   const [limited] = plan(input)
   assert.equal(limited.stops.length, 1)
   assert.equal(limited.warnings.filter(w => w.includes('spending limits')).length, 2)

@@ -1,8 +1,9 @@
 import { potential } from "./potential.ts";
 import { z } from "zod";
 import { plan } from "../core/planner.ts";
+import { driveMinutes } from "../core/travel.ts";
 import { outingDemo } from "../core/outingDemo.ts";
-import type { Plan, Reply, Venue } from "../core/types.ts";
+import type { Activity, Plan, Reply, Venue } from "../core/types.ts";
 import {
 	activities,
 	day,
@@ -37,6 +38,9 @@ type Group = {
 	keys: string[];
 	locked?: { version: number; plan: Plan };
 	fingerprint?: string;
+	choices?: Partial<Record<Activity, string>>;
+	choiceItems?: Partial<Record<Activity, number>>;
+	choiceDate?: string;
 };
 const rand = () => crypto.randomUUID().replaceAll("-", "");
 const hash = async (s: string) =>
@@ -164,7 +168,11 @@ function setup(value: unknown): Setup {
 }
 function calculate(g: Group) {
 	const input = g.demo
-		? { venues: outingDemo(g.setup.dates[0], venues).venues }
+		? {
+				venues: g.choices
+					? venues
+					: outingDemo(g.setup.dates[0], venues).venues,
+			}
 		: {
 				venues: venues.filter((v) => {
 					if (
@@ -189,6 +197,12 @@ function calculate(g: Group) {
 	return plan({
 		...input,
 		...g.setup,
+		dates: g.choiceDate ? [g.choiceDate] : g.setup.dates,
+		optional: g.choices
+			? g.setup.optional.filter((a) => !!g.choices?.[a])
+			: g.setup.optional,
+		choices: g.choices,
+		choiceItems: g.choiceItems,
 		replies: g.replies,
 		disableOffer: g.demo && !g.offer,
 	}).slice(0, 1);
@@ -204,11 +218,45 @@ function safe(p: Plan, id: string, approved: string[]): SafePlan {
 		full: p.full,
 		saved: p.saved,
 		mine: p.shares[id],
-		stops: p.stops.map(({ ids, ...s }) => ({
+		stops: p.stops.map(({ ids, ...s }, index) => ({
 			...s,
 			count: ids.length,
 			going: ids.includes(id),
 			approved: ids.filter((i) => approved.includes(i)).length,
+			alternatives: venues
+				.filter(
+					(v) =>
+						v.activity === s.venue.activity &&
+						v.id !== s.venue.id &&
+						v.items.length,
+				)
+				.map((v) => ({
+					id: v.id,
+					name: v.name,
+					area: v.area,
+					item: v.items[0].name,
+					price: Math.round(v.items[0].rupees * 100),
+					items: v.items.map((i) => ({
+						name: i.name,
+						price: Math.round(i.rupees * 100),
+					})),
+					near: driveMinutes(s.venue, v),
+					from: index ? driveMinutes(p.stops[index - 1].venue, v) : 0,
+					to:
+						index + 1 < p.stops.length
+							? driveMinutes(v, p.stops[index + 1].venue)
+							: 0,
+				}))
+				.filter((v) => v.from !== null && v.to !== null)
+				.sort(
+					(a, b) =>
+						(a.from ?? 999) +
+							(a.to ?? 999) +
+							(a.near ?? 999) -
+							((b.from ?? 999) + (b.to ?? 999) + (b.near ?? 999)) ||
+						a.price - b.price,
+				)
+				.slice(0, 12),
 		})),
 	};
 }
@@ -492,6 +540,76 @@ export async function api(req: Request, db: Binding, revision: string) {
 						String(next.optional) === String(g.setup.optional),
 				);
 				g.setup = next;
+				g.choices = undefined;
+				g.choiceItems = undefined;
+				g.choiceDate = undefined;
+			} else if (action === "stop") {
+				check(g.owner === session, "Only the host can change stops.", 403);
+				const selection = z
+					.strictObject({
+						activity,
+						venueId: label(90),
+						itemIndex: int(0, 50).optional(),
+					})
+					.parse(value);
+				const current = calculate(g)[0];
+				check(
+					current &&
+						current.stops.some((s) => s.venue.activity === selection.activity),
+					"This stop is no longer in the plan.",
+					409,
+				);
+				const venue = venues.find(
+					(v) =>
+						v.id === selection.venueId &&
+						v.activity === selection.activity &&
+						v.items.length,
+				);
+				check(venue, "Choose a listed venue for this activity.");
+				check(
+					venue.items[selection.itemIndex ?? 0],
+					"Choose a listed menu item.",
+				);
+				const choices = Object.fromEntries(
+					current.stops.map((s) => [s.venue.activity, s.venue.id]),
+				) as Partial<Record<Activity, string>>;
+				const choiceItems = { ...g.choiceItems };
+				if (
+					g.setup.anchor === current.stops[0].venue.activity &&
+					g.setup.itemIndex !== undefined
+				)
+					choiceItems[g.setup.anchor] = g.setup.itemIndex;
+				choices[selection.activity] = venue.id;
+				choiceItems[selection.activity] = selection.itemIndex ?? 0;
+				g.choices = choices;
+				g.choiceItems = choiceItems;
+				g.choiceDate = current.date;
+				if (selection.activity === g.setup.anchor) {
+					g.setup = {
+						...g.setup,
+						branchId: venue.id,
+						itemIndex: selection.itemIndex ?? 0,
+						quoteRupees: undefined,
+						quoteHours: undefined,
+					};
+				} else {
+					g.setup.additionalQuotes = g.setup.additionalQuotes?.filter(
+						(q) =>
+							!venues.some(
+								(v) => v.id === q.branchId && v.activity === selection.activity,
+							),
+					);
+				}
+				const revised = calculate(g)[0];
+				check(
+					revised &&
+						Object.entries(choices).every(([a, id]) =>
+							revised.stops.some(
+								(s) => s.venue.activity === a && s.venue.id === id,
+							),
+						),
+					"That stop does not fit the current time or spending limits. Choose another venue.",
+				);
 			} else if (action === "offer") {
 				check(g.demo);
 				g.offer = z.boolean().parse(value);

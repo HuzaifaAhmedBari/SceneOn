@@ -38,6 +38,17 @@ export type SafePlan = Pick<
 		count: number;
 		going: boolean;
 		approved: number;
+		alternatives?: {
+			id: string;
+			name: string;
+			area: string;
+			item: string;
+			price: number;
+			items: { name: string; price: number }[];
+			from: number | null;
+			to: number | null;
+			near: number | null;
+		}[];
 	})[];
 	mine?: Share;
 	exampleSplit?: { name: string; total: number | null; stops: string[] }[];

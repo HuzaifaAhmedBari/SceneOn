@@ -33,6 +33,8 @@ const centres: Record<string, Point> = {
 	"Burns Road": [24.86, 67.02],
 	"Gulshan-e-Hadeed": [24.87, 67.36],
 	"Teen Hatti": [24.89, 67.04],
+	"Stadium Road": [24.9, 67.08],
+	"Boat Basin": [24.83, 67.02],
 };
 const localities: Record<string, Point> = {
 	"kababjees-do-darya": [24.75, 67.09],

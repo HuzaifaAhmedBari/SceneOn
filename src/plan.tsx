@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { dateText, human, money, type State, type SafePlan } from "./types.ts";
 import type { Venue } from "../core/types.ts";
-import { MenuChooser } from "./prices.tsx";
+import { BankListings, MenuChooser } from "./prices.tsx";
 function ActivityIcon({ activity }: { activity: Venue["activity"] }) {
 	const Icon = {
 		Dinner: Utensils,
@@ -174,6 +174,102 @@ function MapView({ p }: { p: SafePlan }) {
 	);
 }
 type Act = (a: string, v?: unknown) => Promise<void>;
+function ChangeStop({
+	stop,
+	act,
+}: {
+	stop: SafePlan["stops"][number];
+	act: Act;
+}) {
+	const [selected, select] = useState("");
+	const [item, setItem] = useState(0);
+	const options = stop.alternatives ?? [];
+	const current = {
+		id: stop.venue.id,
+		name: stop.venue.name + " · current",
+		area: stop.venue.area,
+		items: stop.venue.items.map((i) => ({
+			name: i.name,
+			price: Math.round(i.rupees * 100),
+		})),
+		from: stop.transfer,
+		to: null,
+		near: 0,
+	};
+	const choice =
+		selected === current.id ? current : options.find((v) => v.id === selected);
+	return (
+		<details className="change-stop">
+			<summary>Change this stop</summary>
+			<p>
+				Choose a venue and menu item. Travel times are estimates from the
+				surrounding stops.
+			</p>
+			<label>
+				Nearby venue
+				<select
+					value={selected}
+					onChange={(e) => {
+						select(e.target.value);
+						setItem(0);
+					}}
+				>
+					<option value="">Choose an alternative</option>
+					<option value={current.id}>{current.name}</option>
+					{options.map((v) => (
+						<option key={v.id} value={v.id}>
+							{v.name} · {v.area} · from {money(v.price)} · ~{v.near ?? "?"} min
+							from current
+						</option>
+					))}
+				</select>
+			</label>
+			{choice && (
+				<div className="stack">
+					{selected !== current.id && (
+						<p>
+							From current venue about {choice.near ?? "unknown"} min · previous
+							stop {choice.from ?? "unknown"} min · next stop{" "}
+							{choice.to ?? "unknown"} min
+						</p>
+					)}
+					<label>
+						Menu and price per person
+						<select
+							value={item}
+							onChange={(e) => setItem(Number(e.target.value))}
+						>
+							{choice.items.map((i, j) => (
+								<option key={i.name} value={j}>
+									{i.name} · {money(i.price)}
+								</option>
+							))}
+						</select>
+					</label>
+					<BankListings branch={choice.id} />
+					<p>
+						Listed price before unconfirmed charges. Applying a change updates
+						the whole group’s bill and requires fresh approval.
+					</p>
+					<button
+						type="button"
+						className="primary"
+						disabled={!choice.items.length}
+						onClick={() =>
+							act("stop", {
+								activity: stop.venue.activity,
+								venueId: selected,
+								itemIndex: item,
+							})
+						}
+					>
+						Apply stop change
+					</button>
+				</div>
+			)}
+		</details>
+	);
+}
 function QuickQuote({
 	g,
 	stop,
@@ -307,7 +403,9 @@ export function PlanView({
 	const mine = p.mine,
 		locked = g.lockedVersion === g.version;
 	const listing = (v: Venue) =>
-		v.items[v.id === g.setup.branchId ? (g.setup.itemIndex ?? 0) : 0];
+		v.items.find(
+			(i) => i.name === p.stops.find((s) => s.venue.id === v.id)?.item,
+		) ?? v.items[v.id === g.setup.branchId ? (g.setup.itemIndex ?? 0) : 0];
 	const demoOffer =
 		g.demo &&
 		offers.find(
@@ -358,7 +456,7 @@ export function PlanView({
 	};
 	return (
 		<div className="plan-tabs">
-			<div className="tab-row" aria-label="Plan sections">
+			<section className="tab-row" aria-label="Plan sections">
 				{["Bill", "Itinerary", "Share"].map((t) => (
 					<button
 						type="button"
@@ -369,7 +467,7 @@ export function PlanView({
 						{t}
 					</button>
 				))}
-			</div>
+			</section>
 			<div className="stack" hidden={tab !== "Bill"}>
 				<section className="panel bill stack">
 					<div className="row">
@@ -430,7 +528,7 @@ export function PlanView({
 								</p>
 							)}
 					</div>
-					<div className="bill-grid" aria-label="Bill breakdown">
+					<section className="bill-grid" aria-label="Bill breakdown">
 						<b>Activity</b>
 						<b>Group</b>
 						<b>You</b>
@@ -456,7 +554,7 @@ export function PlanView({
 							<strong>{money(p.total)}</strong>
 							<strong>{mine ? money(mine.total) : "—"}</strong>
 						</div>
-					</div>
+					</section>
 					<p>
 						Estimates use listed prices or your group’s quotes. Extra charges
 						may apply.
@@ -801,12 +899,16 @@ export function PlanView({
 								<summary>Menu & directions</summary>
 								<VenueInfo
 									v={s.venue}
-									initial={
-										s.venue.id === g.setup.branchId ? g.setup.itemIndex : 0
-									}
+									initial={Math.max(
+										0,
+										s.venue.items.findIndex((item) => item.name === s.item),
+									)}
 									count={s.count}
 								/>
 							</details>
+							{g.owner && (
+								<ChangeStop key={s.venue.id + g.version} stop={s} act={act} />
+							)}
 						</article>
 					))}
 					<details>

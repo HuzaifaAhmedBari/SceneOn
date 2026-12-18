@@ -54,5 +54,58 @@
     "through": "2027-02-28",
     "checkedAt": "2026-12-18T15:49:38+05:00",
     "url": "https://www.bankalhabib.com/discounts-platinum/del_frio"
+  },
+  {
+    "name": "Espresso",
+    "branches": [
+      "espresso-shahbaz",
+      "espresso-tipu",
+      "espresso-dmc"
+    ],
+    "bank": "Bank AL Habib",
+    "product": "Visa Signature Debit",
+    "percent": 25,
+    "cap": 2500,
+    "through": "2027-02-28",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "url": "https://www.bankalhabib.com/signature-discount/espresso_signature"
+  },
+  {
+    "name": "Espresso",
+    "branches": [
+      "espresso-shahbaz",
+      "espresso-tipu",
+      "espresso-dmc"
+    ],
+    "bank": "Bank AL Habib",
+    "product": "Visa Platinum Debit",
+    "percent": 20,
+    "cap": 2000,
+    "through": "2027-02-28",
+    "checkedAt": "2026-12-18T16:37:05+05:00",
+    "url": "https://www.bankalhabib.com/discounts-platinum/espresso"
+  },
+  {
+    "name": "Nando’s",
+    "branches": [
+      "nandos-clifton-dinner",
+      "nandos-clifton-dessert",
+      "nandos-boat-dinner",
+      "nandos-boat-dessert",
+      "nandos-dha-dinner",
+      "nandos-dha-dessert",
+      "nandos-nazimabad-dinner",
+      "nandos-nazimabad-dessert",
+      "nandos-smchs-dinner",
+      "nandos-smchs-dessert"
+    ],
+    "bank": "Bank AL Habib",
+    "product": "Mastercard Platinum Credit",
+    "percent": 25,
+    "cap": 2500,
+    "through": "2026-12-31",
+    "checkedAt": "2026-12-18T16:38:10+05:00",
+    "scope": "Monday to Thursday, POS only. One transaction per card per day. Government taxes excluded.",
+    "url": "https://www.bankalhabib.com/discounts/nandos_platinum_creditcard"
   }
 ]

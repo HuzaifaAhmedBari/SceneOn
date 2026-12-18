@@ -86,10 +86,14 @@ function remember(id: string, remove = false) {
 	} catch {}
 }
 
+function planDate(g: State) {
+	return (g.locked || g.plans[g.chosen])?.date || g.setup.dates[0];
+}
 function MyPlans({ open }: { open: (id: string) => void }) {
 	const [plans, setPlans] = useState<State[]>([]);
 	const [retry, refresh] = useState(0);
 	const [failed, fail] = useState(false);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: retry explicitly reruns the membership checks.
 	useEffect(() => {
 		let active = true;
 		async function load() {
@@ -122,9 +126,6 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 			active = false;
 		};
 	}, [retry]);
-	function planDate(g: State) {
-		return (g.locked || g.plans[g.chosen])?.date || g.setup.dates[0];
-	}
 	if (!plans.length && !failed) return null;
 	return (
 		<section className="my-plans stack">

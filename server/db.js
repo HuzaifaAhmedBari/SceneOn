@@ -4,14 +4,16 @@ import postgres from "postgres";
 let pool;
 export function database() {
 	if (!process.env.DATABASE_URL) throw new Error("Missing Supabase connection");
-	return (pool ??= postgres(process.env.DATABASE_URL, {
-		prepare: false,
-		max: 2,
-		ssl: { ca, rejectUnauthorized: true },
-		idle_timeout: 15,
-		connect_timeout: 7,
-		onnotice: () => {},
-	}));
+	if (!pool)
+		pool = postgres(process.env.DATABASE_URL, {
+			prepare: false,
+			max: 2,
+			ssl: { ca, rejectUnauthorized: true },
+			idle_timeout: 15,
+			connect_timeout: 7,
+			onnotice: () => {},
+		});
+	return pool;
 }
 
 // The statements come exclusively from the server. Bind all request data as values.
