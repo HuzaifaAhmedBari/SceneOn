@@ -1,2 +1,2 @@
-import {handle} from "../server/vercel.js";
+import {handle} from "../dist/function/handler.mjs";
 export default {fetch: handle};

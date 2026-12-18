@@ -19,3 +19,9 @@ await build({
 		assetsInlineLimit: 0,
 	},
 });
+
+await build({
+ publicDir:false,
+ ssr:{noExternal:["zod"]},
+ build:{ssr:"server/vercel.js",outDir:"dist/function",rolldownOptions:{output:{entryFileNames:"handler.mjs"}}}
+});
