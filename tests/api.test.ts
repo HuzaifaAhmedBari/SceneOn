@@ -75,6 +75,48 @@ const answer = (name: string, budget = 2367) => ({
 	interests: { Dinner: "yes" },
 });
 const approve = { over: false, payer: false, tentative: false };
+
+test("default approval, private conflict and removing and rejoining a plan", async () => {
+	const host = browser(),
+		guest = browser();
+	let g = await host("create", undefined, undefined, { ...setup, expected: 2 });
+	const id = g.id;
+	g = await guest("join", id, undefined, g.invite);
+	g = await host("save", id, g.rev, answer("Host"));
+	g = await guest("save", id, g.rev, answer("Guest"));
+	assert.equal(g.approved, true);
+	assert.equal(g.lockedVersion, g.version);
+	assert.equal(g.plans[0].total, 240000);
+	g = await guest("conflict", id, g.rev);
+	assert.equal(g.conflict, true);
+	assert.notEqual(g.lockedVersion, g.version);
+	assert.equal((await host("read", id)).conflict, false);
+	await host("approve", id, g.rev, approve, 400);
+	g = await guest("decline", id, g.rev);
+	assert.equal(g.declined, true);
+	assert.equal(g.planningCount, 1);
+	assert.equal(g.plans[0].mine, undefined);
+	assert.equal(g.plans[0].stops[0].count, 1);
+	assert.equal(g.plans[0].total, 120000);
+	assert.equal(g.lockedVersion, g.version);
+	g = await guest("rejoin", id, g.rev);
+	assert.equal(g.declined, false);
+	assert.equal(g.planningCount, 2);
+	assert.equal(g.approved, true);
+	assert.equal(g.plans[0].total, 240000);
+});
+
+test("spending above a preferred budget still requires explicit consent", async () => {
+	const host = browser();
+	let g = await host("create", undefined, undefined, { ...setup, expected: 1 });
+	g = await host("save", g.id, g.rev, answer("Host", 700));
+	assert.equal(g.plans[0].mine.over, true);
+	assert.equal(g.approved, false);
+	await host("approve", g.id, g.rev, approve, 400);
+	g = await host("approve", g.id, g.rev, { ...approve, over: true });
+	assert.equal(g.approved, true);
+	assert.equal(g.lockedVersion, g.version);
+});
 test("authenticated seats, private projection, revocation, retry, stale consent, lock and proposed change", async () => {
 	const host = browser(),
 		b = browser(),
@@ -114,15 +156,15 @@ test("authenticated seats, private projection, revocation, retry, stale consent,
 	state = await b("approve", id, start, approve);
 	await host("approve", id, start, approve, 409);
 	state = await host("approve", id, state.rev, approve);
-	assert.equal(state.locked, undefined);
+	assert.equal(state.locked.total, 360000);
 	state = await c("approve", id, state.rev, approve);
 	assert.equal(state.locked.total, 360000);
 	assert.equal(state.plans[0].exampleSplit, undefined);
 	assert.equal(state.locked.exampleSplit, undefined);
 	state = await host("setup", id, state.rev, { ...setup, quoteRupees: 1250 });
-	assert.equal(state.locked.total, 360000);
+	assert.equal(state.locked.total, 375000);
 	assert.equal(state.plans[0].total, 375000);
-	assert.equal(state.confirmed, 0);
+	assert.equal(state.confirmed, 3);
 	await c("leave", id, state.rev);
 	await c("read", id, undefined, null, 403);
 	const updated = await host("read", id);
@@ -155,7 +197,7 @@ test("demo isolation and real server recomputation", async () => {
 		windows: [{ date, start: 1080, end: 1410 }],
 		interests: { Dinner: "yes", Dessert: "yes", Gaming: "skip" },
 	});
-	assert.equal(changed.locked.total, 660600);
+	assert.equal(changed.locked.total, 635600);
 	assert.equal(changed.plans[0].mine.total, 117120);
 	assert.equal(changed.plans[0].total, 635600);
 	assert.equal(
@@ -164,7 +206,7 @@ test("demo isolation and real server recomputation", async () => {
 	);
 	assert.equal((await b("read", h.id)).names.length, 4);
 });
-test("changing one stop preserves the others and resets approval", async () => {
+test("changing one stop preserves the others and reapplies default approval", async () => {
 	const host = browser(),
 		guest = browser();
 	let g = await host("demo");
@@ -206,8 +248,8 @@ test("changing one stop preserves the others and resets approval", async () => {
 			.map((s: { venue: { id: string } }) => s.venue.id),
 		before.stops.slice(0, 2).map((s: { venue: { id: string } }) => s.venue.id),
 	);
-	assert.equal(g.approved, false);
-	assert.ok(g.lockedVersion < g.version);
+	assert.equal(g.approved, true);
+	assert.equal(g.lockedVersion, g.version);
 	const dessertMenu = dessert.alternatives.find(
 		(v: { area: string; items: unknown[] }) =>
 			v.area === "DHA" && v.items.length > 1,

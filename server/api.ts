@@ -33,6 +33,7 @@ type Group = {
 	members: Record<string, string>;
 	replies: Reply[];
 	conflicts: string[];
+	declined?: string[];
 	approvals: string[];
 	choice: number;
 	keys: string[];
@@ -197,15 +198,38 @@ function calculate(g: Group) {
 	return plan({
 		...input,
 		...g.setup,
+		expected: Math.max(1, g.setup.expected - (g.declined?.length || 0)),
 		dates: g.choiceDate ? [g.choiceDate] : g.setup.dates,
 		optional: g.choices
 			? g.setup.optional.filter((a) => !!g.choices?.[a])
 			: g.setup.optional,
 		choices: g.choices,
 		choiceItems: g.choiceItems,
-		replies: g.replies,
+		replies: g.replies.filter((r) => !g.declined?.includes(r.id)),
 		disableOffer: g.demo && !g.offer,
 	}).slice(0, 1);
+}
+// Ordinary replies opt in to a fitting plan. Spending overruns, tentative
+// stops and card advances still need the participant's explicit consent.
+function applyDefaults(g: Group, p?: Plan) {
+	if (!p?.lockable) return;
+	for (const [id, share] of Object.entries(p.shares)) {
+		if (
+			!share.over &&
+			!share.tentative &&
+			!share.advance &&
+			!g.conflicts.includes(id) &&
+			!g.approvals.includes(id)
+		)
+			g.approvals.push(id);
+	}
+	if (
+		!g.conflicts.length &&
+		g.replies.length === g.setup.expected &&
+		Object.keys(p.shares).length &&
+		Object.keys(p.shares).every((id) => g.approvals.includes(id))
+	)
+		g.locked = { version: g.version, plan: p };
 }
 function safe(p: Plan, id: string, approved: string[]): SafePlan {
 	return {
@@ -277,6 +301,8 @@ function view(g: Group, rev: number, session: string, plans: Plan[]): State {
 		names: g.replies.map((r) => r.name),
 		approved: g.approvals.includes(id),
 		conflict: g.conflicts.includes(id),
+		declined: !!g.declined?.includes(id),
+		planningCount: Math.max(0, g.setup.expected - (g.declined?.length || 0)),
 		plans: plans.map((p) => ({
 			...safe(p, id, g.approvals),
 			exampleSplit: g.demo
@@ -476,7 +502,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 							"Hours, costs or available times changed. Save your reply again to refresh this proposal.",
 						);
 					}
-				}
+				} else applyDefaults(g, current[g.choice]);
 				return json(view(g, rev, session, current), 200, headers);
 			}
 			if (!fresh)
@@ -619,6 +645,14 @@ export async function api(req: Request, db: Binding, revision: string) {
 			} else if (action === "conflict") {
 				check(g.replies.some((r) => r.id === id));
 				if (!g.conflicts.includes(id)) g.conflicts.push(id);
+			} else if (action === "decline" || action === "rejoin") {
+				check(g.replies.some((r) => r.id === id));
+				g.declined = (g.declined || []).filter((x) => x !== id);
+				if (action === "decline") {
+					g.declined.push(id);
+					g.conflicts = g.conflicts.filter((x) => x !== id);
+					g.locked = undefined;
+				}
 			} else check(fresh || action === "approve", "Unknown action");
 		}
 		const plans = calculate(g);
@@ -665,6 +699,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 				? Object.keys(p?.shares || {}).filter((i) => i !== "judge")
 				: [];
 		}
+		if (!["rotate", "join"].includes(action)) applyDefaults(g, p);
 		g.keys = [...g.keys.slice(-39), session + key];
 		const payload = JSON.stringify(g);
 		const saved = row

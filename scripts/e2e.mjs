@@ -156,7 +156,6 @@ try {
 	await click(p, "why");
 	await click(p, "route");
 	await p.getByRole("button", { name: "Bill", exact: true }).click();
-	await click(p, "approve");
 	await p.getByText("Everyone included has approved").waitFor();
 	await p.getByRole("button", { name: "Share", exact: true }).first().click();
 	await click(p, "copy-plan");

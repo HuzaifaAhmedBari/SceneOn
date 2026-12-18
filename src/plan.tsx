@@ -385,6 +385,17 @@ export function PlanView({
 			)}
 		</div>
 	);
+	if (g.declined)
+		return (
+			<section className="panel stack">
+				<h1>You’ve not approved this plan</h1>
+				<p>Your attendance and budget are excluded from the current plan.</p>
+				<button type="button" className="primary" onClick={() => act("rejoin")}>
+					Rejoin plan
+				</button>
+				{tools}
+			</section>
+		);
 	if (!p)
 		return (
 			<section className="panel stack">
@@ -759,23 +770,32 @@ export function PlanView({
 						</strong>
 					) : (
 						<>
-							<button
-								type="button"
-								className="primary wide"
-								data-testid="approve"
-								disabled={
-									g.approved ||
-									!mine ||
-									!p.lockable ||
-									g.conflict ||
-									(mine.over && !over) ||
-									(!!mine.advance && !payer) ||
-									(mine.tentative && !tentative)
-								}
-								onClick={() => act("approve", { over, payer, tentative })}
-							>
-								{g.approved ? "Approved" : "Approve my plan"}
-							</button>
+							{mine &&
+								!g.approved &&
+								(mine.over || mine.tentative || !!mine.advance) && (
+									<button
+										type="button"
+										className="primary wide"
+										data-testid="approve"
+										disabled={
+											g.approved ||
+											!mine ||
+											!p.lockable ||
+											g.conflict ||
+											(mine.over && !over) ||
+											(!!mine.advance && !payer) ||
+											(mine.tentative && !tentative)
+										}
+										onClick={() => act("approve", { over, payer, tentative })}
+									>
+										Confirm details
+									</button>
+								)}
+							{g.approved && (
+								<strong>
+									<Check /> Approved by default
+								</strong>
+							)}
 							<p>
 								{g.confirmed} of {g.required} approved ·{" "}
 								{g.setup.expected - g.names.length}{" "}
@@ -784,8 +804,25 @@ export function PlanView({
 							</p>
 						</>
 					)}
+					{mine && (
+						<button
+							type="button"
+							className="destructive"
+							data-testid="decline"
+							onClick={() => {
+								if (
+									window.confirm(
+										"Remove your attendance and costs from this plan?",
+									)
+								)
+									act("decline");
+							}}
+						>
+							<LockKeyhole /> Not approve · remove me
+						</button>
+					)}
 					{tools}
-					{!locked && (
+					{!g.conflict && mine && (
 						<button
 							type="button"
 							className="destructive"
@@ -793,6 +830,12 @@ export function PlanView({
 						>
 							<LockKeyhole /> Flag a conflict privately
 						</button>
+					)}
+					{!g.conflict && mine && (
+						<small>
+							Pauses agreement until you edit your reply. Your reply details stay
+							private.
+						</small>
 					)}
 				</section>
 			</div>
@@ -854,7 +897,7 @@ export function PlanView({
 							</div>
 							<div className="row">
 								<b>
-									{s.venue.activity} · {s.count}/{g.setup.expected}
+							{s.venue.activity} · {s.count}/{g.planningCount}
 								</b>
 								<strong>{s.going ? money(mine?.byStop[i]) : "Skipping"}</strong>
 							</div>

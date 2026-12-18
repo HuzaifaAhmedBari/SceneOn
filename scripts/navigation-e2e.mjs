@@ -8,8 +8,7 @@ const base = process.env.BASE_URL || "http://localhost:4173";
 const errors = [];
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 page.on("pageerror", (error) => errors.push(error.message));
-const back = (label) =>
-	page.getByRole("button", { name: "Back to " + label, exact: true });
+const back = () => page.getByRole("button", { name: "Back", exact: true });
 const home = () => page.getByTestId("create").waitFor();
 
 try {
@@ -38,8 +37,14 @@ try {
 
 	await page.getByTestId("demo").click();
 	await page.getByTestId("save").click();
+	page.once("dialog", (dialog) => dialog.accept());
+	await page.getByTestId("decline").click();
+	await page.getByRole("heading", { name: "You’ve not approved this plan" }).waitFor();
+	await page.getByRole("button", { name: "Rejoin plan" }).click();
 	await page.getByRole("button", { name: "Edit my reply" }).click();
-	await back("home").click();
+	await back().click();
+	await page.getByRole("button", { name: "Edit my reply" }).waitFor();
+	await back().click();
 	await home();
 
 	await page.getByTestId("create").click();
@@ -52,6 +57,10 @@ try {
 	await page.getByTestId("name").fill("Test");
 	await page.getByTestId("save").click();
 	await page.getByRole("button", { name: "Edit my reply" }).waitFor();
+	await page.getByRole("button", { name: "Update quote or hours" }).click();
+	await page.getByRole("heading", { name: "Confirm the details" }).waitFor();
+	await back().click();
+	await page.getByRole("button", { name: "Update quote or hours" }).waitFor();
 	await page.goBack();
 	await home();
 	assert.deepEqual(errors, []);

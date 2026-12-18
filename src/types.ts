@@ -65,6 +65,8 @@ export type State = {
 	reply?: Reply;
 	approved: boolean;
 	conflict: boolean;
+	declined: boolean;
+	planningCount: number;
 	names: string[];
 	plans: SafePlan[];
 	chosen: number;

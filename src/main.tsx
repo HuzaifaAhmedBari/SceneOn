@@ -269,10 +269,10 @@ function App() {
 				: planId && ["plan", "invite", "answer", "edit"].includes(next)
 					? "/#plan/" + planId
 					: "/";
-		// Saved plans are a new navigation boundary. Editing from a plan
-		// replaces its page so Back returns home without reopening the plan.
+		// Saved plans are a new navigation boundary. Editing keeps the plan
+		// underneath it so Back returns to the same plan.
 		if (next === "plan") navigation.root(next, url);
-		else navigation.go(next, url, navigation.current === "plan");
+		else navigation.go(next, url);
 	}
 	function home() {
 		navigation.root("home", "/");
@@ -346,6 +346,8 @@ function App() {
 						(Math.abs(cost - old) / 100).toLocaleString("en-US"),
 				);
 			if (action === "rotate") notify("Old invite revoked");
+			if (action === "decline") notify("You’ve been removed from the plan");
+			if (action === "rejoin") notify("You’ve rejoined the plan");
 			if (action === "approve")
 				notify(
 					next.lockedVersion === next.version
@@ -545,20 +547,7 @@ function App() {
 							className="page-back"
 							onClick={() => navigation.back()}
 						>
-							<ArrowLeft /> Back to{" "}
-							{navigation.previous === "home"
-								? "home"
-								: navigation.previous === "venues"
-									? "venues"
-									: navigation.previous === "invite"
-										? "invites"
-										: navigation.previous === "split"
-											? "bill splitter"
-											: navigation.previous === "privacy"
-												? "privacy"
-												: navigation.previous === "start"
-													? "setup"
-													: "previous page"}
+							<ArrowLeft /> Back
 						</button>
 					</div>
 				)}
