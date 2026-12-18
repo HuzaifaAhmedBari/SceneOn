@@ -769,6 +769,14 @@ button.theme:focus:not(:focus-visible) {
 }
 .plan-actions {
 	justify-content: flex-start;
+	flex-wrap: wrap;
+}
+.plan-owner-actions {
+	display: flex;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-inline-start: auto;
 }
 .plan-actions button.opt-out {
 	margin-inline-start: auto;
@@ -781,6 +789,13 @@ button.theme:focus:not(:focus-visible) {
 	.plan-actions.has-update > button:first-child {
 		grid-column: 1 / -1;
 		justify-self: start;
+	}
+	.plan-actions.has-update .plan-owner-actions {
+		grid-column: 1 / -1;
+	}
+	.plan-actions.has-update button.opt-out {
+		grid-column: 1 / -1;
+		justify-self: end;
 	}
 }
 .opt-out-note {

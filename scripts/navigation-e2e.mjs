@@ -72,16 +72,22 @@ try {
 		.boundingBox();
 	const decline = await page.getByTestId("decline").boundingBox();
 	const actions = await page.locator(".plan-actions").boundingBox();
-	assert.ok(update && decline && actions);
+	const invite = await page.locator("main").getByRole("button", { name: "Invites", exact: true }).boundingBox();
+	assert.ok(update && decline && actions && invite);
 	assert.ok(
-		decline.x >= update.x + update.width - 1 &&
-			Math.abs(decline.y - update.y) < 3,
+		invite.x >= update.x + update.width - 1 && Math.abs(invite.y - update.y) < 3,
 	);
+	assert.ok(Math.abs(invite.x + invite.width - actions.x - actions.width) < 3);
 	assert.ok(
 		Math.abs(decline.x + decline.width - actions.x - actions.width) < 3,
 	);
 	await page.getByRole("button", { name: "Update quote or hours" }).click();
 	await page.getByRole("heading", { name: "Confirm the details" }).waitFor();
+	await back().click();
+	await page.getByRole("button", { name: "Update quote or hours" }).waitFor();
+	await page.locator("main").getByRole("button", { name: "Invites", exact: true }).click();
+	await page.getByTestId("copy-invite").waitFor();
+	await page.getByTestId("count").waitFor();
 	await back().click();
 	await page.getByRole("button", { name: "Update quote or hours" }).waitFor();
 	await page.goBack();

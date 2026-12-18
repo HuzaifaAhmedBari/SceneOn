@@ -770,6 +770,7 @@ function App() {
 						copy={copy}
 						edit={() => go("answer")}
 						correct={() => go("edit")}
+						invites={() => go("invite")}
 					/>
 				)}
 				{g && !g.demo && (

@@ -411,12 +411,14 @@ export function PlanView({
 	copy,
 	edit,
 	correct,
+	invites,
 }: {
 	g: State;
 	act: Act;
 	copy: (s: string) => void;
 	edit: () => void;
 	correct: () => void;
+	invites: () => void;
 }) {
 	const [tab, selectTab] = useState("Bill");
 	const [declineOpen, setDeclineOpen] = useState(false);
@@ -435,9 +437,10 @@ export function PlanView({
 				Edit my reply
 			</button>
 			{g.owner && !g.demo && (
-				<button type="button" onClick={correct}>
-					Update quote or hours
-				</button>
+				<div className="plan-owner-actions">
+					<button type="button" onClick={correct}>Update quote or hours</button>
+					{g.setup.expected > 1 && <button type="button" onClick={invites}>Invites</button>}
+				</div>
 			)}
 			{p?.mine && !g.declined && (
 				<button
