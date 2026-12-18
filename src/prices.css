@@ -257,7 +257,6 @@ nav .brand {
 	opacity: 0;
 	cursor: pointer;
 }
-.theme:focus-within,
 .date-control:focus-within {
 	outline: 3px solid var(--secondary);
 	outline-offset: 2px;
@@ -605,6 +604,15 @@ button.theme {
 	padding: 0;
 	min-height: 40px;
 	color: var(--ink);
+	box-shadow: none;
+}
+button.theme:hover:not(:disabled),
+button.theme:active:not(:disabled) {
+	box-shadow: none;
+	transform: none;
+}
+button.theme:focus:not(:focus-visible) {
+	outline: none;
 }
 :where(button, .button):not(
 	.brand,
