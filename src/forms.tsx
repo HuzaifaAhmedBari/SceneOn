@@ -1,3 +1,4 @@
+import offers from "../data/offers.json";
 import { People, Area, DateField } from "./controls.tsx";
 import { useState } from "react";
 import {
@@ -9,7 +10,7 @@ import {
 	MapPin,
 } from "lucide-react";
 import type { Activity, Reply, Venue } from "../core/types.ts";
-import { MenuLines } from "./prices.tsx";
+import { MenuLines, BankListings } from "./prices.tsx";
 import {
 	activities,
 	day,
@@ -126,7 +127,7 @@ export function SetupForm({
 	const opposite = (a: Activity) =>
 		s.optional.includes(a)
 			? s.optional.filter((v) => v !== a)
-			: [...s.optional, a].slice(-2);
+			: [...s.optional, a];
 	const clear = {
 		branchId: undefined,
 		quoteRupees: undefined,
@@ -246,6 +247,9 @@ export function SetupForm({
 									<button
 										key={a}
 										type="button"
+										disabled={
+											s.optional.length === 2 && !s.optional.includes(a)
+										}
 										aria-pressed={s.optional.includes(a)}
 										onClick={() =>
 											update({
@@ -541,6 +545,17 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 			"Visa Infinite Credit",
 		],
 	};
+	const matchingOffer = offers.find(
+		(o) =>
+			o.status === "potential" &&
+			r.card?.bank === o.bank &&
+			r.card.product === o.product &&
+			s.dates.some((d) => d <= o.through) &&
+			[s.anchor, ...s.optional].includes("Dinner") &&
+			(s.anchor !== "Dinner" ||
+				((!s.branchId || o.branches.includes(s.branchId)) &&
+					s.quoteRupees === undefined)),
+	);
 	const [card, toggle] = useState(!!r.card);
 	const changeBudget = (budget: number) =>
 		update({
@@ -887,43 +902,53 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 										/>{" "}
 										I could cover the entire eligible payment
 									</label>
-									{r.card.product &&
-										(r.card.bank === "Bank AL Habib" &&
-										r.card.product !== "Visa Platinum Debit" ? (
-											<>
+									{r.card.product && (
+										<>
+											<BankListings card={r.card} dates={s.dates} />
+											{matchingOffer ? (
+												<>
+													<p>
+														Kababjees · {Number(matchingOffer.issuerBps) / 100}%
+														up to Rs{" "}
+														{format(matchingOffer.issuerCapPaisa / 100)} at
+														participating branches through{" "}
+														{dateText(matchingOffer.through)}.{" "}
+														<a
+															href={matchingOffer.issuerUrl}
+															target="_blank"
+															rel="noreferrer"
+														>
+															Check terms
+														</a>
+													</p>
+													{r.card.willing && (
+														<label className="check">
+															<input
+																type="checkbox"
+																checked={!!r.card.confirmed}
+																onChange={(e) =>
+																	update({
+																		card: {
+																			...r.card!,
+																			confirmed: e.target.checked,
+																		},
+																	})
+																}
+															/>
+															I confirmed this offer covers the whole listed
+															order for our date and group. Apply it to the
+															estimate.
+														</label>
+													)}
+												</>
+											) : (
 												<p>
-													Kababjees ·{" "}
-													{r.card.product === "Visa Signature Debit"
-														? "20%"
-														: "15%"}{" "}
-													at participating branches, subject to the card cap.
-													Check your eligibility with the branch.
+													No confirmed discount for this selection. Regular
+													prices apply.
 												</p>
-												{r.card.willing && (
-													<label className="check">
-														<input
-															type="checkbox"
-															checked={!!r.card.confirmed}
-															onChange={(e) =>
-																update({
-																	card: {
-																		...r.card!,
-																		confirmed: e.target.checked,
-																	},
-																})
-															}
-														/>
-														I confirmed this offer covers the whole listed order
-														for our date and group. Apply it to the estimate.
-													</label>
-												)}
-											</>
-										) : (
-											<p>
-												No matching offer with consistent published terms.
-												Regular prices apply.
-											</p>
-										))}
+											)}
+										</>
+									)}
 								</>
 							)}
 						</details>

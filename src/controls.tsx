@@ -186,7 +186,7 @@ export function DateField({
 		<label>
 			{title}
 			<span className="date-control">
-				<b>{dateText(String(props.value || "")) || "DD-MM-YY"}</b>
+				<b>{dateText(String(props.value || "")) || "DD Mon 'YY"}</b>
 				<CalendarDays />
 				<input
 					{...props}

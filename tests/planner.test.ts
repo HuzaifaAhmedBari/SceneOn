@@ -1,3 +1,5 @@
+import listings from "../data/catalogue.json" with {type:"json"}
+import type { Venue } from "../core/types.ts"
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { demo, exampleOffer } from '../core/demo.ts'
@@ -398,4 +400,26 @@ test('a published subtotal beats a branch with no menu', () => {
   assert.equal(best.stops[0].venue.id, 'z-listed')
   assert.equal(best.total, 975000)
   assert.equal(best.lockable, true)
+})
+
+test('one person gets dinner, gaming and dessert, or a reason for missing stops', () => {
+  const input: Input = {
+    now: Date.parse('2026-12-18T12:00:00Z'), dates: [date], expected: 1, start: 1140,
+    anchor: 'Dinner', optional: ['Gaming', 'Dessert'], branchId: 'kababjees-do-darya',
+    venues: listings as Venue[], replies: [{ id: 'a', name: 'Guest', budget: 2000,
+      windows: [{ date, start: 1080, end: 1410 }],
+      interests: { Dinner: 'yes', Gaming: 'yes', Dessert: 'yes' } }]
+  }
+  const [best] = plan(input)
+  assert.deepEqual(best.stops.map(s => s.venue.activity), ['Dinner', 'Gaming', 'Dessert'])
+  checkSum(best)
+  input.replies[0].max = 1300
+  const [limited] = plan(input)
+  assert.equal(limited.stops.length, 1)
+  assert.equal(limited.warnings.filter(w => w.includes('spending limits')).length, 2)
+  input.replies[0].max = undefined
+  input.replies[0].windows[0].end = 1170
+  assert.ok(plan(input)[0].warnings.some(w => w.includes('available hours')))
+  input.replies[0].interests.Gaming = 'skip'
+  assert.ok(plan(input)[0].warnings.some(w => w.includes('Nobody opted in')))
 })

@@ -82,7 +82,26 @@ export const human = (t: number) =>
 	(t % 1440 >= 720 ? " PM" : " AM") +
 	(t >= 1440 ? " +1" : "");
 export const dateText = (d: string) =>
-	d ? d.slice(8, 10) + "-" + d.slice(5, 7) + "-" + d.slice(2, 4) : "";
+	d
+		? d.slice(8, 10) +
+			" " +
+			[
+				"Jan",
+				"Feb",
+				"Mar",
+				"Apr",
+				"May",
+				"Jun",
+				"Jul",
+				"Aug",
+				"Sep",
+				"Oct",
+				"Nov",
+				"Dec",
+			][Number(d.slice(5, 7)) - 1] +
+			" '" +
+			d.slice(2, 4)
+		: "";
 export const money = (x?: number | null) =>
 	x == null
 		? "Price not listed"

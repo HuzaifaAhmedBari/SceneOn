@@ -35,17 +35,6 @@ export function VenueInfo({
 }) {
 	return (
 		<div className="info">
-			<p>{v.address}</p>
-			{"contact" in v && typeof v.contact === "string" && (
-				<p>
-					Contact ·{" "}
-					{/^[+\d ()-]+$/.test(v.contact) ? (
-						<a href={"tel:" + v.contact.replace(/[^+\d]/g, "")}>{v.contact}</a>
-					) : (
-						v.contact
-					)}
-				</p>
-			)}
 			{v.url ? (
 				<MenuChooser
 					key={v.id + initial}
@@ -57,6 +46,17 @@ export function VenueInfo({
 			) : (
 				<p>
 					{v.items[0].name} · {money(v.items[0].rupees * 100)}
+				</p>
+			)}
+			<p>{v.address}</p>
+			{"contact" in v && typeof v.contact === "string" && (
+				<p>
+					Contact ·{" "}
+					{/^[+\d ()-]+$/.test(v.contact) ? (
+						<a href={"tel:" + v.contact.replace(/[^+\d]/g, "")}>{v.contact}</a>
+					) : (
+						v.contact
+					)}
 				</p>
 			)}
 			{v.url && (
@@ -726,6 +726,13 @@ export function PlanView({
 						<h2>Itinerary</h2>
 						<small>PKT</small>
 					</div>
+					{p.warnings
+						.filter((w) => w.includes(" left out · "))
+						.map((w) => (
+							<p key={w} className="warning">
+								{w}
+							</p>
+						))}
 					{p.stops.map((s, i) => (
 						<article key={s.venue.id} className="stop">
 							{i > 0 && (
@@ -735,7 +742,9 @@ export function PlanView({
 										? mine?.transfers[i]
 											? mine.transfers[i] + " min · your buffer"
 											: "30 min planned for travel"
-										: s.transfer + " min transfer · example"}
+										: s.transfer === 0
+											? "Same venue"
+											: s.transfer + " min transfer · example"}
 								</p>
 							)}
 							<div className="stop-head">
@@ -786,8 +795,9 @@ export function PlanView({
 					<details>
 						<summary data-testid="why">Why this plan?</summary>
 						<p>
-							{p.why} We prioritize shared time, then compare cost, interests,
-							travel and venue details.{" "}
+							{p.why} We prioritize attendance at the main stop, then fit as
+							many chosen activities as possible. We also compare cost,
+							interests, travel and venue details.{" "}
 							{p.saved > 0
 								? "The dinner discount is limited to " +
 									money(p.saved) +
@@ -808,7 +818,7 @@ export function PlanView({
 			<div hidden={tab !== "Share"}>
 				<section className="panel stack">
 					<h2>{locked ? "Ready to go" : "Share the proposal"}</h2>
-					<div className="chips">
+					<div className="chips share-actions">
 						<button
 							type="button"
 							data-testid="copy-plan"
@@ -839,7 +849,11 @@ export function PlanView({
 						)}
 					</div>
 					{mine && (
-						<button type="button" onClick={() => calendar(p, g)}>
+						<button
+							type="button"
+							className="calendar-action"
+							onClick={() => calendar(p, g)}
+						>
 							<CalendarPlus />
 							My calendar
 						</button>

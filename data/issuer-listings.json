@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Xander’s",
+    "branches": [
+      "xanders-clifton",
+      "xanders-bukhari",
+      "xanders-kda"
+    ],
+    "bank": "Bank AL Habib",
+    "product": "Visa Signature Debit",
+    "percent": 30,
+    "cap": 3000,
+    "through": "2027-03-31",
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "url": "https://www.bankalhabib.com/signature-discount/xander_s_signature"
+  },
+  {
+    "name": "Xander’s",
+    "branches": [
+      "xanders-clifton",
+      "xanders-bukhari",
+      "xanders-kda"
+    ],
+    "bank": "Bank AL Habib",
+    "product": "Visa Platinum Debit",
+    "percent": 20,
+    "cap": 2000,
+    "through": "2027-03-31",
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "url": "https://www.bankalhabib.com/discounts-platinum/xanders"
+  },
+  {
+    "name": "Del Frio",
+    "branches": [
+      "del-frio"
+    ],
+    "bank": "Bank AL Habib",
+    "product": "Visa Signature Debit",
+    "percent": 30,
+    "cap": 3000,
+    "through": "2027-02-28",
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "url": "https://www.bankalhabib.com/signature-discount/del_frio_signature"
+  },
+  {
+    "name": "Del Frio",
+    "branches": [
+      "del-frio"
+    ],
+    "bank": "Bank AL Habib",
+    "product": "Visa Platinum Debit",
+    "percent": 20,
+    "cap": 2000,
+    "through": "2027-02-28",
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "url": "https://www.bankalhabib.com/discounts-platinum/del_frio"
+  }
+]

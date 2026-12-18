@@ -1,4 +1,4 @@
-import { Sun, Moon, Monitor } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import { MapLink } from "./controls.tsx";
 import { createRoot } from "react-dom/client";
 import { useCallback, useState, useEffect, useRef } from "react";
@@ -61,12 +61,112 @@ async function request(
 		);
 	return body;
 }
-function recent() {
+const planKey = "sceneon-plans";
+function recent(): string[] {
 	try {
-		return localStorage.getItem("lastGroup");
+		const ids = JSON.parse(localStorage.getItem(planKey) || "[]");
+		return Array.from(
+			new Set([
+				localStorage.getItem("lastGroup"),
+				...(Array.isArray(ids) ? ids : []),
+			]),
+		).filter(
+			(id): id is string => typeof id === "string" && /^[a-f0-9]{32}$/.test(id),
+		);
 	} catch {
-		return null;
+		return [];
 	}
+}
+function remember(id: string, remove = false) {
+	try {
+		const ids = recent().filter((x) => x !== id);
+		if (!remove) ids.unshift(id);
+		localStorage.setItem(planKey, JSON.stringify(ids));
+		localStorage.removeItem("lastGroup");
+	} catch {}
+}
+
+function MyPlans({ open }: { open: (id: string) => void }) {
+	const [plans, setPlans] = useState<State[]>([]);
+	const [retry, refresh] = useState(0);
+	const [failed, fail] = useState(false);
+	useEffect(() => {
+		let active = true;
+		async function load() {
+			fail(false);
+			const found: State[] = [];
+			const ids = recent();
+			// Limit concurrent reads, and never display a plan until membership is verified.
+			while (active && ids.length) {
+				await Promise.all(
+					ids.splice(0, 4).map(async (id) => {
+						try {
+							const plan = await request("read", id);
+							if (!plan.demo) found.push(plan);
+						} catch (e) {
+							if (!active) return;
+							if ([403, 404].includes((e as { status: number }).status))
+								remember(id, true);
+							else fail(true);
+						}
+					}),
+				);
+				if (active)
+					setPlans(
+						[...found].sort((a, b) => planDate(a).localeCompare(planDate(b))),
+					);
+			}
+		}
+		load();
+		return () => {
+			active = false;
+		};
+	}, [retry]);
+	function planDate(g: State) {
+		return (g.locked || g.plans[g.chosen])?.date || g.setup.dates[0];
+	}
+	if (!plans.length && !failed) return null;
+	return (
+		<section className="my-plans stack">
+			<div className="row">
+				<h2>Your plans</h2>
+				<small>On this browser</small>
+			</div>
+			<div className="plan-list">
+				{plans.map((g) => {
+					const plan = g.locked || g.plans[g.chosen];
+					return (
+						<button type="button" key={g.id} onClick={() => open(g.id)}>
+							<span>
+								<CalendarCheck />{" "}
+								{plan
+									? dateText(plan.date)
+									: g.setup.dates.map(dateText).join(" / ")}{" "}
+								·{" "}
+								{g.locked ? "Agreed" : plan ? "Proposed" : "Collecting replies"}
+							</span>
+							<strong>
+								{[g.setup.anchor, ...g.setup.optional].join(" + ")}
+							</strong>
+							<small>
+								{[
+									plan?.stops[0]?.venue.name || g.setup.area,
+									g.names.join(", ") || g.setup.expected + " invited",
+								]
+									.filter(Boolean)
+									.join(" · ")}
+							</small>
+						</button>
+					);
+				})}
+			</div>
+			{failed && (
+				<button type="button" onClick={() => refresh(retry + 1)}>
+					Couldn’t load all plans · Retry
+				</button>
+			)}
+		</section>
+	);
 }
 function Theme() {
 	const [mode, set] = useState(() => {
@@ -76,35 +176,37 @@ function Theme() {
 			return "system";
 		}
 	});
+	const [systemDark, update] = useState(
+		() => matchMedia("(prefers-color-scheme: dark)").matches,
+	);
 	useEffect(() => {
 		const media = matchMedia("(prefers-color-scheme: dark)");
-		const update = () => {
-			const dark = mode === "dark" || (mode === "system" && media.matches);
-			document.documentElement.dataset.theme = dark ? "dark" : "light";
-			document
-				.querySelector("meta[name=theme-color]")
-				?.setAttribute("content", dark ? "#18131e" : "#fffaf1");
-		};
-		update();
-		media.addEventListener("change", update);
+		const change = () => update(media.matches);
+		media.addEventListener("change", change);
+		return () => media.removeEventListener("change", change);
+	}, []);
+	const dark = mode === "dark" || (mode === "system" && systemDark);
+	useEffect(() => {
+		document.documentElement.dataset.theme = dark ? "dark" : "light";
+		document
+			.querySelector("meta[name=theme-color]")
+			?.setAttribute("content", dark ? "#18131e" : "#fffaf1");
 		try {
 			localStorage.setItem("sceneon-theme", mode);
 		} catch {}
-		return () => media.removeEventListener("change", update);
-	}, [mode]);
+	}, [mode, dark]);
+	const next = dark ? "light" : "dark";
+	const label = "Switch to " + next + " mode";
 	return (
-		<label className="theme" title={"Theme: " + mode}>
-			{mode === "system" ? <Monitor /> : mode === "dark" ? <Moon /> : <Sun />}
-			<select
-				aria-label="Theme"
-				value={mode}
-				onChange={(e) => set(e.target.value)}
-			>
-				<option value="system">System theme</option>
-				<option value="light">Light</option>
-				<option value="dark">Dark</option>
-			</select>
-		</label>
+		<button
+			className="theme"
+			type="button"
+			title={label}
+			aria-label={label}
+			onClick={() => set(next)}
+		>
+			{dark ? <Sun /> : <Moon />}
+		</button>
 	);
 }
 function App() {
@@ -198,17 +300,13 @@ function App() {
 				},
 			);
 			if (next.left) {
-				try {
-					localStorage.removeItem("lastGroup");
-				} catch {}
+				if (id) remember(id, true);
 				home();
 				return;
 			}
 			group(next);
 			if (!next.demo) {
-				try {
-					localStorage.setItem("lastGroup", next.id);
-				} catch {}
+				remember(next.id);
 			}
 			history.replaceState(null, "", "/#plan/" + next.id);
 			if (
@@ -496,15 +594,7 @@ function App() {
 								</div>
 							</div>
 						</section>
-						{recent() && (
-							<button
-								type="button"
-								className="secondary"
-								onClick={() => act("read", null, recent() || undefined)}
-							>
-								Resume last group
-							</button>
-						)}
+						<MyPlans open={(id) => act("read", null, id)} />
 						<section className="how">
 							{[
 								[
@@ -581,7 +671,7 @@ function App() {
 							</div>
 							<p>{g.names.join(", ") || "Waiting for the first reply"}</p>
 						</div>
-						<div className="chips">
+						<div className="chips share-actions">
 							<button
 								type="button"
 								className="primary"

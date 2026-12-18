@@ -18,8 +18,10 @@ const interest = (input: Input, r: Reply, activity: Activity) =>
 const quote = (input: Input, v: Venue) => input.simulation ? undefined :
   v.activity === input.anchor ? (v.id === input.branchId ? input : undefined) :
     input.additionalQuotes?.find(q => q.branchId === v.id)
-const transfer = (input: Input, from: string, to: string) =>
-  from === to ? 0 : input.travel?.[`${from}:${to}`] ?? null
+const transfer = (input: Input, from: string, to: string) => {
+  if (from === to) return 0
+  return input.travel?.[from + ':' + to] ?? null
+}
 
 function hours(input: Input, v: Venue, date: string) {
   if (v.exceptions && Object.hasOwn(v.exceptions, date)) return v.exceptions[date]
@@ -239,13 +241,15 @@ function fullDominates(base: Plan, group: Leg[], cost: number | null) {
   })
 }
 
-function expand(input: Input, date: string, activity: Activity, base?: Plan) {
+function expand(input: Input, date: string, activity: Activity, base?: Plan, checks?: Set<string>) {
   const out: Plan[] = []
   const previous = base?.stops ?? []
   const chosen = base ? input.venues.find(v => v.activity === activity && quote(input,v))?.id : input.branchId
   for (const venue of input.venues) {
     if (venue.activity !== activity || (chosen && venue.id !== chosen)) continue
+    checks?.add("venue")
     const candidates = legs(input, venue, previous)
+    if (candidates.length) checks?.add("interest")
     const cost = basket(input, venue).cost
     const seen = new Set<string>()
     for (const start of starts(input, date, venue, candidates, previous)) {
@@ -253,8 +257,10 @@ function expand(input: Input, date: string, activity: Activity, base?: Plan) {
       const ready = candidates.filter(l => start >= l.ready &&
         available(l.person, date, start - l.approach, end))
       if (!ready.length) continue
+      checks?.add("time")
       const status = open(input, venue, date, start, end)
       if (status === false) continue
+      checks?.add("open")
       const included = ready.filter(({ person }) => {
         if (person.max === undefined) return true
         const known = base?.shares[person.id]?.byStop.reduce<number>((a, b) => a + (b ?? 0), 0) ?? 0
@@ -283,10 +289,13 @@ function expand(input: Input, date: string, activity: Activity, base?: Plan) {
 }
 
 function rank(preferred: number) {
+  const attendance = (p: Plan) => p.stops.reduce((sum, stop) => sum + stop.ids.length, 0)
+  const local = (p: Plan) => p.stops.filter(s => s.venue.area === p.stops[0].venue.area).length
   const deviation = (p: Plan) => Math.abs(p.stops[0].start - preferred)
   return (a: Plan, b: Plan) => b.stops[0].ids.length - a.stops[0].ids.length ||
+    b.stops.length - a.stops.length || attendance(b) - attendance(a) ||
     Number(b.lockable) - Number(a.lockable) || Number(b.complete) - Number(a.complete) ||
-    b.score - a.score || deviation(a) - deviation(b) ||
+    b.score - a.score || local(b) - local(a) || deviation(a) - deviation(b) ||
     (a.total ?? Infinity) - (b.total ?? Infinity) ||
     a.date.localeCompare(b.date) || a.stops[0].start - b.stops[0].start ||
     a.stops[0].venue.id.localeCompare(b.stops[0].venue.id)
@@ -309,27 +318,60 @@ export function plan(snapshot: Input): Plan[] {
     venues: snapshot.venues.filter(v => v.id.startsWith('example:') === !!snapshot.simulation),
     optional: [...new Set(snapshot.optional)].filter(a => a !== snapshot.anchor)
   }
-  const compare = rank(input.start ?? 1140)
-  const all: Plan[] = []
-  for (const date of input.dates) {
-    let options = expand(input, date, input.anchor).sort(compare)
-    for (const activity of input.optional) {
-      if (!options.length) break
-      const beam = input.replies.length <= 5 && input.optional.length === 1 ? 64 : 16
-      const branches = options.slice(0, beam)
-      // Keep an early start for each activity sequence, even if it still needs a quoted price.
-      for (const length of new Set(options.map(p => p.stops.length))) {
-        const earliest = options.filter(p => p.stops.length === length)
-          .sort((a,b) => a.stops[length-1].end - b.stops[length-1].end)[0]
-        if (!branches.includes(earliest)) branches.push(earliest)
-      }
-      const expanded = branches.flatMap(p => expand(input, date, activity, p))
-      options = [...options.slice(0, 64), ...expanded.sort(compare).slice(0, 64)].sort(compare)
+  // Separate activities at the same physical venue need no transfer.
+  const travel = {...input.travel}
+  for (const v of input.venues) {
+    if (!v.siteId) continue
+    for (const other of input.venues) {
+      if (other.siteId === v.siteId) travel[v.id + ':' + other.id] = 0
     }
-    all.push(...options)
   }
-  const best = all.sort(compare)[0]
-  if (!best) return []
+  input.travel = travel
+  const compare = rank(input.start ?? 1140)
+  const search = (input: Input) => {
+    const all: Plan[] = []
+    for (const date of input.dates) {
+      let options = expand(input, date, input.anchor).sort(compare)
+      for (const activity of input.optional) {
+        if (!options.length) break
+        const beam = input.replies.length <= 5 && input.optional.length === 1 ? 64 : 16
+        const branches = options.slice(0, beam)
+        // Keep an early start for each activity sequence, even if it still needs a quoted price.
+        for (const length of new Set(options.map(p => p.stops.length))) {
+          const earliest = options.filter(p => p.stops.length === length)
+            .sort((a,b) => a.stops[length-1].end - b.stops[length-1].end)[0]
+          if (!branches.includes(earliest)) branches.push(earliest)
+        }
+        const expanded = branches.flatMap(p => expand(input, date, activity, p))
+        options = [...options.slice(0, 64), ...expanded.sort(compare).slice(0, 64)].sort(compare)
+      }
+      all.push(...options)
+    }
+    return all.sort(compare)
+  }
+  const all = search(input)
+  if (!all.length) return []
+  // Preserve the chosen order unless reversing the extras fits more of the outing.
+  if (input.optional.length === 2 && all[0].stops.length < 3) {
+    const other = search({...input, optional: [...input.optional].reverse()})
+    if (other[0]?.stops.length > all[0].stops.length) {
+      all.push(...other)
+      all.sort(compare)
+    }
+  }
+  const best = all[0]
+  for (const activity of input.optional) {
+    if (best.stops.some(s => s.venue.activity === activity)) continue
+    const checks = new Set<string>()
+    const possible = expand(input, best.date, activity, best, checks)
+    const reason = !checks.has('venue') ? 'No matching venue. Try a different area.'
+      : !checks.has('interest') ? 'Nobody opted in. Check the activity choices.'
+      : !checks.has('time') ? 'The stop and travel time don’t fit the available hours. Try starting earlier or staying later.'
+      : !checks.has('open') ? 'No matching venue is open for the full stop. Try a different time.'
+      : !possible.length ? 'No available option fits the spending limits. Try a lower-priced order.'
+      : 'Try changing the order or start time.'
+    best.warnings.push(activity + ' left out · ' + reason)
+  }
   const selected: Plan[] = [best]
   const sameAttendance = all.filter(p => p.stops[0].ids.length === best.stops[0].ids.length)
   // Show a change of itinerary before filling every slot with near-identical time shifts.

@@ -248,7 +248,6 @@ nav .brand {
 	background: var(--surface);
 	cursor: pointer;
 }
-.theme select,
 .date-control input {
 	position: absolute;
 	inset: 0;
@@ -600,4 +599,101 @@ form p[role="alert"],
 
 .tab-row button {
 	transition: none;
+}
+
+button.theme {
+	padding: 0;
+	min-height: 40px;
+	color: var(--ink);
+}
+:where(button, .button):not(
+	.brand,
+	.text,
+	.switch,
+	.reset,
+	:disabled,
+	.area-list button
+) {
+	box-shadow:
+		inset 0 1px rgb(255 255 255 / 0.24),
+		0 2px 0 color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.my-plans {
+	margin: 26px 0;
+}
+.plan-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+	gap: 14px;
+}
+.plan-list button {
+	flex-direction: column;
+	align-items: flex-start;
+	text-align: left;
+	padding: 16px;
+	border-color: var(--hair);
+	overflow-wrap: anywhere;
+	min-width: 0;
+}
+.plan-list strong {
+	font-size: 1.12rem;
+}
+.plan-list button span {
+	color: var(--secondary);
+	font-size: 0.88rem;
+}
+.plan-list small {
+	color: var(--soft);
+	font-weight: 500;
+}
+.chips.share-actions {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr));
+	gap: 12px;
+}
+:root .chips.share-actions > :is(button, a.button) {
+	background: var(--action-bg, #eadffc);
+	color: var(--action-ink, #301c46);
+	border-color: transparent;
+	box-shadow:
+		inset 0 1px rgb(255 255 255 / 0.24),
+		0 3px 0 var(--edge, #ad94cf);
+	padding: 10px 8px;
+	min-height: 48px;
+}
+.share-actions [data-testid^="copy-"] {
+	--action-bg: var(--accent);
+	--action-ink: #24330a;
+	--edge: #89a339;
+}
+.share-actions a.button {
+	--action-bg: #12674e;
+	--action-ink: #fff;
+	--edge: #094332;
+}
+.share-actions .calendar-action {
+	--action-bg: #ffb699;
+	--action-ink: #521e0d;
+	--edge: #bf633d;
+}
+:root .chips.share-actions > :is(button, a.button):active {
+	box-shadow: none;
+	transform: translateY(2px);
+}
+
+.bank-list {
+	display: grid;
+	gap: 7px;
+	padding: 14px;
+	margin: 12px 0;
+	background: var(--wash);
+	border-radius: 12px;
+	font-size: 0.92rem;
+}
+.bank-list a {
+	color: var(--ink);
+	text-underline-offset: 3px;
+}
+.bank-list small {
+	color: var(--soft);
 }

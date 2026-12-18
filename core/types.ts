@@ -16,6 +16,7 @@ export type Reply = {
   card?: { bank: string; product: string; willing: boolean; confirmed?: boolean }
 }
 export type Venue = {
+  siteId?: string
   id: string
   name: string
   area: string

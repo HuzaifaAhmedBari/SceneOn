@@ -12,11 +12,13 @@ Travel uses a directed duration if supplied, then the participant's own transfer
 
 ## Search and ranking
 
-A strict or custom ceiling applies to the full cost without a conditional discount. If any available anchor guest cannot afford that price, the anchor candidate is rejected for everyone. An optional stop may instead be skipped. A missing price blocks locking and carries no affordability credit. Required all-in charges must be known for every included stop.
+The main proposal prioritizes attendance at the first venue, then the number of selected activities and participating guests across stops. When both extras cannot fit in the selected order, the search also tries the reverse order. A missing activity gets a reason based on the remaining time, venue hours, interest and spending limits. A shared venue identifier removes the inter-stop travel allowance.
 
-Within each date the planner considers all non-empty subsets of up to five available optional attendees for a retained start. It prunes smaller subsets for the last stop when all candidates already attend, every new trip costs the same time, nobody has previous travel, and no affordability score can fall. For larger groups it tries the full set, a set with known connections and no unresolved needs, and single omissions. It drops repeat optional start times when the same people and hours status remain available. Search continues from the best 64 options for a single add-on with up to five respondents, otherwise 16. It also keeps an early finish for each stop count. Each stage retains up to 64 prior and 64 extended options. This bounded search can miss a global optimum, especially across several activities, and respects the organizer's chosen activity order.
+A strict or custom ceiling applies to the full cost without a conditional discount. If any available anchor guest cannot afford that price, the anchor candidate is rejected for everyone. An optional stop may instead be skipped. A missing price carries no affordability credit. Prices are estimates until the group provides a quote.
 
-First compare anchor attendance, then whether the plan can lock after consent, then price completeness. Within that pool the weighted score uses these components.
+Within each date the planner considers all non-empty subsets of up to five available optional attendees for a retained start. It prunes smaller subsets for the last stop when all candidates already attend, every new trip costs the same time, nobody has previous travel, and no affordability score can fall. For larger groups it tries the full set, a set with known connections and no unresolved needs, and single omissions. It drops repeat optional start times when the same people and hours status remain available. Search continues from the best 64 options for a single add-on with up to five respondents, otherwise 16. It also keeps an early finish for each stop count. Each stage retains up to 64 prior and 64 extended options. This bounded search can miss a global optimum, especially across several activities, and prefers the selected order when it fits.
+
+After comparing attendance and activity coverage, compare whether the plan can lock after consent, then price completeness. Within that pool the weighted score uses these components.
 
 | Points | Calculation |
 | --- | --- |
@@ -34,7 +36,7 @@ The internal unit is one paisa. Basis-point products use integer arithmetic with
 
 A dated, current menu with explicitly included charges can supply a complete price. The checkout never assumes that an incomplete menu includes tax. A host can provide a private group's all-in per-person quote, tied to its named branch, including for optional stops. This stays marked as a group quote and never updates the catalogue. For this fixed item, the undiscounted amount is also the high case. A variable basket without a defensible all-in amount remains incomplete. No receipt-level estimate accuracy follows from these arithmetic tests.
 
-The only enabled discount is in the isolated simulation. It requires the Saturday example branch, matching card, attending payer and active consent. Unknown caps or unmet criteria yield zero saving. Explicitly uncapped terms are different from missing terms. Real issuer records require independent validation before activation. No issuer ledger entry is imported into checkout.
+An eligible Bank AL Habib card can reduce a dinner estimate only with matching bank and venue rates and caps, participation and explicit confirmation. Bank-only listings never reduce the bill.
 
 ## Reproduction
 

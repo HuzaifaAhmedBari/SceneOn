@@ -3454,5 +3454,591 @@
       1440
     ],
     "checkedAt": "2026-12-18T04:16:22+05:00"
+  },
+  {
+    "id": "dera-highway",
+    "siteId": "dera",
+    "name": "The Dera · Super Highway",
+    "area": "Scheme 33",
+    "address": "Super Highway, Gulzar-e-Hijri, Scheme 33, Karachi",
+    "contact": "0328 2288889",
+    "url": "https://thederarestaurant.com/",
+    "activity": "Dinner",
+    "minutes": 75,
+    "hours": [
+      1020,
+      300
+    ],
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "Dine-in BBQ, naan and cold drinks",
+    "items": [
+      {
+        "name": "Tikka leg with naan and drink",
+        "rupees": 710,
+        "lines": [
+          {
+            "name": "Chicken tikka leg",
+            "paisa": 50000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 6000
+          },
+          {
+            "name": "Cold drink can",
+            "paisa": 15000
+          }
+        ]
+      },
+      {
+        "name": "Malai tikka chest with garlic naan",
+        "rupees": 800,
+        "lines": [
+          {
+            "name": "Malai tikka chest",
+            "paisa": 70000
+          },
+          {
+            "name": "Garlic naan",
+            "paisa": 10000
+          }
+        ]
+      },
+      {
+        "name": "Chicken reshmi kabab with naan",
+        "rupees": 910,
+        "lines": [
+          {
+            "name": "Chicken reshmi kabab",
+            "paisa": 85000
+          },
+          {
+            "name": "Plain naan",
+            "paisa": 6000
+          }
+        ]
+      },
+      {
+        "name": "Chicken tikka chest",
+        "rupees": 550,
+        "lines": [
+          {
+            "name": "Chicken tikka chest",
+            "paisa": 55000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Dine-in menu. Check tax before ordering."
+  },
+  {
+    "id": "dera-dessert",
+    "siteId": "dera",
+    "name": "The Dera · Ice cream & sweets",
+    "area": "Scheme 33",
+    "address": "Super Highway, Gulzar-e-Hijri, Scheme 33, Karachi",
+    "contact": "0328 2288889",
+    "url": "https://thederarestaurant.com/",
+    "activity": "Dessert",
+    "minutes": 30,
+    "hours": [
+      1020,
+      300
+    ],
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "Icecream, Dera Special and Dessert",
+    "items": [
+      {
+        "name": "Vanilla · one scoop",
+        "rupees": 150,
+        "lines": [
+          {
+            "name": "Vanilla · one scoop",
+            "paisa": 15000
+          }
+        ]
+      },
+      {
+        "name": "Oreo · two scoops",
+        "rupees": 300,
+        "lines": [
+          {
+            "name": "Oreo · two scoops",
+            "paisa": 30000
+          }
+        ]
+      },
+      {
+        "name": "Special faluda",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Special faluda",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Surprise piyala",
+        "rupees": 500,
+        "lines": [
+          {
+            "name": "Surprise piyala",
+            "paisa": 50000
+          }
+        ]
+      },
+      {
+        "name": "Molten lava cake",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Molten lava cake",
+            "paisa": 65000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Served at The Dera on Super Highway."
+  },
+  {
+    "id": "superger",
+    "name": "Superger · Five-Star Food Street",
+    "area": "North Nazimabad",
+    "address": "Street 10, Five-Star Food Street, Block L, North Nazimabad, Karachi",
+    "contact": "0330 3733 436",
+    "url": "https://superger.pk/menu/",
+    "activity": "Dinner",
+    "minutes": 45,
+    "hours": [
+      1080,
+      420
+    ],
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "Broast and wings",
+    "items": [
+      {
+        "name": "Quarter leg · 2 pieces with fries, bun and sauce",
+        "rupees": 749,
+        "lines": [
+          {
+            "name": "Quarter leg · 2 pieces with fries, bun and sauce",
+            "paisa": 74900
+          }
+        ]
+      },
+      {
+        "name": "Quarter chest · 2 pieces with fries, bun and sauce",
+        "rupees": 799,
+        "lines": [
+          {
+            "name": "Quarter chest · 2 pieces with fries, bun and sauce",
+            "paisa": 79900
+          }
+        ]
+      },
+      {
+        "name": "5 crispy tender strips with fries and sauce",
+        "rupees": 749,
+        "lines": [
+          {
+            "name": "5 crispy tender strips with fries and sauce",
+            "paisa": 74900
+          }
+        ]
+      },
+      {
+        "name": "6 crispy wings with fries and sauce",
+        "rupees": 599,
+        "lines": [
+          {
+            "name": "6 crispy wings with fries and sauce",
+            "paisa": 59900
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Online menu for pickup. Confirm dine-in availability and prices."
+  },
+  {
+    "id": "mr-cone-surjani",
+    "name": "Mr. Cone · Surjani Town",
+    "area": "Surjani Town",
+    "address": "Khwaja Shamsuudin Azeemi Road, Sector 5, Surjani Town, Karachi",
+    "contact": "+92 315 2344400",
+    "url": "https://mrcone.pk/",
+    "activity": "Dinner",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "Online menu · burgers and starters",
+    "items": [
+      {
+        "name": "Zinger burger",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Zinger burger",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Zinger cheese burger",
+        "rupees": 450,
+        "lines": [
+          {
+            "name": "Zinger cheese burger",
+            "paisa": 45000
+          }
+        ]
+      },
+      {
+        "name": "Double decker zinger",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Double decker zinger",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Beef burger",
+        "rupees": 310,
+        "lines": [
+          {
+            "name": "Beef burger",
+            "paisa": 31000
+          }
+        ]
+      },
+      {
+        "name": "Beef cheese burger",
+        "rupees": 370,
+        "lines": [
+          {
+            "name": "Beef cheese burger",
+            "paisa": 37000
+          }
+        ]
+      },
+      {
+        "name": "Buffalo wings",
+        "rupees": 499,
+        "lines": [
+          {
+            "name": "Buffalo wings",
+            "paisa": 49900
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Brand menu. Check branch availability and local prices."
+  },
+  {
+    "id": "mr-cone-power-house",
+    "name": "Mr. Cone · Power House",
+    "area": "North Karachi",
+    "address": "R-11, Sector 11-B, North Karachi, Karachi",
+    "contact": "+92 315 2344400",
+    "url": "https://mrcone.pk/",
+    "activity": "Dinner",
+    "minutes": 45,
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "Online menu · burgers and starters",
+    "items": [
+      {
+        "name": "Zinger burger",
+        "rupees": 400,
+        "lines": [
+          {
+            "name": "Zinger burger",
+            "paisa": 40000
+          }
+        ]
+      },
+      {
+        "name": "Zinger cheese burger",
+        "rupees": 450,
+        "lines": [
+          {
+            "name": "Zinger cheese burger",
+            "paisa": 45000
+          }
+        ]
+      },
+      {
+        "name": "Double decker zinger",
+        "rupees": 650,
+        "lines": [
+          {
+            "name": "Double decker zinger",
+            "paisa": 65000
+          }
+        ]
+      },
+      {
+        "name": "Beef burger",
+        "rupees": 310,
+        "lines": [
+          {
+            "name": "Beef burger",
+            "paisa": 31000
+          }
+        ]
+      },
+      {
+        "name": "Beef cheese burger",
+        "rupees": 370,
+        "lines": [
+          {
+            "name": "Beef cheese burger",
+            "paisa": 37000
+          }
+        ]
+      },
+      {
+        "name": "Buffalo wings",
+        "rupees": 499,
+        "lines": [
+          {
+            "name": "Buffalo wings",
+            "paisa": 49900
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Brand menu. Check branch availability and local prices."
+  },
+  {
+    "id": "melado-malir",
+    "name": "Melado · Malir Cantt",
+    "area": "Malir Cantt",
+    "address": "Malir Cantt, Karachi",
+    "contact": "Instagram via the branch page",
+    "url": "https://melado.com.pk/branches/karachi",
+    "activity": "Dessert",
+    "minutes": 30,
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "Karachi · cups, cones and thick shakes",
+    "items": [
+      {
+        "name": "Elite scoop · cup or cone",
+        "rupees": 150,
+        "lines": [
+          {
+            "name": "Elite scoop · cup or cone",
+            "paisa": 15000
+          }
+        ]
+      },
+      {
+        "name": "Premium scoop · cup or cone",
+        "rupees": 200,
+        "lines": [
+          {
+            "name": "Premium scoop · cup or cone",
+            "paisa": 20000
+          }
+        ]
+      },
+      {
+        "name": "Premium Gold scoop · cup or cone",
+        "rupees": 500,
+        "lines": [
+          {
+            "name": "Premium Gold scoop · cup or cone",
+            "paisa": 50000
+          }
+        ]
+      },
+      {
+        "name": "Elite thick shake",
+        "rupees": 620,
+        "lines": [
+          {
+            "name": "Elite thick shake",
+            "paisa": 62000
+          }
+        ]
+      },
+      {
+        "name": "Premium thick shake",
+        "rupees": 720,
+        "lines": [
+          {
+            "name": "Premium thick shake",
+            "paisa": 72000
+          }
+        ]
+      },
+      {
+        "name": "Premium Gold thick shake",
+        "rupees": 1190,
+        "lines": [
+          {
+            "name": "Premium Gold thick shake",
+            "paisa": 119000
+          }
+        ]
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Check the exact pin, entry requirements and hours before visiting the cantonment."
+  },
+  {
+    "id": "og-gaming",
+    "name": "OG Gaming",
+    "area": "Bahadurabad",
+    "address": "Suite 201, 2nd floor, Meriums Complex, near Charr Minar, Main Bahadurabad, Karachi",
+    "contact": "+92 306 2779481",
+    "url": "https://oggaming.pk/",
+    "activity": "Gaming",
+    "minutes": 60,
+    "hours": [
+      0,
+      1440
+    ],
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "PC Gaming and PS5 Lounge",
+    "items": [
+      {
+        "name": "PC · one hour per player",
+        "rupees": 200,
+        "lines": [
+          {
+            "name": "PC · one hour per player",
+            "paisa": 20000
+          }
+        ]
+      },
+      {
+        "name": "PS5 · one console each for one hour",
+        "rupees": 600,
+        "lines": [
+          {
+            "name": "PS5 · one console each for one hour",
+            "paisa": 60000
+          }
+        ]
+      }
+    ],
+    "rates": [
+      {
+        "name": "3 hours per PC user",
+        "paisa": 50000
+      },
+      {
+        "name": "5 hours per PC user",
+        "paisa": 80000
+      },
+      {
+        "name": "Extra controller",
+        "paisa": 25000
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Two controllers included per PS5. Confirm bay availability."
+  },
+  {
+    "id": "cue-play",
+    "siteId": "cue",
+    "name": "ZeroOne Cue & Play · Gaming",
+    "area": "Gulistan-e-Johar",
+    "address": "F-1, Mezzanine, Block 3A, Kamran Chowrangi, Gulistan-e-Jauhar, Karachi",
+    "contact": "0371 2160471",
+    "url": "https://cueandplay.pk/",
+    "activity": "Gaming",
+    "minutes": 60,
+    "hours": [
+      0,
+      1440
+    ],
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "PS5 and simulator rates",
+    "items": [
+      {
+        "name": "Open hall PS5 · one station each for one hour",
+        "rupees": 600,
+        "lines": [
+          {
+            "name": "Open hall PS5 · one station each for one hour",
+            "paisa": 60000
+          }
+        ]
+      },
+      {
+        "name": "Car simulator · one hour per driver",
+        "rupees": 900,
+        "lines": [
+          {
+            "name": "Car simulator · one hour per driver",
+            "paisa": 90000
+          }
+        ]
+      }
+    ],
+    "rates": [
+      {
+        "name": "PS5 private room per hour",
+        "paisa": 90000
+      },
+      {
+        "name": "Simulator per 30 minutes",
+        "paisa": 50000
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "PS5 charged per station. Check availability and sharing."
+  },
+  {
+    "id": "cue-simulator",
+    "siteId": "cue",
+    "name": "ZeroOne Cue & Play · Simulator",
+    "area": "Gulistan-e-Johar",
+    "address": "F-1, Mezzanine, Block 3A, Kamran Chowrangi, Gulistan-e-Jauhar, Karachi",
+    "contact": "0371 2160471",
+    "url": "https://cueandplay.pk/",
+    "activity": "Activity",
+    "minutes": 30,
+    "hours": [
+      0,
+      1440
+    ],
+    "checkedAt": "2026-12-18T15:49:38+05:00",
+    "section": "Car simulator and table rates",
+    "items": [
+      {
+        "name": "Car simulator · 30 minutes per driver",
+        "rupees": 500,
+        "lines": [
+          {
+            "name": "Car simulator · 30 minutes per driver",
+            "paisa": 50000
+          }
+        ]
+      }
+    ],
+    "rates": [
+      {
+        "name": "Snooker per table per minute",
+        "paisa": 1000
+      },
+      {
+        "name": "Table tennis room per hour",
+        "paisa": 80000
+      },
+      {
+        "name": "Private cinema per hour",
+        "paisa": 130000
+      }
+    ],
+    "chargesIncluded": false,
+    "notes": "Confirm capacity for simultaneous sessions."
   }
 ]

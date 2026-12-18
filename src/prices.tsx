@@ -1,3 +1,5 @@
+import listings from "../data/issuer-listings.json";
+import offers from "../data/offers.json";
 import { People } from "./controls.tsx";
 import { useState } from "react";
 import {
@@ -14,6 +16,57 @@ import { paisa, splitReceipt } from "../core/split.ts";
 import { rate } from "../core/money.ts";
 import { money, dateText } from "./types.ts";
 
+export function BankListings({
+	branch,
+	card,
+	dates,
+}: {
+	branch?: string;
+	card?: { bank: string; product: string };
+	dates?: string[];
+}) {
+	const today = new Date(Date.now() + 18000000).toISOString().slice(0, 10);
+	const active = listings.filter(
+		(o) =>
+			o.through >= today &&
+			(!dates || dates.some((d) => d <= o.through)) &&
+			(branch
+				? o.branches.includes(branch)
+				: o.bank === card?.bank && o.product === card.product),
+	);
+	const matched = branch
+		? offers.filter(
+				(o) =>
+					o.status === "potential" &&
+					o.branches.includes(branch) &&
+					o.through >= today,
+			)
+		: [];
+	if (!active.length && !matched.length) return null;
+	return (
+		<div className="bank-list">
+			<strong>Bank AL Habib · card offers</strong>
+			{active.map((o) => (
+				<a key={o.url} href={o.url} target="_blank" rel="noreferrer">
+					{branch ? o.product : o.name} · {o.percent}% up to{" "}
+					{money(o.cap * 100)} · through {dateText(o.through)} <ExternalLink />
+				</a>
+			))}
+			{matched.map((o) => (
+				<a key={o.id} href={o.issuerUrl} target="_blank" rel="noreferrer">
+					{o.product} · {Number(o.issuerBps) / 100}% up to{" "}
+					{money(o.issuerCapPaisa)} · through {dateText(o.through)}{" "}
+					<ExternalLink />
+				</a>
+			))}
+			<small>
+				{active.length
+					? "Bank listing only. Confirm branch eligibility before paying. No savings deducted."
+					: "Confirm your card and eligibility in your reply to estimate savings."}
+			</small>
+		</div>
+	);
+}
 export function MenuLines({
 	v,
 	index,
@@ -94,6 +147,7 @@ export function MenuChooser({
 						</select>
 					</label>
 					<MenuLines v={v} index={i} count={count} />
+					<BankListings branch={v.id} />
 				</>
 			)}
 			{v.rates?.length ? (
