@@ -147,6 +147,7 @@ function App() {
 		statusTimer.current = window.setTimeout(() => say(""), 3000);
 	}, []);
 	function go(next: Screen) {
+		say("");
 		if (next === "split" || next === "venues")
 			history.replaceState(null, "", "/" + next);
 		setScreen(next);
@@ -736,7 +737,7 @@ function App() {
 										</p>
 									)}
 									<details>
-										<summary>Menu, hours & sources</summary>
+										<summary>Menu & directions</summary>
 										<VenueInfo
 											v={v}
 											initial={orders[v.id]}

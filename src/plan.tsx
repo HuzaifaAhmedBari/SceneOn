@@ -134,7 +134,7 @@ function MapView({ p, example }: { p: SafePlan; example: boolean }) {
 						aria-pressed={idx === i}
 						onClick={() => set(i)}
 					>
-						{i + 1}. {s.venue.name} <MapLink v={s.venue} />
+						{i + 1}. {s.venue.name}
 					</button>
 				))}
 			</div>
@@ -431,18 +431,6 @@ export function PlanView({
 								</p>
 							</div>
 						)}
-						{mine && mine.total != null && (
-							<div>
-								{p.stops
-									.map((s, i) =>
-										s.going
-											? s.venue.activity + " " + money(mine.byStop[i])
-											: "",
-									)
-									.filter(Boolean)
-									.join(" + ")}
-							</div>
-						)}
 						{mine &&
 							mine.full != null &&
 							mine.total != null &&
@@ -544,7 +532,11 @@ export function PlanView({
 							onClick={() => toggle(a)}
 						>
 							<span>
-								<Gamepad2 /> Join {a.toLowerCase()}
+								<Gamepad2 />{" "}
+								{p.stops.some((x) => x.venue.activity === a)
+									? "Join"
+									: "Interested in"}{" "}
+								{a.toLowerCase()}
 							</span>
 							<i />
 						</button>
@@ -731,7 +723,7 @@ export function PlanView({
 			<div className="stack" hidden={tab !== "Itinerary"}>
 				<section className="panel stack">
 					<div className="row">
-						<h2>The evening</h2>
+						<h2>Itinerary</h2>
 						<small>PKT</small>
 					</div>
 					{p.stops.map((s, i) => (
@@ -753,7 +745,8 @@ export function PlanView({
 								<div>
 									<strong>
 										{i + 1}. {s.venue.name}
-									</strong>
+									</strong>{" "}
+									<MapLink v={s.venue} />
 									<p>
 										{human(s.start)} – {human(s.end)} · {s.venue.area}
 									</p>
@@ -779,7 +772,7 @@ export function PlanView({
 								</p>
 							)}
 							<details>
-								<summary>Venue & pricing</summary>
+								<summary>Menu & directions</summary>
 								<VenueInfo
 									v={s.venue}
 									initial={

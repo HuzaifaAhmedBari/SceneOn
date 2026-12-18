@@ -568,7 +568,13 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 						? "Choose a date or select Can’t make it."
 						: "",
 				);
-				if (msg || (!r.windows.length && !declined)) return;
+				if (msg) {
+					e.currentTarget
+						.querySelector<HTMLInputElement>('[data-testid="name"]')
+						?.focus();
+					return;
+				}
+				if (!r.windows.length && !declined) return;
 				act("save", { ...r, name: r.name.trim() });
 			}}
 		>

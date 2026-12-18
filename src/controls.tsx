@@ -165,7 +165,7 @@ export function Area({
 								id={id + i}
 								role="option"
 								aria-selected={i === active}
-								onMouseDown={(e) => e.preventDefault()}
+								onPointerDown={(e) => e.preventDefault()}
 								onClick={() => pick(a)}
 							>
 								{!areas.includes(a) && q ? "Use " : ""}

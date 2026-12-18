@@ -568,3 +568,32 @@ form p[role="alert"],
 		display: none;
 	}
 }
+
+[data-theme="dark"] .note {
+	color: var(--soft);
+}
+[data-theme="dark"] .actions .secondary {
+	background: var(--surface);
+	color: var(--ink);
+	border-color: var(--soft);
+}
+[data-theme="dark"] .toast.danger {
+	color: var(--plum);
+	background: #ffb39d;
+}
+[data-theme="dark"] .primary svg,
+[data-theme="dark"] .secondary svg {
+	color: inherit;
+}
+.tab-row button[aria-pressed="true"] {
+	box-shadow: none;
+}
+.stop-head > div {
+	min-width: 0;
+}
+.stop-head .map-link {
+	margin-left: 4px;
+}
+.toast:not(.danger) {
+	pointer-events: none;
+}
