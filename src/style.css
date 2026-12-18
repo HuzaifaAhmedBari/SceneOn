@@ -337,6 +337,26 @@ footer {
 	max-width: 1040px;
 	margin: 32px auto 65px;
 }
+.page-navigation {
+	display: flex;
+	align-items: center;
+	margin-bottom: 18px;
+}
+.page-back {
+	min-height: 44px;
+	padding: 8px 13px;
+	border: 1px solid var(--hair);
+	border-radius: 10px;
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 0.95rem;
+}
+.page-back:hover:not(:disabled) {
+	background: var(--wash);
+	border-color: var(--secondary);
+	box-shadow: none;
+	transform: none;
+}
 .panel {
 	border-radius: 18px;
 	padding: clamp(19px, 2.4vw, 32px);

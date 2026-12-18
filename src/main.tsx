@@ -17,6 +17,7 @@ import {
 	Check,
 	Link2,
 	Share2,
+	ArrowLeft,
 } from "lucide-react";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/bricolage-grotesque/index.css";
@@ -28,17 +29,19 @@ import { PlanView, VenueInfo, wa } from "./plan.tsx";
 import { SetupForm, ResponseForm } from "./forms.tsx";
 import { Split } from "./prices.tsx";
 import { money } from "./types.ts";
-type Screen =
-	| "home"
-	| "start"
-	| "invite"
-	| "answer"
-	| "plan"
-	| "loading"
-	| "venues"
-	| "split"
-	| "edit"
-	| "privacy";
+import { PageHistory, type Screen } from "./navigation.ts";
+const entryLocation = { pathname: location.pathname, hash: location.hash };
+const storedPages = history.state?.sceneonPages as Screen[] | undefined;
+const initialScreen: Screen =
+	entryLocation.hash || entryLocation.pathname === "/demo"
+		? "loading"
+		: storedPages && ["start", "privacy"].includes(storedPages.at(-1) || "")
+			? storedPages.at(-1)!
+			: entryLocation.pathname === "/split"
+				? "split"
+				: entryLocation.pathname === "/venues"
+					? "venues"
+					: "home";
 const freshKey = () => crypto.randomUUID().replaceAll("-", "");
 async function request(
 	action: string,
@@ -211,15 +214,8 @@ function Theme() {
 	);
 }
 function App() {
-	const [screen, setScreen] = useState<Screen>(
-		location.hash || location.pathname === "/demo"
-			? "loading"
-			: location.pathname === "/split"
-				? "split"
-				: location.pathname === "/venues"
-					? "venues"
-					: "home",
-	);
+	const [navigation] = useState(() => new PageHistory(initialScreen));
+	const [screen, setScreen] = useState<Screen>(initialScreen);
 	const [g, group] = useState<State>(),
 		[venues, store] = useState<Venue[]>([]),
 		[initial, pick] = useState<Venue>();
@@ -251,19 +247,35 @@ function App() {
 		clearTimeout(statusTimer.current);
 		statusTimer.current = window.setTimeout(() => say(""), 3000);
 	}, []);
-	function go(next: Screen) {
+	useEffect(
+		() =>
+			navigation.listen((next) => {
+				setScreen(next);
+				say("");
+				warn("");
+				if (next === "home") {
+					group(undefined);
+					pick(undefined);
+				}
+				window.scrollTo(0, 0);
+			}),
+		[navigation],
+	);
+	function go(next: Screen, planId = g?.id) {
 		say("");
-		if (next === "split" || next === "venues")
-			history.replaceState(null, "", "/" + next);
-		setScreen(next);
-		warn("");
-		window.scrollTo(0, 0);
+		const url =
+			next === "split" || next === "venues"
+				? "/" + next
+				: planId && ["plan", "invite", "answer", "edit"].includes(next)
+					? "/#plan/" + planId
+					: "/";
+		// Saved plans are a new navigation boundary. Editing from a plan
+		// replaces its page so Back returns home without reopening the plan.
+		if (next === "plan") navigation.root(next, url);
+		else navigation.go(next, url, navigation.current === "plan");
 	}
 	function home() {
-		group(undefined);
-		pick(undefined);
-		history.replaceState(null, "", "/");
-		go("home");
+		navigation.root("home", "/");
 	}
 	async function copy(text: string) {
 		try {
@@ -275,6 +287,7 @@ function App() {
 	}
 	async function act(action: string, value?: unknown, id = g?.id) {
 		if (running.current) return;
+		const origin = navigation.current;
 		running.current = true;
 		wait(true);
 		warn("");
@@ -303,23 +316,26 @@ function App() {
 				home();
 				return;
 			}
-			group(next);
 			if (!next.demo) {
 				remember(next.id);
 			}
-			history.replaceState(null, "", "/#plan/" + next.id);
+			// A browser Back while a request is in flight must keep the user
+			// on the page they chose. The saved plan remains in Your plans.
+			if (navigation.current !== origin) return;
+			group(next);
 			if (
-				["demo", "join", "read", "create", "setup", "save"].includes(action)
+				["demo", "join", "read", "create", "setup", "save"].includes(action) &&
+				!(action === "save" && navigation.current === "plan")
 			) {
-				go(
+				const destination =
 					action === "create" && next.setup.expected > 1
 						? "invite"
 						: next.reply
 							? "plan"
 							: next.owner && !next.demo && next.setup.expected > 1
 								? "invite"
-								: "answer",
-				);
+								: "answer";
+				navigation.root(destination, "/#plan/" + next.id);
 			}
 			const cost = next.plans[next.chosen]?.mine?.total;
 			if (old != null && cost != null && old !== cost)
@@ -342,7 +358,7 @@ function App() {
 					? err.message
 					: "Connection interrupted. Your edits are still here. Please retry.",
 			);
-			if (!g && !id) setScreen("home");
+			if (!g && !id) home();
 		} finally {
 			wait(false);
 			running.current = false;
@@ -371,8 +387,8 @@ function App() {
 					warn("Catalogue unavailable. Refresh to retry.");
 				}
 			});
-		const [kind, id, code] = location.hash.slice(1).split("/");
-		if (location.pathname === "/demo") act("demo");
+		const [kind, id, code] = entryLocation.hash.slice(1).split("/");
+		if (entryLocation.pathname === "/demo") act("demo");
 		else if (kind === "j" && id) {
 			if (!/^[\w-]{22}$/.test(id)) {
 				home();
@@ -388,6 +404,16 @@ function App() {
 		else if (kind === "plan" && id) act("read", null, id);
 		else if (kind) home();
 	}, []);
+	// A browser Forward after returning home can revisit a saved plan.
+	// Restore its private session before rendering the page.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: restore only when the page changes.
+	useEffect(() => {
+		if (!g && ["plan", "invite", "answer", "edit"].includes(screen)) {
+			const id = location.hash.match(/^#plan\/([a-f0-9]{32})$/)?.[1];
+			if (id) act("read", null, id);
+			else home();
+		}
+	}, [screen, g]);
 	useEffect(() => {
 		if (!g || g.demo) return;
 		let cancelled = false;
@@ -463,19 +489,13 @@ function App() {
 									Karachi venues
 								</button>
 							)}
-							{screen !== "home" && (
+							{screen === "plan" && g?.owner && g.setup.expected > 1 && (
 								<button
 									type="button"
 									className="text"
-									onClick={() =>
-										g && screen !== "invite" && g.owner && g.setup.expected > 1
-											? go("invite")
-											: home()
-									}
+									onClick={() => go("invite")}
 								>
-									{g && screen !== "invite" && g.owner && g.setup.expected > 1
-										? "Invites"
-										: "Home"}
+									Invites
 								</button>
 							)}
 						</div>
@@ -518,6 +538,30 @@ function App() {
 							: "narrow"
 				}
 			>
+				{screen !== "home" && (
+					<div className="page-navigation">
+						<button
+							type="button"
+							className="page-back"
+							onClick={() => navigation.back()}
+						>
+							<ArrowLeft /> Back to{" "}
+							{navigation.previous === "home"
+								? "home"
+								: navigation.previous === "venues"
+									? "venues"
+									: navigation.previous === "invite"
+										? "invites"
+										: navigation.previous === "split"
+											? "bill splitter"
+											: navigation.previous === "privacy"
+												? "privacy"
+												: navigation.previous === "start"
+													? "setup"
+													: "previous page"}
+						</button>
+					</div>
+				)}
 				{screen === "home" && (
 					<>
 						<section className="hero">
@@ -743,7 +787,7 @@ function App() {
 					<div className="foot-actions">
 						{g.reply && screen !== "plan" && (
 							<button type="button" className="text" onClick={() => go("plan")}>
-								Return to plan
+								View saved plan
 							</button>
 						)}
 						<button
