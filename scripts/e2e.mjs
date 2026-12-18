@@ -189,7 +189,7 @@ try {
 	await snap(host, "create");
 	await click(host, "create-submit");
 	await click(host, "copy-invite");
-	const message = await clip(host);
+	const message = (await clip(host)).replaceAll("\r\n", "\n");
 	const invite = message.split("\n").at(-1);
 	assert.equal(
 		new URL(
@@ -264,7 +264,7 @@ try {
 			"homepage and bill splitting remain usable during a catalogue 503",
 			"five shares, menu estimate, attendance, receipt overrides, copy and invalidation",
 			"desktop, mobile and 320px overflow",
-			"private demo, offer cap, attendance, payer withdrawal, approval",
+			"DHA demo, dinner discount, attendance, payer withdrawal, approval",
 			"sanitized summary, personal ICS UTC and reset",
 			"two browsers, invitation, offline retry, privacy sentinel and persistence",
 			"partial prices, host-supplied hours, two all-in quotes and recalculation after reload",
