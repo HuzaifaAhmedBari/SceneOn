@@ -1,5 +1,5 @@
-import type { Venue } from "../core/types.ts";
-import { dateText, money } from "./types.ts";
+import type { Stop, Venue } from "../core/types.ts";
+import { dateText, human, money } from "./types.ts";
 
 export function mapSearchUrl(v: Pick<Venue, "name" | "area">) {
 	const name = v.name.replaceAll(" · ", " ");
@@ -16,7 +16,10 @@ export function planShareText(
 	plan: {
 		date: string;
 		total: number | null;
-		stops: { venue: Pick<Venue, "name" | "area"> }[];
+		stops: (Pick<Stop, "start" | "end" | "transfer"> & {
+			venue: Pick<Venue, "name" | "area">;
+			count: number;
+		})[];
 	},
 	locked: boolean,
 	demo: boolean,
@@ -29,7 +32,18 @@ export function planShareText(
 			dateText(plan.date),
 		...plan.stops.map(
 			(stop, i) =>
-				i + 1 + ". " + stop.venue.name + "\n" + mapSearchUrl(stop.venue),
+				(stop.transfer ? "Approx. " + stop.transfer + " min drive\n" : "") +
+				(i + 1) +
+				". " +
+				stop.venue.name +
+				" · " +
+				human(stop.start) +
+				"–" +
+				human(stop.end) +
+				" · " +
+				stop.count +
+				" going\n" +
+				mapSearchUrl(stop.venue),
 		),
 		"Group estimate · " + money(plan.total),
 	].join("\n");

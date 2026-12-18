@@ -167,12 +167,14 @@ try {
 	const whatsapp = await p
 		.getByRole("link", { name: "WhatsApp", exact: true })
 		.getAttribute("href");
-	assert.equal(new URL(whatsapp).searchParams.get("text"), summary.replaceAll("\r\n", "\n"));
-	assert.match(summary, /https:\/\/maps\.google\.com\/\?q=/);
-	assert.doesNotMatch(
-		summary,
-		/min drive|Booking unconfirmed|\d{1,2}:\d{2}\s*[AP]M/,
+	assert.equal(
+		new URL(whatsapp).searchParams.get("text"),
+		summary.replaceAll("\r\n", "\n"),
 	);
+	assert.match(summary, /https:\/\/maps\.google\.com\/\?q=/);
+	assert.match(summary, /\d{1,2}:\d{2}\s*[AP]M/);
+	assert.match(summary, /\d+ going/);
+	assert.doesNotMatch(summary, /Booking (unconfirmed|confirmed)/i);
 	const saving = p.waitForEvent("download");
 	await p.getByText("My calendar").click();
 	const contents = readFileSync(await (await saving).path(), "utf8");
