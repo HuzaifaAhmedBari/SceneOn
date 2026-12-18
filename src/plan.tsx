@@ -426,13 +426,27 @@ export function PlanView({
 	const p = g.plans[g.chosen],
 		reply = g.reply!;
 	const tools = (
-		<div className="chips">
+		<div
+			className={
+				"plan-actions chips" + (g.owner && !g.demo ? " has-update" : "")
+			}
+		>
 			<button type="button" onClick={edit}>
 				Edit my reply
 			</button>
 			{g.owner && !g.demo && (
 				<button type="button" onClick={correct}>
 					Update quote or hours
+				</button>
+			)}
+			{p?.mine && !g.declined && (
+				<button
+					type="button"
+					className="opt-out"
+					data-testid="decline"
+					onClick={() => setDeclineOpen(true)}
+				>
+					<CircleMinus /> Not approve
 				</button>
 			)}
 		</div>
@@ -615,18 +629,8 @@ export function PlanView({
 								Rejoin plan
 							</button>
 						</div>
-					) : (
-						mine && (
-							<button
-								type="button"
-								className="opt-out"
-								data-testid="decline"
-								onClick={() => setDeclineOpen(true)}
-							>
-								<CircleMinus /> Not approve · remove me
-							</button>
-						)
-					)}
+					) : null}
+					{tools}
 					{p.saved > 0 && (
 						<p className="saving">
 							Group saves {money(p.saved)} · card estimate
@@ -880,7 +884,6 @@ export function PlanView({
 							</p>
 						</>
 					)}
-					{tools}
 				</section>
 			</div>
 			<div className="stack" hidden={tab !== "Itinerary"}>

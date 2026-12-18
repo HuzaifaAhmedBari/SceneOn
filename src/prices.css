@@ -713,6 +713,9 @@ button.theme:focus:not(:focus-visible) {
 	--warning-ink: #694900;
 	--warning-bg: #fff1bf;
 	--warning-edge: #d3a62c;
+	--opt-out-ink: #a3443f;
+	--opt-out-bg: #fff1ef;
+	--opt-out-edge: #e6b4ae;
 }
 :root[data-theme="dark"] {
 	--danger-ink: #ffb6ae;
@@ -721,6 +724,9 @@ button.theme:focus:not(:focus-visible) {
 	--warning-ink: #ffe39a;
 	--warning-bg: #3c3018;
 	--warning-edge: #c69b39;
+	--opt-out-ink: #ffc1b9;
+	--opt-out-bg: #3d252b;
+	--opt-out-edge: #985653;
 }
 :root button.destructive,
 :root p[role="alert"],
@@ -753,13 +759,29 @@ button.theme:focus:not(:focus-visible) {
 	line-height: 1.4;
 }
 :root button.opt-out {
-	background: var(--warning-bg);
-	color: var(--warning-ink);
-	border: 1px solid var(--warning-edge);
+	background: var(--opt-out-bg);
+	color: var(--opt-out-ink);
+	border: 1px solid var(--opt-out-edge);
 }
 :root button.opt-out:hover:not(:disabled) {
-	background: var(--warning-ink);
-	color: var(--warning-bg);
+	background: var(--opt-out-ink);
+	color: var(--opt-out-bg);
+}
+.plan-actions {
+	justify-content: flex-start;
+}
+.plan-actions button.opt-out {
+	margin-inline-start: auto;
+}
+@media (max-width: 560px) {
+	.plan-actions.has-update {
+		display: grid;
+		grid-template-columns: 1fr auto;
+	}
+	.plan-actions.has-update > button:first-child {
+		grid-column: 1 / -1;
+		justify-self: start;
+	}
 }
 .opt-out-note {
 	display: flex;
