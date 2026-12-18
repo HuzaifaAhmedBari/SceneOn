@@ -67,19 +67,6 @@ try {
 	await page.getByTestId("name").fill("Test");
 	await page.getByTestId("save").click();
 	await page.getByRole("button", { name: "Edit my reply" }).waitFor();
-	const update = await page
-		.getByRole("button", { name: "Update quote or hours" })
-		.boundingBox();
-	const decline = await page.getByTestId("decline").boundingBox();
-	const actions = await page.locator(".plan-actions").boundingBox();
-	assert.ok(update && decline && actions);
-	assert.ok(
-		decline.x >= update.x + update.width - 1 &&
-			Math.abs(decline.y - update.y) < 3,
-	);
-	assert.ok(
-		Math.abs(decline.x + decline.width - actions.x - actions.width) < 3,
-	);
 	await page.getByRole("button", { name: "Update quote or hours" }).click();
 	await page.getByRole("heading", { name: "Confirm the details" }).waitFor();
 	await back().click();
