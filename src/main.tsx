@@ -191,9 +191,26 @@ function App() {
 	// biome-ignore lint/correctness/useExhaustiveDependencies: Consume the initial invitation only once, before rewriting its fragment.
 	useEffect(() => {
 		fetch("/api/catalogue")
-			.then((r) => r.json())
-			.then((r) => store(r.venues))
-			.catch(() => warn("Catalogue unavailable. Refresh to retry."));
+			.then(async (response) => {
+				if (!response.ok) throw new Error("Catalogue unavailable");
+				const { venues } = await response.json();
+				if (
+					!Array.isArray(venues) ||
+					!venues.length ||
+					!venues.every((venue) => venue && Array.isArray(venue.items))
+				)
+					throw new Error("Invalid catalogue");
+				store(venues);
+			})
+			.catch(async () => {
+				try {
+					const snapshot = await import("../data/catalogue.json");
+					store(snapshot.default as Venue[]);
+					warn("Using saved menu prices. Refresh to check for updates.");
+				} catch {
+					warn("Catalogue unavailable. Refresh to retry.");
+				}
+			});
 		const [kind, id, code] = location.hash.slice(1).split("/");
 		if (location.pathname === "/demo") act("demo");
 		else if (kind === "join" && code && id) act("join", code, id);

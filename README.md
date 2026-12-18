@@ -53,9 +53,9 @@ Real groups expire after 65 days, demos after two hours. Reads deny expired rows
 
 ### Vercel
 
-Import this repository from GitHub using the root directory and leave the build settings in vercel.json. A single npm ci installs the locked dependencies. Run npm run build:vercel to generate the static site and three dependency-free edge handlers in .vercel/output. Direct links to /demo, /venues and /split load the app.
+Import this repository from GitHub using the root directory and leave the build settings in vercel.json. Run npm ci and npm run build:vercel to generate dist/client. Vercel packages the three Node handlers in api/ separately. Direct links to /demo, /venues and /split load the app.
 
-The functions built from server/vercel.js connect to the existing SceneOn Worker over HTTPS. Keep the Worker running. It owns the catalogue, limits, group data and calculations. No database key is needed on Vercel. Each domain has its own browser sessions. Continue existing outings on the domain where you joined. Only the SceneOn session cookie is forwarded. The Worker may see multiple visitors sharing a Vercel egress IP for rate limiting.
+The functions in api/ connect to the existing SceneOn Worker over HTTPS. Keep the Worker running. It owns the catalogue, limits, group data and calculations. No database key is needed on Vercel. Each domain has its own browser sessions. Continue existing outings on the domain where you joined. Only the SceneOn session cookie is forwarded. The Worker may see multiple visitors sharing a Vercel egress IP for rate limiting.
 
 After deployment, /api/health returns the Vercel Git SHA in revision and the Worker SHA in backendRevision. Check both releases when changing the API. Set BASE_URL to the Vercel production origin and run npm run test:e2e to verify group access and pricing.
 

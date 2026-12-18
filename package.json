@@ -6,7 +6,7 @@
     "build": "node scripts/build.mjs",
     "start": "node scripts/local.mjs",
     "dev": "npm run build && npm start",
-    "lint": "biome lint src server core tests --reporter=summary",
+    "lint": "biome lint api src server core tests --reporter=summary",
     "typecheck": "tsc --noEmit",
     "test": "node --test --test-isolation=none tests/*.test.ts",
     "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run audit:data",

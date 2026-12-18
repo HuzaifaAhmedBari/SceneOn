@@ -54,6 +54,18 @@ try {
 	const p = await open(1440, 900);
 	const health = await (await p.request.get(url + "/api/health")).json();
 	assert.equal(health.revision, sha);
+	const outage = await open(390, 844);
+	await outage.route("**/api/catalogue", (route) =>
+		route.fulfill({ status: 503, json: { error: "Unavailable" } }),
+	);
+	await outage.goto(url);
+	await outage
+		.getByText("Using saved menu prices.", { exact: false })
+		.waitFor();
+	await outage.getByTestId("create").waitFor();
+	await outage.goto(url + "/split");
+	await outage.getByTestId("receipt").filter({ hasText: "6,695" }).waitFor();
+	await outage.close();
 	await p.goto(url);
 	await p.getByTestId("create").waitFor();
 	await p.getByRole("button", { name: "SceneOn", exact: true }).waitFor();
@@ -241,6 +253,7 @@ try {
 		completedAt: new Date().toISOString(),
 		url,
 		checks: [
+			"homepage and bill splitting remain usable during a catalogue 503",
 			"five shares, menu estimate, attendance, receipt overrides, copy and invalidation",
 			"desktop, mobile and 320px overflow",
 			"private demo, offer cap, attendance, payer withdrawal, approval",
