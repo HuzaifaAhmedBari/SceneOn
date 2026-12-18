@@ -5,8 +5,8 @@ export type Charge = { amount: number; seats: number[] };
 // All amounts in paisa. Split each line among the people taking part in it.
 // Round residual paisa in seat order. Never charge a non-participant.
 export function splitReceipt(count: number, charges: Charge[]) {
-	if (!Number.isInteger(count) || count < 1 || count > 8)
-		throw new Error("Choose up to eight friends.");
+	if (!Number.isInteger(count) || count < 1 || count > 25)
+		throw new Error("Choose between 1 and 25 people.");
 	if (!charges.length) throw new Error("Add a bill first.");
 	const totals = Array<number>(count).fill(0);
 	const parts = charges.map(({ amount, seats }) => {

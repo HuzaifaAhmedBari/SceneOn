@@ -186,7 +186,7 @@ test('closing time, holiday closure, overnight hours and home-by trip', () => {
   d.replies[0].homeMinutes = 31
   assert.deepEqual(plan(d), [])
   d.replies[0].homeMinutes = undefined
-  assert.equal(plan(d)[0].lockable, false)
+  assert.equal(plan(d)[0].lockable, true)
 })
 
 test('limited departure windows and directed transfer conflicts prune stops', () => {
@@ -200,7 +200,7 @@ test('limited departure windows and directed transfer conflicts prune stops', ()
   d.travel = { 'example:pier:example:saffron': 5 }
   const maybe = plan(d).find(x => x.stops.length === 2)
   assert.ok(maybe)
-  assert.equal(maybe.lockable, false)
+  assert.equal(maybe.lockable, true)
   assert.equal(maybe.stops[1].transfer, null)
   d.replies[2].transferMinutes = 30
   d.replies[4].transferMinutes = 30
@@ -240,24 +240,24 @@ function catalogue(): Input {
   return d
 }
 
-test('demo fixtures isolated, stale or incomplete catalogue requires confirmation', () => {
+test('demo fixtures isolated, listed prices stay estimates without a quote', () => {
   assert.deepEqual(plan({ ...demo(date), simulation: false }), [])
   const d = catalogue()
   assert.equal(plan(d)[0].saved, 0)
   d.venues[0].chargesIncluded = false
-  assert.equal(plan(d)[0].shares.judge.total, null)
+  assert.equal(plan(d)[0].shares.judge.total, 195000)
   d.venues[0].chargesIncluded = true
   d.venues[0].checkedAt = '2026-11-17'
   const [stale] = plan(d)
-  assert.equal(stale.lockable, false)
-  assert.equal(stale.complete, false)
+  assert.equal(stale.lockable, true)
+  assert.equal(stale.complete, true)
   assert.equal(stale.stops[0].hoursKnown, false)
   d.branchId = 'a'
   d.quoteRupees = 1300
   const [priced] = plan(d)
   assert.equal(priced.shares.judge.full, 130000)
   assert.equal(priced.stops[0].source, 'group')
-  assert.equal(priced.lockable, false)
+  assert.equal(priced.lockable, true)
   d.quoteHours = [1050, 1380]
   assert.equal(plan(d)[0].lockable, true)
   d.replies[2].needs = 'Private test'
@@ -318,7 +318,7 @@ test('expired times are not offered to a real party and exact arrivals respect o
   assert.deepEqual(plan(input), [])
 })
 
-test('selected item reprices a fixed menu, stale records stay unknown, and needs remain private', () => {
+test('selected item reprices a fixed menu, stale prices remain estimates, and needs remain private', () => {
   const d = catalogue()
   d.branchId = 'a'
   d.venues[0].items.push({ name: 'Alternate', rupees: 1299.5 })
@@ -331,7 +331,7 @@ test('selected item reprices a fixed menu, stale records stay unknown, and needs
   d.itemIndex = 1
   d.now = Date.parse('2026-12-19')
   d.venues[0].checkedAt = '2026-12-04'
-  assert.equal(plan(d)[0].lockable, false)
+  assert.equal(plan(d)[0].lockable, true)
 })
 
 test('full feasible attendance outranks an attractive partial offer for 8 people', () => {
@@ -350,7 +350,7 @@ test('full feasible attendance outranks an attractive partial offer for 8 people
 })
 
 test('allocation stress across every supported group size with a remainder and mixed tax', () => {
-  for (let n = 1; n <= 8; n++) {
+  for (let n = 1; n <= 25; n++) {
     for (let spent = 0; spent < 100; spent += 7) {
       const cart = order(spent)
       cart.fees = { serviceBps: 750, taxBase: 'discounted', taxBps: 1500, fixed: 3 }
@@ -385,17 +385,17 @@ test('quoted optional branch uses only the named venue with individual travel bu
   checkSum(chosen)
   input.additionalQuotes[0].quoteHours = undefined
   const pending = plan(input).find(p => p.stops.length === 2)
-  assert.equal(pending?.lockable, false)
+  assert.equal(pending?.lockable, true)
   assert.equal(pending?.stops[1].venue.id, 'b')
 })
 
-test('a current published subtotal beats a branch with no menu, and both stay unpriced', () => {
+test('a published subtotal beats a branch with no menu', () => {
   const input = catalogue()
   input.venues[0].chargesIncluded = false
   input.venues.push({ ...input.venues[0], id: 'z-listed' })
   input.venues[0].items = []
   const [best] = plan(input)
   assert.equal(best.stops[0].venue.id, 'z-listed')
-  assert.equal(best.total, null)
-  assert.equal(best.lockable, false)
+  assert.equal(best.total, 975000)
+  assert.equal(best.lockable, true)
 })

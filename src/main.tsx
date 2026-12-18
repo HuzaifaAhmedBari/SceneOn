@@ -1,3 +1,5 @@
+import { Sun, Moon, Monitor } from "lucide-react";
+import { MapLink } from "./controls.tsx";
 import { createRoot } from "react-dom/client";
 import { useCallback, useState, useEffect, useRef } from "react";
 import {
@@ -61,6 +63,45 @@ function recent() {
 	} catch {
 		return null;
 	}
+}
+function Theme() {
+	const [mode, set] = useState(() => {
+		try {
+			return localStorage.getItem("sceneon-theme") || "system";
+		} catch {
+			return "system";
+		}
+	});
+	useEffect(() => {
+		const media = matchMedia("(prefers-color-scheme: dark)");
+		const update = () => {
+			const dark = mode === "dark" || (mode === "system" && media.matches);
+			document.documentElement.dataset.theme = dark ? "dark" : "light";
+			document
+				.querySelector("meta[name=theme-color]")
+				?.setAttribute("content", dark ? "#18131e" : "#fffaf1");
+		};
+		update();
+		media.addEventListener("change", update);
+		try {
+			localStorage.setItem("sceneon-theme", mode);
+		} catch {}
+		return () => media.removeEventListener("change", update);
+	}, [mode]);
+	return (
+		<label className="theme" title={"Theme: " + mode}>
+			{mode === "system" ? <Monitor /> : mode === "dark" ? <Moon /> : <Sun />}
+			<select
+				aria-label="Theme"
+				value={mode}
+				onChange={(e) => set(e.target.value)}
+			>
+				<option value="system">System theme</option>
+				<option value="light">Light</option>
+				<option value="dark">Dark</option>
+			</select>
+		</label>
+	);
 }
 function App() {
 	const [screen, setScreen] = useState<Screen>(
@@ -152,11 +193,11 @@ function App() {
 				["demo", "join", "read", "create", "setup", "save"].includes(action)
 			) {
 				go(
-					action === "create"
+					action === "create" && next.setup.expected > 1
 						? "invite"
 						: next.reply
 							? "plan"
-							: next.owner && !next.demo
+							: next.owner && !next.demo && next.setup.expected > 1
 								? "invite"
 								: "answer",
 				);
@@ -213,7 +254,18 @@ function App() {
 			});
 		const [kind, id, code] = location.hash.slice(1).split("/");
 		if (location.pathname === "/demo") act("demo");
-		else if (kind === "join" && code && id) act("join", code, id);
+		else if (kind === "j" && id) {
+			if (!/^[\w-]{22}$/.test(id)) {
+				home();
+				warn("Invalid invitation. Ask for a new link.");
+				return;
+			}
+			const token = Array.from(
+				atob(id.replaceAll("-", "+").replaceAll("_", "/") + "=="),
+				(c) => c.charCodeAt(0).toString(16).padStart(2, "0"),
+			).join("");
+			act("join", token);
+		} else if (kind === "join" && code && id) act("join", code, id);
 		else if (kind === "plan" && id) act("read", null, id);
 		else if (kind) home();
 	}, []);
@@ -247,7 +299,16 @@ function App() {
 		};
 	}, [g, notify]);
 	const invite = g?.invite
-		? location.origin + "/#join/" + g.id + "/" + g.invite
+		? location.origin +
+			"/#j/" +
+			btoa(
+				String.fromCharCode(
+					...g.invite.match(/../g)!.map((h) => parseInt(h, 16)),
+				),
+			)
+				.replaceAll("+", "-")
+				.replaceAll("/", "_")
+				.slice(0, 22)
 		: "";
 	const share =
 		"Join our " +
@@ -288,14 +349,19 @@ function App() {
 									type="button"
 									className="text"
 									onClick={() =>
-										g && screen !== "invite" && g.owner ? go("invite") : home()
+										g && screen !== "invite" && g.owner && g.setup.expected > 1
+											? go("invite")
+											: home()
 									}
 								>
-									{g && screen !== "invite" && g.owner ? "Invites" : "Home"}
+									{g && screen !== "invite" && g.owner && g.setup.expected > 1
+										? "Invites"
+										: "Home"}
 								</button>
 							)}
 						</div>
 					)}
+					<Theme />
 				</nav>
 			</header>
 			{g?.demo && (
@@ -645,7 +711,9 @@ function App() {
 									<small>
 										{v.activity} · {v.area}
 									</small>
-									<h2>{v.name}</h2>
+									<h2>
+										{v.name} <MapLink v={v} />
+									</h2>
 									<p>{v.address}</p>
 									{v.items.length > 0 ? (
 										<div className="price-tag">

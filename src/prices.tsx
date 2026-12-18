@@ -1,6 +1,6 @@
+import { People } from "./controls.tsx";
 import { useState } from "react";
 import {
-	Minus,
 	Plus,
 	ReceiptText,
 	Gamepad2,
@@ -196,6 +196,7 @@ export function Split({
 	const change = (key: number, patch: Partial<Entry>) =>
 		set(rows.map((r) => (r.key === key ? { ...r, ...patch } : r)));
 	const resize = (size: number) => {
+		if (size === n) return;
 		setN(size);
 		set(
 			rows.map((r) => ({
@@ -266,25 +267,11 @@ export function Split({
 					<section className="panel compact stack">
 						<div className="row">
 							<strong>Friends</strong>
-							<div className="chips">
-								<button
-									type="button"
-									aria-label="Remove friend"
-									disabled={n <= 2}
-									onClick={() => resize(n - 1)}
-								>
-									<Minus />
-								</button>
-								<b>{n}</b>
-								<button
-									type="button"
-									aria-label="Add friend"
-									disabled={n >= 8}
-									onClick={() => resize(n + 1)}
-								>
-									<Plus />
-								</button>
-							</div>
+							<People
+								key={rows[0]?.branch + "-size"}
+								value={n}
+								change={resize}
+							/>
 						</div>
 						<details>
 							<summary>Use nicknames</summary>
@@ -293,7 +280,8 @@ export function Split({
 									<label key={seatId(i)}>
 										Friend {i + 1}
 										<input
-											maxLength={20}
+											pattern="[A-Za-z]+"
+											title="Use letters only"
 											value={names[i] ?? ""}
 											autoComplete="off"
 											onChange={(e) => {

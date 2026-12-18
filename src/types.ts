@@ -82,13 +82,8 @@ export const human = (t: number) =>
 	(t % 1440 >= 720 ? " PM" : " AM") +
 	(t >= 1440 ? " +1" : "");
 export const dateText = (d: string) =>
-	new Date(d + "T12:00Z").toLocaleDateString("en-GB", {
-		weekday: "short",
-		month: "short",
-		day: "numeric",
-		timeZone: "UTC",
-	});
+	d ? d.slice(8, 10) + "-" + d.slice(5, 7) + "-" + d.slice(2, 4) : "";
 export const money = (x?: number | null) =>
 	x == null
-		? "Cost incomplete"
+		? "Price not listed"
 		: "Rs " + (x / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });

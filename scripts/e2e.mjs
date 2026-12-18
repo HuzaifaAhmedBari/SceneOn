@@ -148,10 +148,13 @@ try {
 	await p.getByText("Rs 10,950", { exact: true }).first().waitFor();
 	await click(p, "offer");
 	await cost(p, "1,450");
+	await p.getByRole("button", { name: "Itinerary", exact: true }).click();
 	await click(p, "why");
 	await click(p, "route");
+	await p.getByRole("button", { name: "Bill", exact: true }).click();
 	await click(p, "approve");
 	await p.getByText("Everyone included has approved").waitFor();
+	await p.getByRole("button", { name: "Share", exact: true }).first().click();
 	await click(p, "copy-plan");
 	const summary = await clip(p);
 	assert(
@@ -183,7 +186,7 @@ try {
 	await click(host, "create-submit");
 	await click(host, "copy-invite");
 	const invite = await clip(host);
-	assert(invite.startsWith(url + "/#join/"));
+	assert(invite.startsWith(url + "/#j/"));
 	const payload = [];
 	host.on("response", async (r) => {
 		if (r.url().endsWith("/api")) payload.push(await r.text().catch(() => ""));
@@ -218,9 +221,9 @@ try {
 	await quotes.getByText("Add my private reply").click();
 	try {
 		await quotes.getByTestId("name").fill("Test");
-		await quotes.getByText("Anything we must respect?").click();
-		await quotes.getByLabel("Travel buffer between stops").fill("20");
+
 		await click(quotes, "save");
+		await quotes.getByText("Update estimates · optional").click();
 		const gaming = quotes.getByTestId("quote-Gaming");
 		await gaming.getByLabel("All-in price").fill("700");
 		if (await gaming.getByLabel("Opens").isVisible()) {
@@ -229,13 +232,7 @@ try {
 		}
 		await gaming.getByRole("checkbox").check();
 		await gaming.getByRole("button").click();
-		const partial = quotes.getByTestId("partial-price");
-		await partial.filter({ hasText: "Rs 700 all-in quote" }).waitFor();
-		assert.match(
-			await partial.innerText(),
-			/Dinner · Rs 1,189 listed, charges unconfirmed/,
-		);
-		await snap(quotes, "partial-quote");
+		await cost(quotes, "1,889");
 		const dinner = quotes.getByTestId("quote-Dinner");
 		await dinner.getByLabel("All-in price").fill("1200.19");
 		await dinner.getByRole("checkbox").check();

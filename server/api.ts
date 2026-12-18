@@ -87,7 +87,10 @@ const setupSchema = z.strictObject({
 	quoteHours: z.tuple([int(), int(1, 2880)]).optional(),
 });
 const responseSchema = z.strictObject({
-	name: z.string().trim().regex(/^[a-zA-Z]+$/),
+	name: z
+		.string()
+		.trim()
+		.regex(/^[a-zA-Z]+$/),
 	budget: int(1, 100000),
 	max: int(1, 200000).optional(),
 	windows: z
@@ -103,7 +106,8 @@ const responseSchema = z.strictObject({
 		.strictObject({
 			bank: label(40),
 			product: label(40).refine((v) => !/[0-9]/.test(v)),
-			willing: z.boolean(), confirmed:z.boolean().optional(),
+			willing: z.boolean(),
+			confirmed: z.boolean().optional(),
 		})
 		.optional(),
 });
@@ -122,9 +126,12 @@ function check(
 	if (!ok) throw new Problem(message, status);
 }
 function setup(value: unknown): Setup {
-	const size=(value as Setup)?.expected;
-check(Number.isInteger(size)&&size>=1&&size<=25,"Enter a whole number from 1 to 25.");
-const s = setupSchema.parse(value);
+	const size = (value as Setup)?.expected;
+	check(
+		Number.isInteger(size) && size >= 1 && size <= 25,
+		"Enter a whole number from 1 to 25.",
+	);
+	const s = setupSchema.parse(value);
 	check(
 		s.dates.every((d) => d >= day() && d <= day(60)),
 		"Choose dates within the next 60 days.",
@@ -163,6 +170,11 @@ function calculate(g: Group) {
 					(v) =>
 						(v.id !== "cheese-oclock" &&
 							(!g.setup.area ||
+								!venues.some(
+									(x) =>
+										x.activity === v.activity &&
+										x.area.toLowerCase().includes(g.setup.area!.toLowerCase()),
+								) ||
 								v.area.toLowerCase().includes(g.setup.area.toLowerCase()))) ||
 						g.setup.additionalQuotes?.some((q) => q.branchId === v.id) ||
 						v.id === g.setup.branchId,
@@ -173,7 +185,7 @@ function calculate(g: Group) {
 		...g.setup,
 		replies: g.replies,
 		disableOffer: !g.offer,
-	}).slice(0,1);
+	}).slice(0, 1);
 }
 function safe(p: Plan, id: string, approved: string[]): SafePlan {
 	return {
@@ -323,13 +335,20 @@ export async function api(req: Request, db: Binding, revision: string) {
 			await sql("DELETE FROM limits WHERE expires < ?", now).run();
 		}
 		const fresh = action === "create" || action === "demo";
-		const compact=action==="join" && !data.id;
-const code=compact?uuid.parse(value):undefined;
-const found=code ? await sql("SELECT id FROM outings WHERE json_extract(payload,'$.invite')=? AND expires>?",code,now).first() as {id:string}|undefined : undefined;
-if(compact)check(found,"This invitation has expired or been replaced.",403);
-const gid = fresh
+		const compact = action === "join" && !data.id;
+		const code = compact ? uuid.parse(value) : undefined;
+		const found = code
+			? ((await sql(
+					"SELECT id FROM outings WHERE json_extract(payload,'$.invite')=? AND expires>?",
+					code,
+					now,
+				).first()) as { id: string } | undefined)
+			: undefined;
+		if (compact)
+			check(found, "This invitation has expired or been replaced.", 403);
+		const gid = fresh
 			? (await hash(session + key)).slice(0, 32)
-			: found?.id ?? uuid.parse(data.id);
+			: (found?.id ?? uuid.parse(data.id));
 		const row = (await sql(
 			"SELECT rev,payload FROM outings WHERE id=? AND expires>?",
 			gid,
@@ -367,7 +386,7 @@ const gid = fresh
 			check(row, "This plan has expired or no longer exists.", 404);
 			g = JSON.parse(row.payload);
 		}
-		g.choice=0;
+		g.choice = 0;
 		const id = g.members[session];
 		const duplicate = g.keys.includes(session + key);
 		if (action === "join" && !id) {
@@ -433,10 +452,16 @@ const gid = fresh
 				g.locked = undefined;
 				g.conflicts = g.conflicts.filter((x) => x !== id);
 			} else if (action === "save") {
-				const nickname = (value as {name?:unknown})?.name;
-check(typeof nickname==="string" && nickname.trim(),"Enter your nickname.");
-check(/^[A-Za-z]+$/.test(nickname.trim()),"Use letters A–Z only, without spaces, numbers or symbols.");
-const reply = responseSchema.parse(value);
+				const nickname = (value as { name?: unknown })?.name;
+				check(
+					typeof nickname === "string" && nickname.trim(),
+					"Enter your nickname.",
+				);
+				check(
+					/^[A-Za-z]+$/.test(nickname.trim()),
+					"Use letters A–Z only, without spaces, numbers or symbols.",
+				);
+				const reply = responseSchema.parse(value);
 				check(
 					reply.windows.every(
 						(w) => g.setup.dates.includes(w.date) && w.end > w.start,

@@ -1,3 +1,4 @@
+import { MapLink } from "./controls.tsx";
 import { useState } from "react";
 import {
 	BadgePercent,
@@ -10,7 +11,6 @@ import {
 	Utensils,
 	Gamepad2,
 	MapPin,
-	Users,
 	LockKeyhole,
 	Clock3,
 } from "lucide-react";
@@ -60,35 +60,10 @@ export function VenueInfo({
 				</p>
 			)}
 			{v.url && (
-				<p>
-					{v.hours
-						? v.hours[0] === 0 && v.hours[1] === 1440
-							? "Open 24 hours"
-							: "Planning window · " +
-								human(v.hours[0]) +
-								" – " +
-								human(v.hours[1] + (v.hours[1] < v.hours[0] ? 1440 : 0))
-						: "Confirm the hours directly"}{" "}
-					· {v.minutes} min planned
-				</p>
-			)}
-			<p>{v.notes}</p>
-			{v.url && (
-				<>
-					<p>
-						Source checked {v.checkedAt.slice(0, 10)} ·{" "}
-						{v.chargesIncluded ? "Charges included" : "Cost incomplete"}
-					</p>
-					<div className="chips">
-						<a href={v.url} target="_blank" rel="noreferrer">
-							Source
-						</a>
-						<a href={route(v)} rel="noreferrer" target="_blank">
-							<MapPin />
-							Directions
-						</a>
-					</div>
-				</>
+				<a href={route(v)} rel="noreferrer" target="_blank">
+					<MapPin />
+					Directions
+				</a>
 			)}
 		</div>
 	);
@@ -159,7 +134,7 @@ function MapView({ p, example }: { p: SafePlan; example: boolean }) {
 						aria-pressed={idx === i}
 						onClick={() => set(i)}
 					>
-						{i + 1}. {s.venue.name}
+						{i + 1}. {s.venue.name} <MapLink v={s.venue} />
 					</button>
 				))}
 			</div>
@@ -242,11 +217,12 @@ function QuickQuote({
 		const quote = {
 			branchId: venue.id,
 			quoteRupees: Number(fields.get("price")),
-			quoteHours: stop.hoursKnown
-				? anchor
-					? g.setup.quoteHours
-					: undefined
-				: [minutes("opens"), minutes("closes") || 1440],
+			quoteHours:
+				stop.hoursKnown || !fields.get("opens") || !fields.get("closes")
+					? anchor
+						? g.setup.quoteHours
+						: undefined
+					: [minutes("opens"), minutes("closes") || 1440],
 		};
 		act(
 			"setup",
@@ -281,11 +257,11 @@ function QuickQuote({
 				<div className="grid">
 					<label>
 						Opens
-						<input name="opens" type="time" required />
+						<input name="opens" type="time" />
 					</label>
 					<label>
 						Closes
-						<input name="closes" type="time" required />
+						<input name="closes" type="time" />
 					</label>
 				</div>
 			)}
@@ -316,6 +292,7 @@ export function PlanView({
 	edit: () => void;
 	correct: () => void;
 }) {
+	const [tab, selectTab] = useState("Bill");
 	const [over, accept] = useState(false),
 		[payer, pay] = useState(false),
 		[tentative, confirm] = useState(false);
@@ -391,8 +368,20 @@ export function PlanView({
 		});
 	};
 	return (
-		<div className="plan-layout">
-			<div className="stack">
+		<div className="plan-tabs">
+			<div className="tab-row" aria-label="Plan sections">
+				{["Bill", "Itinerary", "Share"].map((t) => (
+					<button
+						type="button"
+						key={t}
+						aria-pressed={tab === t}
+						onClick={() => selectTab(t)}
+					>
+						{t}
+					</button>
+				))}
+			</div>
+			<div className="stack" hidden={tab !== "Bill"}>
 				<section className="panel bill stack">
 					<div className="row">
 						<small>
@@ -437,8 +426,8 @@ export function PlanView({
 								})}
 								<p>
 									{g.owner
-										? "Confirm the missing prices below."
-										: "Ask the host for an all-in quote."}
+										? "Add a price below if you have one."
+										: "The host can add a quote later."}
 								</p>
 							</div>
 						)}
@@ -464,16 +453,39 @@ export function PlanView({
 								</p>
 							)}
 					</div>
-					<div className="line">
-						<div className="row">
-							<strong>
-								<Users /> Group estimate
-							</strong>
-							<b>{money(p.total)}</b>
+					<div className="bill-grid" aria-label="Bill breakdown">
+						<b>Activity</b>
+						<b>Group</b>
+						<b>You</b>
+						{p.stops.map((s, i) => (
+							<div className="bill-row" key={s.venue.id}>
+								<span>
+									{s.venue.activity}
+									<small>{s.count} joining</small>
+								</span>
+								<span>{money(s.total)}</span>
+								<span>{s.going ? money(mine?.byStop[i]) : "Skipped"}</span>
+							</div>
+						))}
+						<div className="bill-row totals">
+							<strong>Total</strong>
+							<strong>{money(p.total)}</strong>
+							<strong>{mine ? money(mine.total) : "—"}</strong>
 						</div>
-						<p>{p.why}</p>
 					</div>
-					{p.potential && (
+					{!g.demo && (
+						<p>
+							Estimates use listed prices or your group’s quotes. Extra charges
+							may apply.
+						</p>
+					)}
+					{p.saved > 0 && (
+						<p className="saving">
+							Group saves {money(p.saved)}
+							{g.demo ? "" : " · card estimate"}
+						</p>
+					)}
+					{!p.saved && p.potential && (
 						<details open>
 							<summary>Potential savings · private</summary>
 							<b>
@@ -494,8 +506,8 @@ export function PlanView({
 								{p.potential.scope}. {p.potential.issues}
 							</p>
 							<p>
-								Checked {p.potential.checked} · listed through{" "}
-								{p.potential.through}
+								Checked {dateText(p.potential.checked)} · listed through{" "}
+								{dateText(p.potential.through)}
 							</p>
 							<a target="_blank" rel="noreferrer" href={p.potential.source}>
 								Issuer
@@ -537,38 +549,6 @@ export function PlanView({
 							<i />
 						</button>
 					))}
-					<details>
-						<summary>Bill breakdown</summary>
-						{p.stops.map((s) => (
-							<div className="line" key={s.venue.id}>
-								<b>{s.venue.name}</b>
-								<p>
-									{s.item} × {s.count} · {money(s.full)}
-								</p>
-								{s.saved > 0 && (
-									<p>
-										30% of {money(s.full)} is {money(Math.round(s.full! * 0.3))}
-										. The per-bill cap limits savings to {money(s.saved)}. Due{" "}
-										{money(s.total)}.
-									</p>
-								)}
-								<p>
-									{s.source === "group"
-										? "All-in quote from your organizer"
-										: s.source === "example"
-											? "Example · taxes and fees included"
-											: s.venue.notes}
-								</p>
-							</div>
-						))}
-						<p>
-							Group at full price · {money(p.full)}.{" "}
-							{p.saved
-								? "Conditional group saving · " + money(p.saved) + "."
-								: "No eligible offer."}{" "}
-							Travel and tips excluded.
-						</p>
-					</details>
 				</section>
 				{g.demo && p.exampleSplit && (
 					<section
@@ -625,11 +605,11 @@ export function PlanView({
 					</details>
 				)}
 				<section className="panel stack">
-					{!p.complete && !g.demo && (
-						<details open={g.owner}>
-							<summary>Confirm costs with the venue</summary>
+					{!g.demo && (
+						<details>
+							<summary>Update estimates · optional</summary>
 							{p.stops
-								.filter((s) => s.total === null)
+								.filter((s) => s.source !== "group")
 								.map((s) => {
 									const v = s.venue;
 									const question =
@@ -640,7 +620,7 @@ export function PlanView({
 											? "up to " + g.setup.expected + " people"
 											: s.count + (s.count === 1 ? " person" : " people")) +
 										" on " +
-										p.date +
+										dateText(p.date) +
 										" at " +
 										human(s.start) +
 										"? What is the final per-person price for " +
@@ -748,7 +728,7 @@ export function PlanView({
 					)}
 				</section>
 			</div>
-			<div className="stack">
+			<div className="stack" hidden={tab !== "Itinerary"}>
 				<section className="panel stack">
 					<div className="row">
 						<h2>The evening</h2>
@@ -762,7 +742,7 @@ export function PlanView({
 									{s.transfer == null
 										? mine?.transfers[i]
 											? mine.transfers[i] + " min · your buffer"
-											: "Travel time unverified"
+											: "30 min planned for travel"
 										: s.transfer + " min transfer · example"}
 								</p>
 							)}
@@ -831,31 +811,8 @@ export function PlanView({
 					</details>
 					<p>Booking unconfirmed · Check with each venue.</p>
 				</section>
-				{g.plans.length > 1 && (
-					<details className="panel">
-						<summary>Other options</summary>
-						{g.plans.map((q, i) =>
-							i === g.chosen ? null : (
-								<div
-									className="line"
-									key={q.date + q.stops.map((s) => s.venue.id + s.start).join()}
-								>
-									<strong>
-										{dateText(q.date)} · {human(q.stops[0].start)}
-									</strong>
-									<p>
-										{q.why} Your estimate · {money(q.mine?.total)}
-									</p>
-									{g.owner && (
-										<button type="button" onClick={() => act("choose", i)}>
-											Choose this option
-										</button>
-									)}
-								</div>
-							),
-						)}
-					</details>
-				)}
+			</div>
+			<div hidden={tab !== "Share"}>
 				<section className="panel stack">
 					<h2>{locked ? "Ready to go" : "Share the proposal"}</h2>
 					<div className="chips">

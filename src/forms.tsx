@@ -1,10 +1,9 @@
+import { People, Area, DateField } from "./controls.tsx";
 import { useState } from "react";
 import {
 	CalendarDays,
 	Check,
 	LockKeyhole,
-	Minus,
-	Plus,
 	Users,
 	MessagesSquare,
 	MapPin,
@@ -40,7 +39,7 @@ export function parse(text: string, base: Setup) {
 		"eight",
 	];
 	const n = t.match(
-		/\b([3-8]|three|four|five|six|seven|eight)\b(?!\s*(?:[ap]m|:))/,
+		/\b(2[0-5]|1[0-9]|[1-9]|one|two|three|four|five|six|seven|eight)\b(?!\s*(?:[ap]m|:))/,
 	);
 	if (n) s.expected = Number(n[1]) || names.indexOf(n[1]);
 	const weekday = [
@@ -180,67 +179,46 @@ export function SetupForm({
 						<strong>
 							<Users /> Group size, including you
 						</strong>
-						<div className="chips">
-							<button
-								type="button"
-								aria-label="One fewer"
-								disabled={s.expected === 3}
-								onClick={() => update({ expected: s.expected - 1 })}
-							>
-								<Minus />
-							</button>
-							<b>{s.expected}</b>
-							<button
-								type="button"
-								aria-label="One more"
-								disabled={s.expected === 8}
-								onClick={() => update({ expected: s.expected + 1 })}
-							>
-								<Plus />
-							</button>
-						</div>
+						<People
+							value={s.expected}
+							change={(expected) => update({ expected })}
+						/>
 					</div>
 					<div className="grid">
-						<label>
-							First date
-							<input
-								required
-								type="date"
-								min={day()}
-								max={day(60)}
-								value={s.dates[0]}
-								onChange={(e) => update({ dates: [e.target.value] })}
-							/>
-						</label>
-						<label>
-							Last date
-							<input
-								required
-								type="date"
-								min={s.dates[0]}
-								max={
-									s.dates[0]
-										? new Date(Date.parse(s.dates[0]) + 518400000)
+						<DateField
+							title="First date"
+							required
+							min={day()}
+							max={day(60)}
+							value={s.dates[0]}
+							onChange={(e) => update({ dates: [e.target.value] })}
+						/>
+						<DateField
+							title="Last date"
+							required
+							min={s.dates[0]}
+							max={
+								s.dates[0]
+									? new Date(Date.parse(s.dates[0]) + 518400000)
+											.toISOString()
+											.slice(0, 10)
+									: day(60)
+							}
+							value={s.dates.at(-1)}
+							onChange={(e) => {
+								const n =
+									(Date.parse(e.target.value) - Date.parse(s.dates[0])) /
+									86400000;
+								if (n >= 0 && n <= 6)
+									update({
+										dates: Array.from({ length: n + 1 }, (_, i) =>
+											new Date(Date.parse(s.dates[0]) + i * 86400000)
 												.toISOString()
-												.slice(0, 10)
-										: day(60)
-								}
-								value={s.dates.at(-1)}
-								onChange={(e) => {
-									const n =
-										(Date.parse(e.target.value) - Date.parse(s.dates[0])) /
-										86400000;
-									if (n >= 0 && n <= 6)
-										update({
-											dates: Array.from({ length: n + 1 }, (_, i) =>
-												new Date(Date.parse(s.dates[0]) + i * 86400000)
-													.toISOString()
-													.slice(0, 10),
-											),
-										});
-								}}
-							/>
-						</label>
+												.slice(0, 10),
+										),
+									});
+							}}
+						/>
 					</div>
 					<label>
 						Main activity
@@ -294,20 +272,19 @@ export function SetupForm({
 						onChange={(e) => update({ start: numeric(e.target.value) })}
 					/>
 				</label>
-				<label>
-					Area
-					<select
-						value={s.area || ""}
-						onChange={(e) =>
-							update({ area: e.target.value || undefined, ...clear })
-						}
-					>
-						<option value="">All Karachi</option>
-						<option>DHA</option>
-						<option>Clifton</option>
-					</select>
-				</label>
+				<Area value={s.area} change={(area) => update({ area, ...clear })} />
 			</div>
+			{s.area &&
+				!venues.some(
+					(v) =>
+						v.activity === s.anchor &&
+						v.area.toLowerCase().includes(s.area!.toLowerCase()),
+				) && (
+					<p>
+						We don’t have a {s.anchor.toLowerCase()} listing here yet. We’ll
+						look across Karachi.
+					</p>
+				)}
 			<details open={!!branch || !!existing}>
 				<summary>Choose a branch or add a quote</summary>
 				<label>
@@ -324,6 +301,11 @@ export function SetupForm({
 								(v) =>
 									v.activity === s.anchor &&
 									(!s.area ||
+										!venues.some(
+											(b) =>
+												b.activity === s.anchor &&
+												b.area.toLowerCase().includes(s.area!.toLowerCase()),
+										) ||
 										v.area.toLowerCase().includes(s.area.toLowerCase())),
 							)
 							.map((v) => (
@@ -335,7 +317,6 @@ export function SetupForm({
 				</label>
 				{branch && (
 					<>
-						<p>{branch.notes}</p>
 						{branch.items.length > 0 && (
 							<label>
 								Listed choice
@@ -364,7 +345,7 @@ export function SetupForm({
 							/>
 						)}
 						<label>
-							Confirmed all-in quote per person (Rs)
+							All-in price per person (Rs) · optional
 							<input
 								type="number"
 								min="1"
@@ -521,7 +502,7 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 			interests: Object.fromEntries(
 				[s.anchor, ...s.optional].map((a) => [a, "yes"]),
 			),
-			windows: s.dates.map((date) => ({
+			windows: (s.dates.length === 1 ? s.dates : []).map((date) => ({
 				date,
 				start: Math.max(0, s.start - 60),
 				end: Math.min(1740, Math.max(1410, s.start + 180)),
@@ -532,6 +513,34 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 	const [mode, choose] = useState(
 		r.max === r.budget ? "Strict" : r.max ? "Custom" : "Flexible",
 	);
+	const [declined, decline] = useState(!!g.reply && !g.reply.windows.length);
+	const [nameError, nameIssue] = useState("");
+	const [timeError, timeIssue] = useState("");
+	const products: Record<string, string[]> = {
+		"Bank AL Habib": [
+			"Visa Signature Debit",
+			"Mastercard Platinum Credit",
+			"Visa Platinum Debit",
+		],
+		Meezan: [
+			"Visa Classic Debit",
+			"Visa Gold Debit",
+			"Visa Platinum Debit",
+			"Visa Infinite Debit",
+		],
+		"Bank Alfalah": [
+			"Visa Classic Credit",
+			"Visa Gold Credit",
+			"Visa Platinum Credit",
+		],
+		HBL: ["Visa Gold Credit", "Visa Platinum Credit", "Mastercard World Debit"],
+		UBL: ["Visa Classic Debit", "Visa Signature Debit", "Visa Platinum Debit"],
+		"Standard Chartered": [
+			"Visa Platinum Credit",
+			"Mastercard World Credit",
+			"Visa Infinite Credit",
+		],
+	};
 	const [card, toggle] = useState(!!r.card);
 	const changeBudget = (budget: number) =>
 		update({
@@ -548,7 +557,19 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 			className="panel stack"
 			onSubmit={(e) => {
 				e.preventDefault();
-				act("save", r);
+				const msg = !r.name.trim()
+					? "Enter a nickname."
+					: !/^[a-zA-Z]+$/.test(r.name.trim())
+						? "Use letters A–Z only. Remove spaces, numbers or symbols."
+						: "";
+				nameIssue(msg);
+				timeIssue(
+					!r.windows.length && !declined
+						? "Choose a date or select Can’t make it."
+						: "",
+				);
+				if (msg || (!r.windows.length && !declined)) return;
+				act("save", { ...r, name: r.name.trim() });
 			}}
 		>
 			<div>
@@ -566,17 +587,21 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 				<label>
 					Nickname
 					<input
-						required
-						maxLength={24}
+						aria-required="true"
+						aria-invalid={!!nameError}
 						value={r.name}
 						placeholder="What should friends call you?"
 						data-testid="name"
 						autoComplete="off"
-						onChange={(e) => update({ name: e.target.value })}
+						onChange={(e) => {
+							nameIssue("");
+							update({ name: e.target.value });
+						}}
 					/>
 				</label>
 			)}
-			<fieldset>
+			{nameError && <p role="alert">{nameError}</p>}
+			<fieldset className="availability">
 				<legend>When are you free? · PKT</legend>
 				<div className="chips">
 					{s.dates.map((d) => {
@@ -586,27 +611,41 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 								key={d}
 								type="button"
 								aria-pressed={!!w}
-								onClick={() =>
+								onClick={() => {
+									decline(false);
+									timeIssue("");
 									update({
 										windows: w
-											? r.windows.filter((w) => w.date !== d)
-											: [...r.windows, { date: d, start: 1080, end: 1410 }],
-									})
-								}
+											? r.windows.filter((x) => x.date !== d)
+											: [
+													...r.windows,
+													{
+														date: d,
+														start: Math.max(0, s.start - 60),
+														end: Math.min(1740, Math.max(1410, s.start + 180)),
+													},
+												].sort((a, b) => a.date.localeCompare(b.date)),
+									});
+								}}
 							>
-								{w && <Check />}
+								<Check style={{ visibility: w ? "visible" : "hidden" }} />
 								{dateText(d)}
 							</button>
 						);
 					})}
 					<button
 						type="button"
-						aria-pressed={!r.windows.length}
-						onClick={() => update({ windows: [] })}
+						aria-pressed={declined}
+						onClick={() => {
+							decline(!declined);
+							timeIssue("");
+							update({ windows: [] });
+						}}
 					>
 						Can’t make it
 					</button>
 				</div>
+				{timeError && <p role="alert">{timeError}</p>}
 				{r.windows.map((w, i) => (
 					<div className="grid" key={w.date}>
 						{(["start", "end"] as const).map((k) => (
@@ -690,6 +729,13 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 								</button>
 							))}
 						</div>
+						<p className="mode-hint">
+							{mode === "Strict"
+								? "Strict keeps the estimate within your preferred spend."
+								: mode === "Custom"
+									? "Custom lets you set a higher maximum that the plan can’t exceed."
+									: "Flexible lets you review higher estimates. You decide before agreeing."}
+						</p>
 						{mode === "Custom" && (
 							<div className="chips">
 								<input
@@ -755,7 +801,11 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 											toggle(!!i);
 											update({
 												card: i
-													? { bank: "Meezan", product: "", willing: false }
+													? {
+															bank: "Bank AL Habib",
+															product: "",
+															willing: false,
+														}
 													: undefined,
 											});
 										}}
@@ -768,15 +818,22 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 								<>
 									<p>
 										Only bank and product names. No card numbers or credentials.
-										Add your product to check possible deals privately.
-										Unconfirmed discounts stay out of your total.
+										Add your product to check possible deals privately. Only
+										confirmed matches affect the estimate.
 									</p>
 									<label>
 										Bank
 										<select
 											value={r.card.bank}
 											onChange={(e) =>
-												update({ card: { ...r.card!, bank: e.target.value } })
+												update({
+													card: {
+														...r.card!,
+														bank: e.target.value,
+														product: "",
+														confirmed: false,
+													},
+												})
 											}
 										>
 											{[
@@ -793,24 +850,24 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 									</label>
 									<label>
 										Product and tier
-										<datalist id="products">
-											<option value="Visa Signature Debit" />
-											<option value="Mastercard Platinum Credit" />
-											<option value="Visa Platinum Debit" />
-										</datalist>
-										<input
+										<select
 											required
-											list="products"
-											pattern="[^0-9]+"
-											maxLength={40}
-											placeholder="Visa Gold debit"
 											value={r.card.product}
 											onChange={(e) =>
 												update({
-													card: { ...r.card!, product: e.target.value },
+													card: {
+														...r.card!,
+														product: e.target.value,
+														confirmed: false,
+													},
 												})
 											}
-										/>
+										>
+											<option value="">Choose product and tier</option>
+											{(products[r.card.bank] ?? []).map((x) => (
+												<option key={x}>{x}</option>
+											))}
+										</select>
 									</label>
 									<label className="check">
 										<input
@@ -824,89 +881,71 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 										/>{" "}
 										I could cover the entire eligible payment
 									</label>
+									{r.card.product &&
+										(r.card.bank === "Bank AL Habib" &&
+										r.card.product !== "Visa Platinum Debit" ? (
+											<>
+												<p>
+													Kababjees ·{" "}
+													{r.card.product === "Visa Signature Debit"
+														? "20%"
+														: "15%"}{" "}
+													at participating branches, subject to the card cap.
+													Check your eligibility with the branch.
+												</p>
+												{r.card.willing && (
+													<label className="check">
+														<input
+															type="checkbox"
+															checked={!!r.card.confirmed}
+															onChange={(e) =>
+																update({
+																	card: {
+																		...r.card!,
+																		confirmed: e.target.checked,
+																	},
+																})
+															}
+														/>
+														I confirmed this offer covers the whole listed order
+														for our date and group. Apply it to the estimate.
+													</label>
+												)}
+											</>
+										) : (
+											<p>
+												No matching offer with consistent published terms.
+												Regular prices apply.
+											</p>
+										))}
 								</>
 							)}
 						</details>
 					)}
-					<details>
-						<summary>Anything we must respect?</summary>
-						<label>
-							Starting area
-							<input
-								maxLength={50}
-								value={r.origin || ""}
-								placeholder="Broad area only, e.g. Clifton"
-								onChange={(e) =>
-									update({ origin: e.target.value || undefined })
-								}
-							/>
-						</label>
-						<div className="grid">
-							<label>
-								Home by
-								<input
-									type="time"
-									value={r.homeBy ? clock(r.homeBy) : ""}
-									onChange={(e) =>
-										update({
-											homeBy: e.target.value
-												? numeric(e.target.value) || 1440
-												: undefined,
-										})
-									}
-								/>
-							</label>
-							<label>
-								Minutes to home
-								<input
-									type="number"
-									min="0"
-									max="180"
-									required={!!r.homeBy}
-									value={r.homeMinutes ?? ""}
-									onChange={(e) =>
-										update({
-											homeMinutes: e.target.value ? +e.target.value : undefined,
-										})
-									}
-								/>
-							</label>
-						</div>
-						<label>
-							Travel buffer between stops (minutes)
-							<input
-								type="number"
-								min="0"
-								max="180"
-								placeholder="Your estimate if no route is available"
-								value={r.transferMinutes ?? ""}
-								onChange={(e) =>
-									update({
-										transferMinutes: e.target.value
-											? +e.target.value
-											: undefined,
-									})
-								}
-							/>
-						</label>
-						<label>
-							Unresolved dietary, access or travel needs
-							<textarea
-								value={r.needs || ""}
-								maxLength={160}
-								onChange={(e) => update({ needs: e.target.value || undefined })}
-							/>
-						</label>
-						<p>
-							Unresolved needs prevent locking. Clear this field after
-							confirming arrangements yourself.
-						</p>
-					</details>
+					<Area
+						origin
+						value={r.origin}
+						change={(origin) => update({ origin })}
+					/>
+					<label>
+						Home by · optional
+						<input
+							type="time"
+							value={r.homeBy ? clock(r.homeBy) : ""}
+							onChange={(e) =>
+								update({
+									homeBy: e.target.value
+										? numeric(e.target.value) || 1440
+										: undefined,
+								})
+							}
+						/>
+					</label>
 				</>
 			)}
 			<button type="submit" className="primary wide" data-testid="save">
 				<LockKeyhole />
-				{r.windows.length ? "Save privately & see plan" : "Send my regrets"}
+				{declined ? "Send my regrets" : "Save privately & see plan"}
 			</button>
 		</form>
 	);

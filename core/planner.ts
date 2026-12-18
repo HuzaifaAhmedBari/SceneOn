@@ -1,3 +1,5 @@
+import offers from '../data/offers.json' with {type:'json'}
+import type {Offer} from './money.ts'
 import { exampleOffer } from './demo.ts'
 import { checkout } from './money.ts'
 import type { Activity, Input, Plan, Reply, Share, Stop, Venue } from './types.ts'
@@ -57,8 +59,8 @@ function basket(input: Input, v: Venue) {
       cost: Math.round(supplied * 100) }
   }
   const item = v.items[input.branchId === v.id ? input.itemIndex ?? 0 : 0]
-  if (!item || !v.chargesIncluded || (!input.simulation && !fresh(v, input.now))) {
-    return { source: 'unknown' as const, item: 'Cost incomplete', cost: null }
+  if (!item) {
+    return { source: 'unknown' as const, item: 'Price not listed', cost: null }
   }
   return { source: input.simulation ? 'example' as const : 'catalogue' as const,
     item: item.name, cost: Math.round(item.rupees * 100) }
@@ -138,6 +140,17 @@ function score(input: Input, stops: Stop[], shares: Record<string, Share>) {
 }
 
 const fees = { taxBps: 0, taxBase: 'original' as const, serviceBps: 0, fixed: 0 }
+// Apply only a matching, unexpired, user-confirmed card estimate, once per dinner.
+function dinnerOffers(v: Venue, group: Leg[], date: string, now: number): Offer[] {
+ if(v.activity!=='Dinner') return []
+ return offers.flatMap(o=>{
+  if(!o.issuerBps || o.status!=='potential' || o.issuerBps!==o.merchantBps ||
+    o.issuerCapPaisa!==o.merchantCapPaisa || !o.branches.includes(v.id) || date>o.through ||
+    Date.parse(o.checkedAt)>now || Date.parse(o.through)+day<=now+18000000 ||
+    !group.some(({person:{card:c}})=>c?.willing&&c.confirmed&&c.bank===o.bank&&c.product===o.product)) return []
+  return [{id:o.id,bank:o.bank,product:o.product,branchId:v.id,channel:'dine-in',from:o.checkedAt.slice(0,10),through:o.through,weekdays:[0,1,2,3,4,5,6],hours:[0,1440],min:0,cap:o.issuerCapPaisa,saving:{bps:o.issuerBps},checked:true,fees}]
+ })
+}
 function evaluate(input: Input, date: string, base: Plan | undefined, venue: Venue,
   start: number, group: Leg[], hoursKnown: boolean): Plan {
   const prior = base?.stops ?? []
@@ -146,9 +159,9 @@ function evaluate(input: Input, date: string, base: Plan | undefined, venue: Ven
   const bill = cost === null ? null : checkout({
     date, start, end, branchId: venue.id, channel: 'dine-in', fees,
     people: group.map(({ person }) => ({
-      id: person.id, eligible: cost, excluded: 0, card: person.card
+      id: person.id, eligible: cost, excluded: 0, card: input.simulation || person.card?.confirmed ? person.card : undefined
     }))
-  }, input.simulation && !input.disableOffer ? [exampleOffer] : [])
+  }, input.simulation ? (input.disableOffer?[]:[exampleOffer]) : source==="catalogue" ? dinnerOffers(venue,group,date,input.now??Date.now()) : [])
   const ids = group.map(l => l.person.id)
   const stop: Stop = {
     venue, start, end, ids, item, source, hoursKnown,
@@ -175,18 +188,18 @@ function evaluate(input: Input, date: string, base: Plan | undefined, venue: Ven
       over: total !== null && total > person.budget * 100,
       advance: person.id === bill?.payer ? bill.total : old?.advance
     }
-    if (person.needs?.trim() || (person.homeBy !== undefined && person.homeMinutes === undefined)) constrained = true
+    if (person.needs?.trim()) constrained = true
     if (tentative) maybe = true
     if (transfers.includes(null)) unknownTransfer = true
   }
   const total = add(base ? base.total : 0, stop.total)
   const full = add(base ? base.full : 0, stop.full)
   const warnings: string[] = []
-  if (total === null) warnings.push('Cost incomplete. Confirm an all-in price before locking.')
+  if (total === null) warnings.push('No menu price for this stop. You can still agree on the outing.')
   if (stops.some(s => !s.hoursKnown)) warnings.push('Check opening hours with the venue.')
-  if (unknownTransfer) warnings.push('Travel time unknown. Confirm the connection before locking.')
+  if (unknownTransfer) warnings.push('Allow 30 minutes between stops. Check the route before leaving.')
   if (constrained) warnings.push('Private requirements still need confirmation.')
-  const lockable = warnings.length === 0
+  const lockable = !constrained
   if (maybe) warnings.push('Tentative stops need confirmation at approval.')
   const why = `${stops.map(s => s.ids.length + ' of ' + input.expected + ' for ' +
     s.venue.activity.toLowerCase()).join(', ')}.`
@@ -209,7 +222,7 @@ function* subsets(legs: Leg[], exhaustive: boolean) {
     // Keep the full group, the definite attendees, and single omissions in the beam.
     const definite = legs.filter(l => !l.person.needs && l.minutes !== null)
     if (definite.length && definite.length !== legs.length) yield definite
-    if (legs.length > 1) for (const leg of legs) yield legs.filter(l => l !== leg)
+    if (legs.length > 1 && legs.length <= 8) for (const leg of legs) yield legs.filter(l => l !== leg)
   }
 }
 
@@ -290,7 +303,7 @@ function distinct(p: Plan, best: Plan) {
 
 /** Pure search against the server's snapshot. Keep the returned allocations private. */
 export function plan(snapshot: Input): Plan[] {
-  if (!snapshot.replies.length || snapshot.replies.length > 8) return []
+  if (!snapshot.replies.length || snapshot.replies.length > 25) return []
   const input = {
     ...snapshot, now: snapshot.now ?? Date.now(),
     venues: snapshot.venues.filter(v => v.id.startsWith('example:') === !!snapshot.simulation),
