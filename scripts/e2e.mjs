@@ -320,6 +320,11 @@ try {
 		await stop.getByText("Change this stop").click();
 		const nearby = stop.getByLabel("Nearby venue");
 		await nearby.selectOption("nandos-dha-dinner");
+		const order = stop.getByLabel("Menu and price per person");
+		assert.match(
+			await order.locator("option:checked").innerText(),
+			/Chicken pita · Rs 850/,
+		);
 		await stop.getByText("Apply stop change").click();
 		await cost(quotes, "1,550");
 		await quotes
@@ -330,12 +335,22 @@ try {
 		await nearby.selectOption("kababjees-do-darya");
 		assert.match(
 			await nearby.locator("option:checked").innerText(),
-			/from Rs 985/,
+			/Est\. Rs 1,189\/person/,
 		);
-		assert.equal(
-			await stop.getByLabel("Menu and price per person").inputValue(),
-			"1",
+		assert.match(
+			await order.locator("option:checked").innerText(),
+			/Zinger burger.*Rs 1,189/,
 		);
+		await stop.getByText("Apply stop change").click();
+		await cost(quotes, "1,889");
+		await quotes.reload();
+		await cost(quotes, "1,889");
+		await quotes
+			.getByRole("button", { name: "Itinerary", exact: true })
+			.click();
+		await stop.getByText("Change this stop").click();
+		await nearby.selectOption("kababjees-do-darya");
+		await order.selectOption("1");
 		await stop.getByText("Apply stop change").click();
 		await cost(quotes, "1,685");
 	} finally {
@@ -351,7 +366,7 @@ try {
 			"homepage and bill splitting remain usable during a catalogue 503",
 			"five shares, menu estimate, receipt retention, attendance, resizing and copy",
 			"venue search, area limits, optional quote retention and date bounds",
-			"switching venues, minimum listed price and recalculated bill",
+			"30th percentile orders, tied prices, reload and manual overrides",
 			"desktop, mobile and 320px overflow",
 			"DHA demo, dinner discount, attendance, payer withdrawal, approval",
 			"sanitized summary, personal ICS UTC and reset",

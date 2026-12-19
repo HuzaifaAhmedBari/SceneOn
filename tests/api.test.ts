@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { api } from "../server/api.ts";
+import { alternativeItemIndex } from "../core/venues.ts";
 import { saturday } from "../src/types.ts";
 
 const db = new DatabaseSync(":memory:");
@@ -122,7 +123,19 @@ test("unlisted areas cannot fall back to city-wide results and branch areas work
 	assert.equal(g.plans[0].stops[0].venue.id, setup.branchId);
 });
 
-test("alternative starting prices match actual menu minima and retain menu order", async () => {
+test("nearest-rank P30 handles single orders, ties and exact rank boundaries", () => {
+	const pick = (...prices: number[]) =>
+		alternativeItemIndex(
+			prices.map((rupees, i) => ({ name: String(i), rupees })),
+		);
+	assert.equal(pick(250), 0);
+	assert.equal(pick(1000, 400, 600), 1);
+	assert.equal(pick(850, 850, 1390, 2020), 1);
+	assert.equal(pick(9, 8, 7, 6, 5, 4, 3, 2, 1, 0), 7);
+	assert.throws(() => pick(), RangeError);
+});
+
+test("alternative estimates select the 30th percentile order without changing menu order", async () => {
 	const host = browser();
 	let g = await host("create", undefined, undefined, {
 		...setup,
@@ -132,27 +145,37 @@ test("alternative starting prices match actual menu minima and retain menu order
 	g = await host("save", g.id, g.rev, answer("Host"));
 	const alternatives = g.plans[0].stops[0].alternatives;
 	for (const v of alternatives) {
-		assert.equal(
-			v.price,
-			Math.min(...v.items.map((i: { price: number }) => i.price)),
+		const prices = v.items.map((i: { price: number }) => i.price);
+		assert.ok(
+			prices.filter((p: number) => p < v.price).length < prices.length * 0.3,
 		);
+		assert.ok(
+			prices.filter((p: number) => p <= v.price).length >= prices.length * 0.3,
+		);
+		assert.equal(v.items[v.itemIndex].price, v.price);
+		assert.equal(v.items[v.itemIndex].name, v.item);
 	}
 	const venue = alternatives.find(
 		(v: { id: string }) => v.id === setup.branchId,
 	);
 	assert.ok(venue);
 	assert.equal(venue.items[0].price, 118900);
-	const itemIndex = venue.items.findIndex(
-		(i: { price: number }) => i.price === venue.price,
-	);
-	assert.ok(itemIndex > 0);
+	assert.equal(venue.items[1].price, 98500);
+	assert.equal(venue.itemIndex, 0);
+	assert.equal(venue.price, 118900);
 	g = await host("stop", g.id, g.rev, {
 		activity: "Dinner",
 		venueId: venue.id,
-		itemIndex,
 	});
 	assert.equal(g.plans[0].total, venue.price);
+	assert.equal(g.plans[0].stops[0].item, venue.item);
 	assert.equal(g.approved, true);
+	g = await host("stop", g.id, g.rev, {
+		activity: "Dinner",
+		venueId: venue.id,
+		itemIndex: 1,
+	});
+	assert.equal(g.plans[0].total, 98500);
 });
 
 test("default approval and removing and rejoining a plan", async () => {

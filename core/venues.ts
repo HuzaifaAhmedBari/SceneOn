@@ -1,5 +1,15 @@
 import type { Venue } from "./types.ts";
 
+// Nearest-rank P30 picks a real order. Stable sorting keeps ties in menu order.
+export function alternativeItemIndex(items: Venue["items"]) {
+	if (!items.length)
+		throw new RangeError("An alternative needs a priced order.");
+	const ranked = items
+		.map((_, i) => i)
+		.sort((a, b) => items[a].rupees - items[b].rupees);
+	return ranked[Math.ceil((3 * ranked.length) / 10) - 1];
+}
+
 function words(text: string) {
 	return (
 		text

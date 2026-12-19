@@ -42,6 +42,7 @@ export type SafePlan = Pick<
 			id: string;
 			name: string;
 			area: string;
+			itemIndex: number;
 			item: string;
 			price: number;
 			items: { name: string; price: number }[];

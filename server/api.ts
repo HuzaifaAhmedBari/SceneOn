@@ -2,7 +2,7 @@ import { potential } from "./potential.ts";
 import { z } from "zod";
 import { plan } from "../core/planner.ts";
 import { driveMinutes } from "../core/travel.ts";
-import { inArea } from "../core/venues.ts";
+import { alternativeItemIndex, inArea } from "../core/venues.ts";
 import { outingDemo } from "../core/outingDemo.ts";
 import type { Activity, Plan, Reply, Venue } from "../core/types.ts";
 import {
@@ -255,15 +255,15 @@ function safe(p: Plan, id: string, approved: string[]): SafePlan {
 						v.items.length,
 				)
 				.map((v) => {
-					const cheapest = v.items.reduce((a, b) =>
-						a.rupees <= b.rupees ? a : b,
-					);
+					const itemIndex = alternativeItemIndex(v.items);
+					const order = v.items[itemIndex];
 					return {
 						id: v.id,
 						name: v.name,
 						area: v.area,
-						item: cheapest.name,
-						price: Math.round(cheapest.rupees * 100),
+						itemIndex,
+						item: order.name,
+						price: Math.round(order.rupees * 100),
 						items: v.items.map((i) => ({
 							name: i.name,
 							price: Math.round(i.rupees * 100),
@@ -597,10 +597,9 @@ export async function api(req: Request, db: Binding, revision: string) {
 						v.items.length,
 				);
 				check(venue, "Choose a listed venue for this activity.");
-				check(
-					venue.items[selection.itemIndex ?? 0],
-					"Choose a listed menu item.",
-				);
+				const itemIndex =
+					selection.itemIndex ?? alternativeItemIndex(venue.items);
+				check(venue.items[itemIndex], "Choose a listed menu item.");
 				const choices = Object.fromEntries(
 					current.stops.map((s) => [s.venue.activity, s.venue.id]),
 				) as Partial<Record<Activity, string>>;
@@ -611,7 +610,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 				)
 					choiceItems[g.setup.anchor] = g.setup.itemIndex;
 				choices[selection.activity] = venue.id;
-				choiceItems[selection.activity] = selection.itemIndex ?? 0;
+				choiceItems[selection.activity] = itemIndex;
 				g.choices = choices;
 				g.choiceItems = choiceItems;
 				g.choiceDate = current.date;
@@ -620,7 +619,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 						...g.setup,
 						branchId: venue.id,
 						area: inArea(venue, g.setup.area) ? g.setup.area : venue.area,
-						itemIndex: selection.itemIndex ?? 0,
+						itemIndex,
 						quoteRupees: undefined,
 						quoteHours: undefined,
 					};

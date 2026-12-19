@@ -266,12 +266,11 @@ function ChangeStop({
 						const option = options.find((v) => v.id === id);
 						select(id);
 						setItem(
-							Math.max(
-								0,
-								option
-									? option.items.findIndex((i) => i.price === option.price)
-									: current.items.findIndex((i) => i.name === stop.item),
-							),
+							option?.itemIndex ??
+								Math.max(
+									0,
+									current.items.findIndex((i) => i.name === stop.item),
+								),
 						);
 					}}
 				>
@@ -279,8 +278,8 @@ function ChangeStop({
 					<option value={current.id}>{current.name}</option>
 					{options.map((v) => (
 						<option key={v.id} value={v.id}>
-							{v.name} · {v.area} · from {money(v.price)} · ~{v.near ?? "?"} min
-							from current
+							{v.name} · {v.area} · Est. {money(v.price)}/person · ~
+							{v.near ?? "?"} min from current
 						</option>
 					))}
 				</select>
