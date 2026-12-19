@@ -209,7 +209,16 @@ function MapView({ p }: { p: SafePlan }) {
 			);
 	}
 	return (
-		<div className="map">
+		<div className="map stack">
+			<a
+				className="button primary wide"
+				href={directions.href}
+				target="_blank"
+				rel="noreferrer"
+			>
+				<MapPinned /> Open {locations.length > 1 ? "full route" : v.name} in
+				Google Maps
+			</a>
 			<div className="chips">
 				{p.stops.map((s, i) => (
 					<button
@@ -222,10 +231,6 @@ function MapView({ p }: { p: SafePlan }) {
 					</button>
 				))}
 			</div>
-			<a href={directions.href} target="_blank" rel="noreferrer">
-				<MapPinned /> Open {locations.length > 1 ? "full route" : v.name} in
-				Google Maps
-			</a>
 			<p>{v.address} · Check traffic before leaving</p>
 		</div>
 	);
@@ -1033,7 +1038,7 @@ export function PlanView({
 			</div>
 			<div hidden={tab !== "Share"}>
 				<section className="panel stack">
-					<h2>{locked ? "Ready to go" : "Share the proposal"}</h2>
+					<h2>{locked ? "Plan agreed" : "Share the proposal"}</h2>
 					<div className="chips share-actions">
 						<button
 							type="button"

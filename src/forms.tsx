@@ -675,7 +675,7 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 						{(["start", "end"] as const).map((k) => (
 							<label key={k}>
 								{r.windows.length > 1 ? dateText(w.date) + " · " : ""}
-								{k === "start" ? "Arrive from" : "Leave by"}
+								{k === "start" ? "Available from" : "Leave by"}
 								<input
 									required
 									type="time"
