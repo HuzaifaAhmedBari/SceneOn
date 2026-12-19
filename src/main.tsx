@@ -337,7 +337,8 @@ function App() {
 						(Math.abs(cost - old) / 100).toLocaleString("en-US"),
 				);
 			if (action === "rotate") notify("Old invite revoked");
-			if (action === "decline") notify("You’ve been removed from the plan");
+			if (action === "decline")
+				notify("You’re sitting this one out. You can rejoin later.");
 			if (action === "rejoin") notify("You’ve rejoined the plan");
 			if (action === "approve")
 				notify(

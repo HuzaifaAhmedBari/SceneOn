@@ -58,17 +58,17 @@ function DeclineDialog({
 			<div className="dialog-icon">
 				<CircleMinus />
 			</div>
-			<h2 id="decline-title">Remove yourself from this plan?</h2>
+			<h2 id="decline-title">Sit this one out?</h2>
 			<p id="decline-description">
-				Your costs will be removed and the group bill recalculated. You can
-				still view the plan and rejoin later.
+				We’ll recalculate the group bill without you. You can still view the
+				plan and rejoin later.
 			</p>
 			<div className="dialog-actions">
 				<button type="button" onClick={() => finish(false)}>
 					Keep me in
 				</button>
 				<button type="button" className="opt-out" onClick={() => finish(true)}>
-					Yes, remove me
+					Count me out
 				</button>
 			</div>
 		</dialog>
@@ -445,7 +445,7 @@ export function PlanView({
 	if (g.declined && !p)
 		return (
 			<section className="panel stack">
-				<h1>You’ve not approved this plan</h1>
+				<h1>You’re sitting this one out</h1>
 				<p>Your attendance and budget are excluded from the current plan.</p>
 				<button type="button" className="primary" onClick={() => act("rejoin")}>
 					Rejoin plan
@@ -632,7 +632,7 @@ export function PlanView({
 								data-testid="decline"
 								onClick={() => setDeclineOpen(true)}
 							>
-								<CircleMinus /> Not approve · remove me
+								<CircleMinus /> Count me out of this plan
 							</button>
 						)
 					)}

@@ -37,13 +37,19 @@ try {
 
 	await page.getByTestId("demo").click();
 	await page.getByTestId("save").click();
-	await page.getByTestId("decline").click();
-	const dialog = page.getByRole("dialog", {
-		name: "Remove yourself from this plan?",
+	const optOut = page.getByRole("button", {
+		name: "Count me out of this plan",
+		exact: true,
 	});
+	await optOut.click();
+	const dialog = page.getByRole("dialog", {
+		name: "Sit this one out?",
+	});
+	await dialog.getByText(/view the plan and rejoin later/).waitFor();
 	await dialog.getByRole("button", { name: "Keep me in" }).click();
-	await page.getByTestId("decline").click();
-	await dialog.getByRole("button", { name: "Yes, remove me" }).click();
+	assert.equal(await page.getByTestId("total").innerText(), "Rs 1,491.20");
+	await optOut.click();
+	await dialog.getByRole("button", { name: "Count me out" }).click();
 	await page
 		.getByText("Your costs are excluded. You can still view this plan.")
 		.waitFor();
@@ -51,6 +57,8 @@ try {
 	await page.getByRole("heading", { name: "Itinerary", exact: true }).waitFor();
 	await page.getByRole("button", { name: "Bill", exact: true }).click();
 	await page.getByRole("button", { name: "Rejoin plan" }).click();
+	await optOut.waitFor();
+	assert.equal(await page.getByTestId("total").innerText(), "Rs 1,491.20");
 	await page.getByRole("button", { name: "Edit my reply" }).click();
 	await back().click();
 	await page.getByRole("button", { name: "Edit my reply" }).waitFor();
