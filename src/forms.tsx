@@ -1,5 +1,5 @@
 import offers from "../data/offers.json";
-import { People, Area, DateField } from "./controls.tsx";
+import { People, Area, DateField, areas } from "./controls.tsx";
 import { useState } from "react";
 import {
 	CalendarDays,
@@ -10,6 +10,7 @@ import {
 	MapPin,
 } from "lucide-react";
 import type { Activity, Reply, Venue } from "../core/types.ts";
+import { inArea } from "../core/venues.ts";
 import { MenuLines, BankListings } from "./prices.tsx";
 import {
 	activities,
@@ -28,6 +29,21 @@ type Act = (action: string, value?: unknown) => Promise<void>;
 export function parse(text: string, base: Setup) {
 	const s = { ...base };
 	const t = text.toLowerCase();
+	const phrase = (value: string) =>
+		" " +
+		value
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, " ")
+			.trim() +
+		" ";
+	const description = phrase(t);
+	const places = areas.filter((a) => description.includes(phrase(a)));
+	const distinct = places.filter(
+		(a) => !places.some((b) => a !== b && phrase(b).includes(phrase(a))),
+	);
+	if (description.includes(" all karachi ") || distinct.length > 1)
+		s.area = undefined;
+	else if (distinct.length === 1) s.area = distinct[0];
 	const names = [
 		"zero",
 		"one",
@@ -39,9 +55,11 @@ export function parse(text: string, base: Setup) {
 		"seven",
 		"eight",
 	];
-	const n = t.match(
-		/\b(2[0-5]|1[0-9]|[1-9]|one|two|three|four|five|six|seven|eight)\b(?!\s*(?:[ap]m|:))/,
-	);
+	const n = t
+		.replace(/\b(?:askari\s+4|scheme\s+(?:1|33))\b/g, "")
+		.match(
+			/\b(2[0-5]|1[0-9]|[1-9]|one|two|three|four|five|six|seven|eight)\b(?!\s*(?:[ap]m|:))/,
+		);
 	if (n) s.expected = Number(n[1]) || names.indexOf(n[1]);
 	const weekday = [
 		"sunday",
@@ -62,12 +80,6 @@ export function parse(text: string, base: Setup) {
 		s.anchor = found[0];
 		s.optional = found.slice(1, 3);
 	}
-	s.area =
-		t.includes("dha") && !t.includes("clifton")
-			? "DHA"
-			: t.includes("clifton") && !t.includes("dha")
-				? "Clifton"
-				: undefined;
 	const time = t.match(/\b(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)\b/);
 	if (time)
 		s.start =
@@ -77,7 +89,6 @@ export function parse(text: string, base: Setup) {
 		...s,
 		branchId: undefined,
 		itemIndex: undefined,
-		additionalQuotes: undefined,
 		quoteRupees: undefined,
 		quoteHours: undefined,
 	};
@@ -110,6 +121,17 @@ export function SetupForm({
 		[parsed, show] = useState(false);
 	const update = (patch: Partial<Setup>) => set({ ...s, ...patch });
 	const branch = venues.find((v) => v.id === s.branchId);
+	const branches = venues.filter(
+		(v) => v.activity === s.anchor && inArea(v, s.area),
+	);
+	const unavailable = !!s.area && venues.length > 0 && !branches.length;
+	const lastDate = s.dates[0]
+		? new Date(
+				Math.min(Date.parse(day(60)), Date.parse(s.dates[0]) + 6 * 86400000),
+			)
+				.toISOString()
+				.slice(0, 10)
+		: day(60);
 	const quoteFor = (activity: Activity) =>
 		s.additionalQuotes?.find(
 			(q) => venues.find((v) => v.id === q.branchId)?.activity === activity,
@@ -139,7 +161,9 @@ export function SetupForm({
 			className="panel stack"
 			onSubmit={(e) => {
 				e.preventDefault();
-				act(existing ? "setup" : "create", s);
+				if (unavailable) return;
+				const additionalQuotes = s.optional.flatMap((a) => quoteFor(a) ?? []);
+				act(existing ? "setup" : "create", { ...s, additionalQuotes });
 			}}
 		>
 			<div>
@@ -198,19 +222,13 @@ export function SetupForm({
 							title="Last date"
 							required
 							min={s.dates[0]}
-							max={
-								s.dates[0]
-									? new Date(Date.parse(s.dates[0]) + 518400000)
-											.toISOString()
-											.slice(0, 10)
-									: day(60)
-							}
+							max={lastDate}
 							value={s.dates.at(-1)}
 							onChange={(e) => {
 								const n =
 									(Date.parse(e.target.value) - Date.parse(s.dates[0])) /
 									86400000;
-								if (n >= 0 && n <= 6)
+								if (n >= 0 && n <= 6 && e.target.value <= lastDate)
 									update({
 										dates: Array.from({ length: n + 1 }, (_, i) =>
 											new Date(Date.parse(s.dates[0]) + i * 86400000)
@@ -254,7 +272,6 @@ export function SetupForm({
 										onClick={() =>
 											update({
 												optional: opposite(a),
-												additionalQuotes: undefined,
 											})
 										}
 									>
@@ -278,17 +295,12 @@ export function SetupForm({
 				</label>
 				<Area value={s.area} change={(area) => update({ area, ...clear })} />
 			</div>
-			{s.area &&
-				!venues.some(
-					(v) =>
-						v.activity === s.anchor &&
-						v.area.toLowerCase().includes(s.area!.toLowerCase()),
-				) && (
-					<p>
-						We don’t have a {s.anchor.toLowerCase()} listing here yet. We’ll
-						look across Karachi.
-					</p>
-				)}
+			{unavailable && (
+				<p role="alert">
+					We don’t have a {s.anchor.toLowerCase()} listing here yet. Choose
+					another area or All Karachi.
+				</p>
+			)}
 			<details open={!!branch || !!existing}>
 				<summary>Choose a branch or add a quote</summary>
 				<label>
@@ -300,23 +312,11 @@ export function SetupForm({
 						}
 					>
 						<option value="">Find the best match</option>
-						{venues
-							.filter(
-								(v) =>
-									v.activity === s.anchor &&
-									(!s.area ||
-										!venues.some(
-											(b) =>
-												b.activity === s.anchor &&
-												b.area.toLowerCase().includes(s.area!.toLowerCase()),
-										) ||
-										v.area.toLowerCase().includes(s.area.toLowerCase())),
-							)
-							.map((v) => (
-								<option key={v.id} value={v.id}>
-									{v.name} · {v.area}
-								</option>
-							))}
+						{branches.map((v) => (
+							<option key={v.id} value={v.id}>
+								{v.name} · {v.area}
+							</option>
+						))}
 					</select>
 				</label>
 				{branch && (
@@ -485,6 +485,7 @@ export function SetupForm({
 				type="submit"
 				className="primary wide"
 				data-testid="create-submit"
+				disabled={unavailable}
 			>
 				<CalendarDays />
 				{existing ? "Update plan" : "Create invite"}

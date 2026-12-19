@@ -1,4 +1,4 @@
-import { driveMinutes } from './travel.ts'
+import { approachMinutes, driveMinutes } from './travel.ts'
 import offers from '../data/offers.json' with {type:'json'}
 import type {Offer} from './money.ts'
 import { exampleOffer } from './demo.ts'
@@ -77,9 +77,9 @@ function legs(input: Input, venue: Venue, previous: Stop[]): Leg[] {
     const last = previous.findLast(s => s.ids.includes(person.id))
     const route = last ? transfer(input, last.venue.id, venue.id) : null
     const minutes = last ? route === null ? person.transferMinutes ?? null : Math.max(route, person.transferMinutes ?? 0) :
-      person.origin ? transfer(input, person.origin, venue.id) ?? 0 : 0
+      person.origin ? transfer(input, person.origin, venue.id) ?? approachMinutes(person.origin, venue) : 0
     // Reserve 30 minutes for an unverified connection. Never use it as a route estimate.
-    out.push({ person, minutes, approach: !last && minutes ? minutes : 0,
+    out.push({ person, minutes, approach: last ? 0 : (minutes ?? 30),
       ready: last ? last.end + (minutes ?? 30) : 0 })
   }
   return out
@@ -202,7 +202,7 @@ function evaluate(input: Input, date: string, base: Plan | undefined, venue: Ven
   const warnings: string[] = []
   if (total === null) warnings.push('No menu price for this stop. You can still agree on the outing.')
   if (stops.some(s => !s.hoursKnown)) warnings.push('Check opening hours with the venue.')
-  if (unknownTransfer) warnings.push('Allow 30 minutes between stops. Check the route before leaving.')
+  if (unknownTransfer) warnings.push('Allow 30 minutes for unverified travel. Check the route before leaving.')
   if (constrained) warnings.push('Private requirements still need confirmation.')
   const lockable = !constrained
   if (maybe) warnings.push('Tentative stops need confirmation at approval.')

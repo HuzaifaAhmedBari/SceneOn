@@ -2,6 +2,7 @@ import { potential } from "./potential.ts";
 import { z } from "zod";
 import { plan } from "../core/planner.ts";
 import { driveMinutes } from "../core/travel.ts";
+import { inArea } from "../core/venues.ts";
 import { outingDemo } from "../core/outingDemo.ts";
 import type { Activity, Plan, Reply, Venue } from "../core/types.ts";
 import {
@@ -146,6 +147,13 @@ function setup(value: unknown): Setup {
 	const v = venues.find((v) => v.id === s.branchId && v.activity === s.anchor);
 	check(!s.branchId || v, "Pick a branch for this activity.");
 	check(
+		!s.area ||
+			(v
+				? inArea(v, s.area)
+				: venues.some((b) => b.activity === s.anchor && inArea(b, s.area))),
+		"No matching venue here. Choose another area or All Karachi.",
+	);
+	check(
 		s.itemIndex === undefined || !!v?.items[s.itemIndex],
 		"Pick a current menu item for this branch.",
 	);
@@ -186,16 +194,7 @@ function calculate(g: Group) {
 						return true;
 					if (v.id === "cheese-oclock") return false;
 					// Area constrains the main stop. Search nearby districts for subsequent stops.
-					if (v.activity !== g.setup.anchor || !g.setup.area) return true;
-					const area = g.setup.area.toLowerCase();
-					return (
-						v.area.toLowerCase().includes(area) ||
-						!venues.some(
-							(x) =>
-								x.activity === g.setup.anchor &&
-								x.area.toLowerCase().includes(area),
-						)
-					);
+					return v.activity !== g.setup.anchor || inArea(v, g.setup.area);
 				}),
 			};
 	return plan({
@@ -255,23 +254,28 @@ function safe(p: Plan, id: string, approved: string[]): SafePlan {
 						v.id !== s.venue.id &&
 						v.items.length,
 				)
-				.map((v) => ({
-					id: v.id,
-					name: v.name,
-					area: v.area,
-					item: v.items[0].name,
-					price: Math.round(v.items[0].rupees * 100),
-					items: v.items.map((i) => ({
-						name: i.name,
-						price: Math.round(i.rupees * 100),
-					})),
-					near: driveMinutes(s.venue, v),
-					from: index ? driveMinutes(p.stops[index - 1].venue, v) : 0,
-					to:
-						index + 1 < p.stops.length
-							? driveMinutes(v, p.stops[index + 1].venue)
-							: 0,
-				}))
+				.map((v) => {
+					const cheapest = v.items.reduce((a, b) =>
+						a.rupees <= b.rupees ? a : b,
+					);
+					return {
+						id: v.id,
+						name: v.name,
+						area: v.area,
+						item: cheapest.name,
+						price: Math.round(cheapest.rupees * 100),
+						items: v.items.map((i) => ({
+							name: i.name,
+							price: Math.round(i.rupees * 100),
+						})),
+						near: driveMinutes(s.venue, v),
+						from: index ? driveMinutes(p.stops[index - 1].venue, v) : 0,
+						to:
+							index + 1 < p.stops.length
+								? driveMinutes(v, p.stops[index + 1].venue)
+								: 0,
+					};
+				})
 				.filter((v) => v.from !== null && v.to !== null)
 				.sort(
 					(a, b) =>
@@ -533,7 +537,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 				}
 				delete g.members[session];
 				g.replies = g.replies.filter((r) => r.id !== id);
-			g.declined = (g.declined || []).filter((x) => x !== id);
+				g.declined = (g.declined || []).filter((x) => x !== id);
 				g.locked = undefined;
 			} else if (action === "save") {
 				const nickname = (value as { name?: unknown })?.name;
@@ -615,6 +619,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 					g.setup = {
 						...g.setup,
 						branchId: venue.id,
+						area: inArea(venue, g.setup.area) ? g.setup.area : venue.area,
 						itemIndex: selection.itemIndex ?? 0,
 						quoteRupees: undefined,
 						quoteHours: undefined,

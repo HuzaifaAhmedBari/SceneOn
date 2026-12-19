@@ -262,8 +262,17 @@ function ChangeStop({
 				<select
 					value={selected}
 					onChange={(e) => {
-						select(e.target.value);
-						setItem(0);
+						const id = e.target.value;
+						const option = options.find((v) => v.id === id);
+						select(id);
+						setItem(
+							Math.max(
+								0,
+								option
+									? option.items.findIndex((i) => i.price === option.price)
+									: current.items.findIndex((i) => i.name === stop.item),
+							),
+						);
 					}}
 				>
 					<option value="">Choose an alternative</option>

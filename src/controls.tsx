@@ -63,7 +63,7 @@ export function People({
 		</div>
 	);
 }
-const areas =
+export const areas =
 	"Abdullah Haroon Road|Abul Hassan Isphahani Road|Aga Khan|Airport|Akhtar Colony|Askari 4|Azizabad|Bahria Town|Bahadurabad|Baldia Town|Banaras|Bin Qasim|Boat Basin|Buffer Zone|Burns Road|Cantonment|City Centre|Clifton|DHA|Defence View|Dhoraji|Do Darya|Faisal Cantonment|Federal B Area|Gadap Town|Garden East|Garden West|Gizri|Gulberg|Gulistan-e-Johar|Gulshan-e-Hadeed|Gulshan-e-Iqbal|Gulshan-e-Maymar|Hawksbay|Hyderi|I.I. Chundrigar Road|Jamshed Quarters|Jauhar Chowrangi|KDA Scheme 1|Karsaz|Keamari|Kharadar|Khokhrapar|Korangi|Landhi|Liaquatabad|Lyari|MACHS|Malir|Malir Cantt|Manora|Memon Goth|Metroville|Model Colony|Mohammad Ali Society|Nazimabad|New Karachi|New Town|North Karachi|North Nazimabad|Nursery|Orangi Town|PECHS|PIB Colony|Port Grand|Port Qasim|Qayyumabad|Railway Quarter|Rashid Minhas|Saddar|Safoora|Scheme 33|Shah Faisal Colony|Shah Latif Town|Sharfabad|Shahrah-e-Faisal|Shaheed-e-Millat|Sher Shah|SITE|SMCHS|Soldier Bazaar|Steel Town|Super Highway|Surjani Town|Tariq Road|Teen Hatti|Tipu Sultan|Tower|University Road|Water Pump".split(
 		"|",
 	);

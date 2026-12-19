@@ -259,7 +259,6 @@ export function Split({
 		set(
 			rows.map((r) => ({
 				...r,
-				paid: "",
 				seats:
 					r.seats.length === n && r.branch !== "console"
 						? seats(size)
@@ -452,7 +451,6 @@ export function Split({
 														seats: r.seats.includes(j)
 															? r.seats.filter((k) => k !== j)
 															: [...r.seats, j],
-														paid: "",
 													})
 												}
 											>

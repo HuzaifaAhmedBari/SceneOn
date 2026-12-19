@@ -76,6 +76,85 @@ const answer = (name: string, budget = 2367) => ({
 });
 const approve = { over: false, payer: false, tentative: false };
 
+test("first trip uses the private starting area and respects arrival limits", async () => {
+	const host = browser();
+	let g = await host("create", undefined, undefined, { ...setup, expected: 1 });
+	const reply = {
+		...answer("Host"),
+		windows: [{ date, start: 1140, end: 1300 }],
+	};
+	g = await host("save", g.id, g.rev, reply);
+	assert.equal(g.plans[0].stops[0].start, 1140);
+	g = await host("save", g.id, g.rev, { ...reply, origin: "Do Darya" });
+	assert.equal(g.plans[0].mine.transfers[0], 10);
+	assert.equal(g.plans[0].stops[0].start, 1150);
+	g = await host("save", g.id, g.rev, { ...reply, origin: "Bahria Town" });
+	assert.equal(g.plans.length, 0);
+});
+
+test("unlisted areas cannot fall back to city-wide results and branch areas work", async () => {
+	const host = browser();
+	const noBranch = {
+		...setup,
+		branchId: undefined,
+		quoteRupees: undefined,
+		quoteHours: undefined,
+	};
+	await host(
+		"create",
+		undefined,
+		undefined,
+		{ ...noBranch, area: "Hawksbay" },
+		400,
+	);
+	await host(
+		"create",
+		undefined,
+		undefined,
+		{ ...setup, area: "Clifton" },
+		400,
+	);
+	let g = await host("create", undefined, undefined, {
+		...noBranch,
+		area: "Do Darya",
+	});
+	g = await host("save", g.id, g.rev, answer("Host"));
+	assert.equal(g.plans[0].stops[0].venue.id, setup.branchId);
+});
+
+test("alternative starting prices match actual menu minima and retain menu order", async () => {
+	const host = browser();
+	let g = await host("create", undefined, undefined, {
+		...setup,
+		expected: 1,
+		branchId: "nandos-dha-dinner",
+	});
+	g = await host("save", g.id, g.rev, answer("Host"));
+	const alternatives = g.plans[0].stops[0].alternatives;
+	for (const v of alternatives) {
+		assert.equal(
+			v.price,
+			Math.min(...v.items.map((i: { price: number }) => i.price)),
+		);
+	}
+	const venue = alternatives.find(
+		(v: { id: string }) => v.id === setup.branchId,
+	);
+	assert.ok(venue);
+	assert.equal(venue.items[0].price, 118900);
+	const itemIndex = venue.items.findIndex(
+		(i: { price: number }) => i.price === venue.price,
+	);
+	assert.ok(itemIndex > 0);
+	g = await host("stop", g.id, g.rev, {
+		activity: "Dinner",
+		venueId: venue.id,
+		itemIndex,
+	});
+	assert.equal(g.plans[0].total, venue.price);
+	assert.equal(g.approved, true);
+});
+
 test("default approval and removing and rejoining a plan", async () => {
 	const host = browser(),
 		guest = browser();

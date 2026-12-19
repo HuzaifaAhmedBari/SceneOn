@@ -112,11 +112,21 @@ try {
 	await receipt.getByText("Copy split").click();
 	assert.match(await clip(split), /Bill total · Rs 9,050/);
 	await seat5.click();
-	assert.equal(await bills.last().inputValue(), "");
+	assert.equal(await bills.last().inputValue(), "1800");
+	assert.deepEqual(
+		await receipt.locator(".share-row strong").allTextContents(),
+		["Rs 1,450", "Rs 1,450", "Rs 2,350", "Rs 2,350", "Rs 1,450"],
+	);
+	await split.getByLabel("Number of people").fill("4");
+	assert.equal(await bills.first().inputValue(), "7250");
+	assert.equal(await bills.last().inputValue(), "1800");
+	assert.match(await receipt.innerText(), /9,050/);
 	await split.setViewportSize({ width: 320, height: 690 });
 	await snap(split, "split-small");
 	await split.goto(url + "/venues");
-	await split.getByRole("searchbox").fill("Do Darya");
+	await split.getByRole("searchbox").fill("Kababjees Do Darya");
+	await split.getByText("1 matching place", { exact: true }).waitFor();
+	await split.getByRole("searchbox").fill("Darya,  Kababjees · DO");
 	const place = split
 		.locator(".place-card")
 		.filter({ hasText: "Kababjees" })
@@ -201,6 +211,43 @@ try {
 		await inactive.evaluate((el) => getComputedStyle(el).backgroundColor),
 	);
 	await snap(host, "create");
+	const first = host.getByLabel("First date");
+	const last = host.getByLabel("Last date");
+	const original = await first.inputValue();
+	const limit = await first.getAttribute("max");
+	await first.fill(limit);
+	assert.equal(await last.getAttribute("max"), limit);
+	await first.fill(original);
+	const area = host.getByRole("combobox", { name: "Area", exact: true });
+	await area.fill("Hawksbay");
+	await area.press("Enter");
+	await host.getByRole("alert").filter({ hasText: "another area" }).waitFor();
+	assert.ok(await host.getByTestId("create-submit").isDisabled());
+	await host.getByText("Describe your plan instead").click();
+	await host
+		.getByLabel("Describe your plan")
+		.fill("Five friends, dinner and gaming in North Nazimabad");
+	await host.getByText("Fill in what matches").click();
+	assert.equal(await area.inputValue(), "North Nazimabad");
+	assert.ok(await host.getByTestId("create-submit").isEnabled());
+	await area.click();
+	await host.getByRole("option", { name: "All Karachi" }).click();
+	await host.getByText("Optional · gaming quote").click();
+	const venue = host.getByLabel("Confirmed venue");
+	await venue.selectOption("zaib-gaming");
+	const amount = host.getByLabel("All-in quote per person");
+	await amount.fill("625.50");
+	const dessert = host.getByRole("button", { name: "Dessert", exact: true });
+	await dessert.click();
+	assert.equal(await amount.inputValue(), "625.50");
+	await dessert.click();
+	assert.equal(await amount.inputValue(), "625.50");
+	const gamingChip = host.getByRole("button", { name: "Gaming", exact: true });
+	await gamingChip.click();
+	await gamingChip.click();
+	await host.getByText("Optional · gaming quote").click();
+	assert.equal(await amount.inputValue(), "625.5");
+	await gamingChip.click();
 	await click(host, "create-submit");
 	await click(host, "copy-invite");
 	const message = (await clip(host)).replaceAll("\r\n", "\n");
@@ -266,6 +313,31 @@ try {
 		await cost(quotes, "1,900.19");
 		await quotes.reload();
 		await cost(quotes, "1,900.19");
+		await quotes
+			.getByRole("button", { name: "Itinerary", exact: true })
+			.click();
+		const stop = quotes.locator("article.stop").first();
+		await stop.getByText("Change this stop").click();
+		const nearby = stop.getByLabel("Nearby venue");
+		await nearby.selectOption("nandos-dha-dinner");
+		await stop.getByText("Apply stop change").click();
+		await cost(quotes, "1,550");
+		await quotes
+			.getByRole("button", { name: "Itinerary", exact: true })
+			.click();
+		await stop.locator(".stop-head").filter({ hasText: "Nando" }).waitFor();
+		await stop.getByText("Change this stop").click();
+		await nearby.selectOption("kababjees-do-darya");
+		assert.match(
+			await nearby.locator("option:checked").innerText(),
+			/from Rs 985/,
+		);
+		assert.equal(
+			await stop.getByLabel("Menu and price per person").inputValue(),
+			"1",
+		);
+		await stop.getByText("Apply stop change").click();
+		await cost(quotes, "1,685");
 	} finally {
 		await clean(quotes);
 	}
@@ -277,7 +349,9 @@ try {
 		url,
 		checks: [
 			"homepage and bill splitting remain usable during a catalogue 503",
-			"five shares, menu estimate, attendance, receipt overrides, copy and invalidation",
+			"five shares, menu estimate, receipt retention, attendance, resizing and copy",
+			"venue search, area limits, optional quote retention and date bounds",
+			"switching venues, minimum listed price and recalculated bill",
 			"desktop, mobile and 320px overflow",
 			"DHA demo, dinner discount, attendance, payer withdrawal, approval",
 			"sanitized summary, personal ICS UTC and reset",

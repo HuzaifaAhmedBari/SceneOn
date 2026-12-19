@@ -24,6 +24,7 @@ import "@fontsource-variable/bricolage-grotesque/index.css";
 import "./style.css";
 import "./prices.css";
 import type { Venue } from "../core/types.ts";
+import { venueMatcher } from "../core/venues.ts";
 import { type State, activities, dateText } from "./types.ts";
 import { PlanView, VenueInfo, wa } from "./plan.tsx";
 import { SetupForm, ResponseForm } from "./forms.tsx";
@@ -228,19 +229,9 @@ function App() {
 	const [search, find] = useState("");
 	const [orders, setOrders] = useState<Record<string, number>>({});
 	const order = initial ? orders[initial.id] : undefined;
+	const matchesSearch = venueMatcher(search);
 	const matches = venues.filter(
-		(v) =>
-			(filter === "All" || v.activity === filter) &&
-			[
-				v.name,
-				v.area,
-				v.address,
-				...v.items.map((x) => x.name),
-				...(v.rates ?? []).map((x) => x.name),
-			]
-				.join(" ")
-				.toLowerCase()
-				.includes(search.toLowerCase().trim()),
+		(v) => (filter === "All" || v.activity === filter) && matchesSearch(v),
 	);
 	const notify = useCallback((text: string) => {
 		say(text);
