@@ -6,7 +6,10 @@ const browser = await chromium.launch({
 });
 const base = process.env.BASE_URL || "http://localhost:4173";
 const errors = [];
-const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page = await browser.newPage({
+	viewport: { width: 390, height: 844 },
+	timezoneId: "UTC",
+});
 page.on("pageerror", (error) => errors.push(error.message));
 const back = () => page.getByRole("button", { name: "Back", exact: true });
 const home = () => page.getByTestId("create").waitFor();
@@ -92,6 +95,7 @@ try {
 	await home();
 	await page.getByTestId("create").click();
 	await page.getByLabel("Number of people").fill("1");
+	const outing = await page.getByLabel("First date").inputValue();
 	await page.getByTestId("create-submit").click();
 	await page.getByTestId("name").fill("Solo");
 	await page.getByTestId("save").click();
@@ -110,6 +114,35 @@ try {
 	await saved.waitFor();
 	assert.match(await saved.innerText(), /Proposed/);
 	assert.equal(await saved.locator("strong").textContent(), "Dinner");
+
+	// An open home page should roll over at Karachi midnight, even on a device abroad.
+	const tomorrow = new Date(Date.parse(outing) + 86400000)
+		.toISOString()
+		.slice(0, 10);
+	await page.getByTestId("create").click();
+	await page.getByLabel("First date").fill(outing);
+	await page.getByLabel("Last date").fill(tomorrow);
+	await page.getByTestId("create-submit").click();
+	await page.getByTestId("copy-invite").waitFor();
+	const ids = () => page.evaluate(() => localStorage.getItem("sceneon-plans"));
+	const originalIds = await ids();
+	await page.clock.install({ time: new Date(outing + "T23:59:00+05:00") });
+	await page.goto(base + "/");
+	await saved.waitFor();
+	const pending = page
+		.locator(".plan-list button")
+		.filter({ hasText: "Collecting replies" });
+	await pending.waitFor();
+	assert.match(await pending.innerText(), / \/ /);
+	await page.clock.fastForward(61000);
+	await saved.waitFor({ state: "hidden" });
+	assert.doesNotMatch(await pending.innerText(), / \/ /);
+	await page.reload();
+	await pending.waitFor();
+	assert.equal(await saved.count(), 0);
+	await page.clock.fastForward(86400000);
+	await page.locator(".my-plans").waitFor({ state: "hidden" });
+	assert.equal(await ids(), originalIds);
 	assert.deepEqual(errors, []);
 	console.log(
 		"Navigation passed: demo, nested venues, browser Back, editing and saved plans",

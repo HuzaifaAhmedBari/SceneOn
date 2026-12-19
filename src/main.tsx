@@ -25,7 +25,7 @@ import "./style.css";
 import "./prices.css";
 import type { Venue } from "../core/types.ts";
 import { defaultItemIndex, venueMatcher } from "../core/venues.ts";
-import { type State, activities, dateText } from "./types.ts";
+import { type State, activities, dateText, day } from "./types.ts";
 import { PlanView, VenueInfo, wa } from "./plan.tsx";
 import { SetupForm, ResponseForm } from "./forms.tsx";
 import { Split } from "./prices.tsx";
@@ -90,13 +90,21 @@ function remember(id: string, remove = false) {
 	} catch {}
 }
 
-function planDate(g: State) {
-	return g.plans[g.chosen]?.date || g.setup.dates[0];
-}
 function MyPlans({ open }: { open: (id: string) => void }) {
 	const [plans, setPlans] = useState<State[]>([]);
+	const [today, setToday] = useState(() => day());
 	const [retry, refresh] = useState(0);
 	const [failed, fail] = useState(false);
+	useEffect(() => {
+		const update = () => setToday(day());
+		const midnight = Date.parse(today + "T00:00:00+05:00") + 86400000;
+		const timer = window.setTimeout(update, midnight - Date.now());
+		document.addEventListener("visibilitychange", update);
+		return () => {
+			window.clearTimeout(timer);
+			document.removeEventListener("visibilitychange", update);
+		};
+	}, [today]);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: retry explicitly reruns the membership checks.
 	useEffect(() => {
 		let active = true;
@@ -119,10 +127,7 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 						}
 					}),
 				);
-				if (active)
-					setPlans(
-						[...found].sort((a, b) => planDate(a).localeCompare(planDate(b))),
-					);
+				if (active) setPlans([...found]);
 			}
 		}
 		load();
@@ -130,7 +135,17 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 			active = false;
 		};
 	}, [retry]);
-	if (!plans.length && !failed) return null;
+	const upcoming = plans
+		.map((g) => {
+			const plan = g.plans[g.chosen];
+			const dates = (plan ? [plan.date] : g.setup.dates).filter(
+				(d) => d >= today,
+			);
+			return { g, plan, dates };
+		})
+		.filter(({ dates }) => dates.length)
+		.sort((a, b) => a.dates[0].localeCompare(b.dates[0]));
+	if (!upcoming.length && !failed) return null;
 	return (
 		<section className="my-plans stack">
 			<div className="row">
@@ -138,8 +153,7 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 				<small>On this browser</small>
 			</div>
 			<div className="plan-list">
-				{plans.map((g) => {
-					const plan = g.plans[g.chosen];
+				{upcoming.map(({ g, plan, dates }) => {
 					const agreed = plan && g.lockedVersion === g.version;
 					const activities = plan
 						? plan.stops.map((s) => s.venue.activity)
@@ -147,11 +161,8 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 					return (
 						<button type="button" key={g.id} onClick={() => open(g.id)}>
 							<span>
-								<CalendarCheck />{" "}
-								{plan
-									? dateText(plan.date)
-									: g.setup.dates.map(dateText).join(" / ")}{" "}
-								· {agreed ? "Agreed" : plan ? "Proposed" : "Collecting replies"}
+								<CalendarCheck /> {dates.map(dateText).join(" / ")} ·{" "}
+								{agreed ? "Agreed" : plan ? "Proposed" : "Collecting replies"}
 							</span>
 							<strong>{activities.join(" + ")}</strong>
 							<small>
