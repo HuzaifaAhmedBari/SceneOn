@@ -2,7 +2,7 @@ import { potential } from "./potential.ts";
 import { z } from "zod";
 import { plan } from "../core/planner.ts";
 import { driveMinutes } from "../core/travel.ts";
-import { alternativeItemIndex, inArea } from "../core/venues.ts";
+import { defaultItemIndex, inArea } from "../core/venues.ts";
 import { outingDemo } from "../core/outingDemo.ts";
 import type { Activity, Plan, Reply, Venue } from "../core/types.ts";
 import {
@@ -202,9 +202,10 @@ function calculate(g: Group) {
 		...g.setup,
 		expected: Math.max(1, g.setup.expected - (g.declined?.length || 0)),
 		dates: g.choiceDate ? [g.choiceDate] : g.setup.dates,
-		optional: g.choices
-			? g.setup.optional.filter((a) => !!g.choices?.[a])
-			: g.setup.optional,
+		optional:
+			g.choices && g.choiceDate
+				? g.setup.optional.filter((a) => !!g.choices?.[a])
+				: g.setup.optional,
 		choices: g.choices,
 		choiceItems: g.choiceItems,
 		replies: g.replies.filter((r) => !g.declined?.includes(r.id)),
@@ -255,7 +256,7 @@ function safe(p: Plan, id: string, approved: string[]): SafePlan {
 						v.items.length,
 				)
 				.map((v) => {
-					const itemIndex = alternativeItemIndex(v.items);
+					const itemIndex = defaultItemIndex(v.items);
 					const order = v.items[itemIndex];
 					return {
 						id: v.id,
@@ -570,9 +571,24 @@ export async function api(req: Request, db: Binding, revision: string) {
 						String(next.dates) === String(g.setup.dates) &&
 						String(next.optional) === String(g.setup.optional),
 				);
+				// Editing one quote must not reset orders selected at other stops.
+				// The main order lives in setup. Only keep explicit optional choices.
+				const pinned: Partial<Record<Activity, string>> = {};
+				const orders: Partial<Record<Activity, number>> = {};
+				for (const activity of next.optional) {
+					const branch = g.choices?.[activity];
+					const index = g.choiceItems?.[activity];
+					if (!branch || index === undefined) continue;
+					const quote = next.additionalQuotes?.find((q) =>
+						venues.some((v) => v.id === q.branchId && v.activity === activity),
+					);
+					if (quote && quote.branchId !== branch) continue;
+					pinned[activity] = branch;
+					orders[activity] = index;
+				}
 				g.setup = next;
-				g.choices = undefined;
-				g.choiceItems = undefined;
+				g.choices = Object.keys(pinned).length ? pinned : undefined;
+				g.choiceItems = g.choices ? orders : undefined;
 				g.choiceDate = undefined;
 			} else if (action === "stop") {
 				check(g.owner === session, "Only the host can change stops.", 403);
@@ -597,8 +613,7 @@ export async function api(req: Request, db: Binding, revision: string) {
 						v.items.length,
 				);
 				check(venue, "Choose a listed venue for this activity.");
-				const itemIndex =
-					selection.itemIndex ?? alternativeItemIndex(venue.items);
+				const itemIndex = selection.itemIndex ?? defaultItemIndex(venue.items);
 				check(venue.items[itemIndex], "Choose a listed menu item.");
 				const choices = Object.fromEntries(
 					current.stops.map((s) => [s.venue.activity, s.venue.id]),

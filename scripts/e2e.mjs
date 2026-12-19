@@ -69,21 +69,24 @@ try {
 	await p.goto(url);
 	await p.getByTestId("create").waitFor();
 	await p.getByRole("button", { name: "SceneOn", exact: true }).waitFor();
+	assert.match(await p.locator(".ticket").innerText(), /Rs 1,729/);
+	assert.match(await p.locator(".ticket").innerText(), /Rs 290/);
 	await snap(p, "desktop");
 	await click(p, "demo");
 	await click(p, "save");
-	await cost(p, "1,421.20");
+	await cost(p, "1,491.20");
+	await p.getByText("Rs 6,956", { exact: true }).first().waitFor();
 	await snap(p, "submission");
 	const demoShares = await p
 		.getByTestId("example-split")
 		.locator(".share-row strong")
 		.allTextContents();
 	assert.deepEqual(demoShares.sort(), [
-		"Rs 1,171.20",
-		"Rs 1,171.20",
-		"Rs 1,421.20",
-		"Rs 1,421.20",
-		"Rs 1,421.20",
+		"Rs 1,241.20",
+		"Rs 1,241.20",
+		"Rs 1,491.20",
+		"Rs 1,491.20",
+		"Rs 1,491.20",
 	]);
 	const split = await open(390, 844);
 	await split.goto(url + "/split");
@@ -147,22 +150,33 @@ try {
 		clip: { x: 0, y: 0, width: 1440, height: 900 },
 	});
 	await click(p, "offer");
-	await cost(p, "1,659");
+	await cost(p, "1,729");
 	await click(p, "offer");
-	await cost(p, "1,421.20");
+	await cost(p, "1,491.20");
 	await click(p, "gaming");
-	await cost(p, "1,171.20");
+	await cost(p, "1,241.20");
 	await p
 		.locator(".bill-row")
 		.filter({ hasText: "Gaming" })
 		.filter({ hasText: "2 joining" })
 		.waitFor();
 	await click(p, "offer");
-	await cost(p, "1,409");
-	await p.getByText("Rs 7,545", { exact: true }).first().waitFor();
+	await cost(p, "1,479");
+	await p.getByText("Rs 7,895", { exact: true }).first().waitFor();
 	await click(p, "offer");
-	await cost(p, "1,171.20");
+	await cost(p, "1,241.20");
 	await p.getByRole("button", { name: "Itinerary", exact: true }).click();
+	const demoDessert = p
+		.locator("article.stop")
+		.filter({ hasText: "Soft Swirl" });
+	await demoDessert.getByText("Menu & directions").click();
+	assert.match(
+		await demoDessert
+			.getByLabel("Listed order")
+			.locator("option:checked")
+			.innerText(),
+		/Chocolate Oreo swirl · Rs 290/,
+	);
 	await click(p, "why");
 	await click(p, "route");
 	await p.getByRole("button", { name: "Bill", exact: true }).click();
@@ -183,6 +197,7 @@ try {
 	assert.match(summary, /https:\/\/maps\.google\.com\/\?q=/);
 	assert.match(summary, /\d{1,2}:\d{2}\s*[AP]M/);
 	assert.match(summary, /\d+ going/);
+	assert.match(summary, /Group estimate · Rs 6,706/);
 	assert.doesNotMatch(summary, /Booking (unconfirmed|confirmed)/i);
 	const saving = p.waitForEvent("download");
 	await p.getByText("My calendar").click();
@@ -193,11 +208,13 @@ try {
 			contents.includes("Soft Swirl"),
 	);
 	await p.reload();
-	await cost(p, "1,171.20");
+	await cost(p, "1,241.20");
 	const before = p.url();
 	await p.getByText("Reset demo").click();
 	await p.getByTestId("save").waitFor();
 	assert.notEqual(p.url(), before);
+	await click(p, "save");
+	await cost(p, "1,491.20");
 	await clean(p);
 	const host = await open(390, 844),
 		friend = await open(320, 680);
@@ -211,6 +228,16 @@ try {
 		await inactive.evaluate((el) => getComputedStyle(el).backgroundColor),
 	);
 	await snap(host, "create");
+	const activity = host.getByLabel("Main activity");
+	await activity.selectOption("Dessert");
+	await host.getByText("Choose a branch or add a quote").click();
+	const mainBranch = host.getByRole("combobox", { name: "Branch", exact: true });
+	await mainBranch.selectOption("soft-swirl-dha");
+	const listedChoice = host.getByLabel("Listed choice");
+	assert.equal(await listedChoice.inputValue(), "1");
+	await listedChoice.selectOption("0");
+	assert.equal(await listedChoice.inputValue(), "0");
+	await activity.selectOption("Dinner");
 	const first = host.getByLabel("First date");
 	const last = host.getByLabel("Last date");
 	const original = await first.inputValue();

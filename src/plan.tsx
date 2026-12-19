@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { dateText, human, money, type State, type SafePlan } from "./types.ts";
 import type { Venue } from "../core/types.ts";
+import { defaultItemIndex } from "../core/venues.ts";
 import { BankListings, MenuChooser } from "./prices.tsx";
 import { planShareText } from "./share.ts";
 function DeclineDialog({
@@ -228,9 +229,11 @@ function MapView({ p }: { p: SafePlan }) {
 type Act = (a: string, v?: unknown) => Promise<void>;
 function ChangeStop({
 	stop,
+	currentIndex,
 	act,
 }: {
 	stop: SafePlan["stops"][number];
+	currentIndex: number;
 	act: Act;
 }) {
 	const [selected, select] = useState("");
@@ -265,13 +268,7 @@ function ChangeStop({
 						const id = e.target.value;
 						const option = options.find((v) => v.id === id);
 						select(id);
-						setItem(
-							option?.itemIndex ??
-								Math.max(
-									0,
-									current.items.findIndex((i) => i.name === stop.item),
-								),
-						);
+						setItem(option?.itemIndex ?? currentIndex);
 					}}
 				>
 					<option value="">Choose an alternative</option>
@@ -474,10 +471,14 @@ export function PlanView({
 		);
 	const mine = p.mine,
 		locked = g.lockedVersion === g.version;
-	const listing = (v: Venue) =>
-		v.items.find(
-			(i) => i.name === p.stops.find((s) => s.venue.id === v.id)?.item,
-		) ?? v.items[v.id === g.setup.branchId ? (g.setup.itemIndex ?? 0) : 0];
+	const listedIndex = (stop: SafePlan["stops"][number]) => {
+		const v = stop.venue;
+		const index = v.items.findIndex((i) => i.name === stop.item);
+		if (index >= 0) return index;
+		if (v.id === g.setup.branchId && g.setup.itemIndex !== undefined)
+			return g.setup.itemIndex;
+		return v.items.length ? defaultItemIndex(v.items) : 0;
+	};
 	const demoOffer =
 		g.demo &&
 		offers.find(
@@ -550,7 +551,7 @@ export function PlanView({
 								{p.stops.map((s, i) => {
 									if (!s.going) return null;
 									const price = mine.byStop[i];
-									const item = listing(s.venue);
+									const item = s.venue.items[listedIndex(s)];
 									return (
 										<p key={s.venue.id}>
 											{s.venue.activity} ·{" "}
@@ -793,7 +794,7 @@ export function PlanView({
 										" at " +
 										human(s.start) +
 										"? What is the final per-person price for " +
-										(listing(v)?.name || v.activity) +
+										(v.items[listedIndex(s)]?.name || v.activity) +
 										" including tax, service and all required charges? Please confirm hours and any card restrictions.";
 									return (
 										<div key={v.id} className="stack line">
@@ -904,84 +905,87 @@ export function PlanView({
 								{w}
 							</p>
 						))}
-					{p.stops.map((s, i) => (
-						<article key={s.venue.id} className="stop">
-							{i > 0 && (
-								<p className="transit">
-									<Clock3 />{" "}
-									{s.transfer === 0
-										? "Same venue"
-										: s.transfer == null
-											? "Allow 30 min · route unknown"
-											: "About " + s.transfer + " min drive"}
-									{s.transfer !== 0 && (
-										<a
-											target="_blank"
-											rel="noreferrer"
-											href={
-												route(s.venue) +
-												"&travelmode=driving&origin=" +
-												encodeURIComponent(
-													p.stops[i - 1].venue.name +
-														", " +
-														p.stops[i - 1].venue.address,
-												)
-											}
-										>
-											Check traffic
-										</a>
-									)}
-								</p>
-							)}
-							<div className="stop-head">
-								<span className="tile">
-									<ActivityIcon activity={s.venue.activity} />
-								</span>
-								<div>
-									<strong>
-										{i + 1}. {s.venue.name}
-									</strong>{" "}
-									<MapLink v={s.venue} />
-									<p>
-										{human(s.start)} – {human(s.end)} · {s.venue.area}
+					{p.stops.map((s, i) => {
+						const index = listedIndex(s);
+						const listing = s.venue.items[index];
+						return (
+							<article key={s.venue.id} className="stop">
+								{i > 0 && (
+									<p className="transit">
+										<Clock3 />{" "}
+										{s.transfer === 0
+											? "Same venue"
+											: s.transfer == null
+												? "Allow 30 min · route unknown"
+												: "About " + s.transfer + " min drive"}
+										{s.transfer !== 0 && (
+											<a
+												target="_blank"
+												rel="noreferrer"
+												href={
+													route(s.venue) +
+													"&travelmode=driving&origin=" +
+													encodeURIComponent(
+														p.stops[i - 1].venue.name +
+															", " +
+															p.stops[i - 1].venue.address,
+													)
+												}
+											>
+												Check traffic
+											</a>
+										)}
 									</p>
+								)}
+								<div className="stop-head">
+									<span className="tile">
+										<ActivityIcon activity={s.venue.activity} />
+									</span>
+									<div>
+										<strong>
+											{i + 1}. {s.venue.name}
+										</strong>{" "}
+										<MapLink v={s.venue} />
+										<p>
+											{human(s.start)} – {human(s.end)} · {s.venue.area}
+										</p>
+									</div>
 								</div>
-							</div>
-							<div className="row">
-								<b>
-									{s.venue.activity} · {s.count}/{g.planningCount}
-								</b>
-								<strong>{s.going ? money(mine?.byStop[i]) : "Skipping"}</strong>
-							</div>
-							<p>
-								{s.approved} approved ·{" "}
-								{s.hoursKnown
-									? "Within listed or supplied hours"
-									: "Check hours"}
-							</p>
-							{s.source === "unknown" && listing(s.venue) && (
+								<div className="row">
+									<b>
+										{s.venue.activity} · {s.count}/{g.planningCount}
+									</b>
+									<strong>
+										{s.going ? money(mine?.byStop[i]) : "Skipping"}
+									</strong>
+								</div>
 								<p>
-									{listing(s.venue).name} ·{" "}
-									{money(Math.round(listing(s.venue).rupees * 100))} before
-									unconfirmed charges
+									{s.approved} approved ·{" "}
+									{s.hoursKnown
+										? "Within listed or supplied hours"
+										: "Check hours"}
 								</p>
-							)}
-							<details>
-								<summary>Menu & directions</summary>
-								<VenueInfo
-									v={s.venue}
-									initial={Math.max(
-										0,
-										s.venue.items.findIndex((item) => item.name === s.item),
-									)}
-									count={s.count}
-								/>
-							</details>
-							{g.owner && (
-								<ChangeStop key={s.venue.id + g.version} stop={s} act={act} />
-							)}
-						</article>
-					))}
+								{s.source === "unknown" && listing && (
+									<p>
+										{listing.name} · {money(Math.round(listing.rupees * 100))}{" "}
+										before unconfirmed charges
+									</p>
+								)}
+								<details>
+									<summary>Menu & directions</summary>
+									<VenueInfo v={s.venue} initial={index} count={s.count} />
+								</details>
+								{g.owner && (
+									<ChangeStop
+										key={s.venue.id + g.version}
+										stop={s}
+										currentIndex={index}
+										act={act}
+									/>
+								)}
+							</article>
+						);
+					})}
 					<details>
 						<summary data-testid="why">Why this plan?</summary>
 						<p>

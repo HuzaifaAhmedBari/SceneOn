@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { api } from "../server/api.ts";
-import { alternativeItemIndex } from "../core/venues.ts";
+import { defaultItemIndex } from "../core/venues.ts";
 import { saturday } from "../src/types.ts";
 
 const db = new DatabaseSync(":memory:");
@@ -125,9 +125,7 @@ test("unlisted areas cannot fall back to city-wide results and branch areas work
 
 test("nearest-rank P30 handles single orders, ties and exact rank boundaries", () => {
 	const pick = (...prices: number[]) =>
-		alternativeItemIndex(
-			prices.map((rupees, i) => ({ name: String(i), rupees })),
-		);
+		defaultItemIndex(prices.map((rupees, i) => ({ name: String(i), rupees })));
 	assert.equal(pick(250), 0);
 	assert.equal(pick(1000, 400, 600), 1);
 	assert.equal(pick(850, 850, 1390, 2020), 1);
@@ -287,6 +285,58 @@ test("authenticated seats, private projection, revocation, retry, stale consent,
 	await host("leave", id, updated.rev);
 	await b("read", id, undefined, null, 404);
 });
+test("main orders default to P30, respect hard limits, and yield to index zero and quotes", async () => {
+	const host = browser();
+	const outing = {
+		...setup,
+		expected: 1,
+		anchor: "Dessert",
+		branchId: "soft-swirl-dha",
+		quoteRupees: undefined,
+	};
+	const guest = { ...answer("Host"), interests: { Dessert: "yes" } };
+	let g = await host("create", undefined, undefined, outing);
+	g = await host("save", g.id, g.rev, { ...guest, budget: 250, max: 250 });
+	assert.equal(g.plans.length, 0);
+	g = await host("save", g.id, g.rev, guest);
+	assert.equal(g.plans[0].total, 29000);
+	assert.equal(g.plans[0].stops[0].item, "Chocolate Oreo swirl");
+	g = await host("setup", g.id, g.rev, { ...outing, itemIndex: 0 });
+	assert.equal(g.plans[0].total, 22000);
+	g = await host("setup", g.id, g.rev, {
+		...outing,
+		itemIndex: 0,
+		quoteRupees: 251.75,
+	});
+	assert.equal(g.plans[0].total, 25175);
+	assert.equal(g.plans[0].stops[0].source, "group");
+});
+
+test("editing a dinner quote keeps a manual dessert order and respects its own quote", async () => {
+	const host = browser();
+	const outing = { ...setup, expected: 1, optional: ["Dessert"] };
+	let g = await host("create", undefined, undefined, outing);
+	g = await host("save", g.id, g.rev, {
+		...answer("Host"),
+		windows: [{ date, start: 1080, end: 1410 }],
+		interests: { Dinner: "yes", Dessert: "yes" },
+	});
+	g = await host("stop", g.id, g.rev, {
+		activity: "Dessert",
+		venueId: "soft-swirl-dha",
+		itemIndex: 0,
+	});
+	assert.equal(g.plans[0].total, 142000);
+	g = await host("setup", g.id, g.rev, { ...outing, quoteRupees: 1300 });
+	assert.equal(g.plans[0].stops[1].item, "Chocolate swirl");
+	assert.equal(g.plans[0].total, 152000);
+	g = await host("setup", g.id, g.rev, {
+		...outing,
+		additionalQuotes: [{ branchId: "soft-swirl-dha", quoteRupees: 321 }],
+	});
+	assert.equal(g.plans[0].total, 152100);
+});
+
 test("demo isolation and real server recomputation", async () => {
 	const a = browser(),
 		b = browser();
@@ -299,25 +349,28 @@ test("demo isolation and real server recomputation", async () => {
 		windows: [{ date, start: 1080, end: 1410 }],
 		interests: { Dinner: "yes", Dessert: "yes", Gaming: "yes" },
 	});
-	assert.equal(p.plans[0].mine.total, 142120);
+	assert.equal(p.plans[0].mine.total, 149120);
+	assert.equal(p.plans[0].mine.full, 172900);
+	assert.deepEqual(p.plans[0].mine.byStop, [95120, 25000, 29000]);
+	assert.equal(p.plans[0].stops[2].item, "Chocolate Oreo swirl");
 	assert.equal(p.plans[0].stops[1].count, 3);
 	assert.deepEqual(
 		p.plans[0].stops.map((s: { venue: { id: string } }) => s.venue.id),
 		["kababjees-do-darya", "panda-dha", "soft-swirl-dha"],
 	);
-	assert.equal((await a("approve", g.id, p.rev, approve)).locked.total, 660600);
+	assert.equal((await a("approve", g.id, p.rev, approve)).locked.total, 695600);
 	const prev = await a("read", g.id);
 	const changed = await a("save", g.id, prev.rev, {
 		...answer("Judge", 2600),
 		windows: [{ date, start: 1080, end: 1410 }],
 		interests: { Dinner: "yes", Dessert: "yes", Gaming: "skip" },
 	});
-	assert.equal(changed.locked.total, 635600);
-	assert.equal(changed.plans[0].mine.total, 117120);
-	assert.equal(changed.plans[0].total, 635600);
+	assert.equal(changed.locked.total, 670600);
+	assert.equal(changed.plans[0].mine.total, 124120);
+	assert.equal(changed.plans[0].total, 670600);
 	assert.equal(
 		(await a("approve", g.id, changed.rev, approve)).locked.total,
-		635600,
+		670600,
 	);
 	assert.equal((await b("read", h.id)).names.length, 4);
 });

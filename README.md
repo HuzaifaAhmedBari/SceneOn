@@ -7,7 +7,7 @@ Five friends can agree on dinner without telling the group how much each of them
 
 ## Try it
 
-**Demo.** Join four sample friends for Kababjees Do Darya, Panda Gaming Zone and Soft Swirl in DHA. Before card savings the listed order is Rs 1,659 per participant joining all three stops. The demo assumes one guest confirms the Bank AL Habib Visa Signature Debit offer for the dinner order. Toggle it off to compare. Maps, menu sources and estimates use real listings. Replies and card eligibility are simulated.
+**Demo.** Join four sample friends for Kababjees Do Darya, Panda Gaming Zone and Soft Swirl in DHA. Before card savings the listed order is Rs 1,729 per participant joining all three stops. The demo assumes one guest confirms the Bank AL Habib Visa Signature Debit offer for the dinner order. Toggle it off to compare. Maps, menu sources and estimates use real listings. Replies and card eligibility are simulated.
 
 **Real outing.** Plan for 1–25 people. Choose a time, area and activity. Share the short invite privately. Each friend joins from a separate browser. Prices start with listed amounts, with optional all-in quotes. Strict caps use the full amount before discounts. Eligible Bank AL Habib cardholders can confirm a matching Kababjees offer before applying it to an estimate. Review the bill, itinerary and sharing tools separately. Check final charges and timing with each venue.
 

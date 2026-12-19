@@ -1,4 +1,5 @@
 import { approachMinutes, driveMinutes } from './travel.ts'
+import { defaultItemIndex } from './venues.ts'
 import offers from '../data/offers.json' with {type:'json'}
 import type {Offer} from './money.ts'
 import { exampleOffer } from './demo.ts'
@@ -61,7 +62,8 @@ function basket(input: Input, v: Venue) {
     return { source: 'group' as const, item: 'Group quote · all charges included',
       cost: Math.round(supplied * 100) }
   }
-  const item = v.items[input.choiceItems?.[v.activity] ?? (input.branchId === v.id ? input.itemIndex ?? 0 : 0)]
+  const selected = input.choiceItems?.[v.activity] ?? (input.branchId === v.id ? input.itemIndex : undefined)
+  const item = v.items.length ? v.items[selected ?? defaultItemIndex(v.items)] : undefined
   if (!item) {
     return { source: 'unknown' as const, item: 'Price not listed', cost: null }
   }
@@ -156,11 +158,11 @@ function dinnerOffers(v: Venue, group: Leg[], date: string, now: number): Offer[
   return [{id:o.id,bank:o.bank,product:o.product,branchId:v.id,channel:'dine-in',from:o.checkedAt.slice(0,10),through:o.through,weekdays:[0,1,2,3,4,5,6],hours:[0,1440],min:0,cap:o.issuerCapPaisa,saving:{bps:o.issuerBps},checked:true,fees}]
  })
 }
-function evaluate(input: Input, date: string, base: Plan | undefined, venue: Venue,
+function evaluate(input: Input, date: string, base: Plan | undefined, venue: Venue, order: ReturnType<typeof basket>,
   start: number, group: Leg[], hoursKnown: boolean): Plan {
   const prior = base?.stops ?? []
   const end = start + venue.minutes
-  const { cost, source, item } = basket(input, venue)
+  const { cost, source, item } = order
   const bill = cost === null ? null : checkout({
     date, start, end, branchId: venue.id, channel: 'dine-in', fees,
     people: group.map(({ person }) => ({
@@ -253,7 +255,8 @@ function expand(input: Input, date: string, activity: Activity, base?: Plan, che
     checks?.add("venue")
     const candidates = legs(input, venue, previous)
     if (candidates.length) checks?.add("interest")
-    const cost = basket(input, venue).cost
+    const order = basket(input, venue)
+    const { cost } = order
     const seen = new Set<string>()
     for (const start of starts(input, date, venue, candidates, previous)) {
       const end = start + venue.minutes
@@ -273,18 +276,18 @@ function expand(input: Input, date: string, activity: Activity, base?: Plan, che
       // A hard ceiling rules out this anchor for the whole group, never just the cheapest-to-drop person.
       if (!included.length || (!base && included.length !== ready.length)) continue
       if (!base) {
-        out.push(evaluate(input, date, base, venue, start, included, status === true))
+        out.push(evaluate(input, date, base, venue, order, start, included, status === true))
         continue
       }
       const key = JSON.stringify([status, included.map(l => l.person.id)])
       if (seen.has(key)) continue
       seen.add(key)
       if (activity === input.optional.at(-1) && fullDominates(base, included, cost)) {
-        out.push(evaluate(input, date, base, venue, start, included, status === true))
+        out.push(evaluate(input, date, base, venue, order, start, included, status === true))
         continue
       }
       for (const group of subsets(included, input.replies.length <= 5)) {
-        out.push(evaluate(input, date, base, venue, start, group, status === true))
+        out.push(evaluate(input, date, base, venue, order, start, group, status === true))
       }
     }
   }

@@ -603,7 +603,7 @@ function App() {
 								<div className="ticket">
 									<div>
 										<small>Example · Your share</small>
-										<strong>Rs 1,659</strong>
+										<strong>Rs 1,729</strong>
 									</div>
 									<div className="parts">
 										<div>
@@ -613,7 +613,7 @@ function App() {
 											<Gamepad2 /> Gaming <b>Rs 250</b>
 										</div>
 										<div>
-											<IceCreamBowl /> Dessert <b>Rs 220</b>
+											<IceCreamBowl /> Dessert <b>Rs 290</b>
 										</div>
 									</div>
 									<span className="save">

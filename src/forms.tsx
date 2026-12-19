@@ -10,7 +10,7 @@ import {
 	MapPin,
 } from "lucide-react";
 import type { Activity, Reply, Venue } from "../core/types.ts";
-import { inArea } from "../core/venues.ts";
+import { defaultItemIndex, inArea } from "../core/venues.ts";
 import { MenuLines, BankListings } from "./prices.tsx";
 import {
 	activities,
@@ -121,6 +121,8 @@ export function SetupForm({
 		[parsed, show] = useState(false);
 	const update = (patch: Partial<Setup>) => set({ ...s, ...patch });
 	const branch = venues.find((v) => v.id === s.branchId);
+	const listedIndex =
+		s.itemIndex ?? (branch?.items.length ? defaultItemIndex(branch.items) : 0);
 	const branches = venues.filter(
 		(v) => v.activity === s.anchor && inArea(v, s.area),
 	);
@@ -325,7 +327,7 @@ export function SetupForm({
 							<label>
 								Listed choice
 								<select
-									value={s.itemIndex || 0}
+									value={listedIndex}
 									onChange={(e) =>
 										update({
 											itemIndex: +e.target.value,
@@ -342,11 +344,7 @@ export function SetupForm({
 							</label>
 						)}
 						{branch.items.length > 0 && (
-							<MenuLines
-								v={branch}
-								index={s.itemIndex ?? 0}
-								count={s.expected}
-							/>
+							<MenuLines v={branch} index={listedIndex} count={s.expected} />
 						)}
 						<label>
 							All-in price per person (Rs) · optional
