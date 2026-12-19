@@ -96,25 +96,28 @@ export function SetupForm({
 	act,
 	venues,
 	existing,
+	draft,
 	initial,
 	order,
 }: {
 	act: Act;
 	venues: Venue[];
 	existing?: Setup;
+	draft?: Setup;
 	initial?: Venue;
 	order?: number;
 }) {
 	const [s, set] = useState<Setup>(
-		existing || {
-			expected: 5,
-			anchor: initial?.activity || "Dinner",
-			optional: initial ? [] : ["Gaming"],
-			start: initial?.id === "sbp-museum" ? 600 : 1140,
-			branchId: initial?.id,
-			itemIndex: initial?.items.length ? order : undefined,
-			dates: [saturday()],
-		},
+		existing ||
+			draft || {
+				expected: 5,
+				anchor: initial?.activity || "Dinner",
+				optional: initial ? [] : ["Gaming"],
+				start: initial?.id === "sbp-museum" ? 600 : 1140,
+				branchId: initial?.id,
+				itemIndex: initial?.items.length ? order : undefined,
+				dates: [saturday()],
+			},
 	);
 	const [prompt, type] = useState(""),
 		[parsed, show] = useState(false);

@@ -25,7 +25,7 @@ import "./style.css";
 import "./prices.css";
 import type { Venue } from "../core/types.ts";
 import { defaultItemIndex, venueMatcher } from "../core/venues.ts";
-import { type State, activities, dateText, day } from "./types.ts";
+import { type State, type Setup, activities, dateText, day } from "./types.ts";
 import { PlanView, VenueInfo, wa } from "./plan.tsx";
 import { SetupForm, ResponseForm } from "./forms.tsx";
 import { Split } from "./prices.tsx";
@@ -87,11 +87,30 @@ function remember(id: string, remove = false) {
 		if (!remove) ids.unshift(id);
 		localStorage.setItem(planKey, JSON.stringify(ids));
 		localStorage.removeItem("lastGroup");
-	} catch {}
+		return true;
+	} catch {
+		return false;
+	}
 }
 
-function MyPlans({ open }: { open: (id: string) => void }) {
+function MyPlans({
+	open,
+	repeat,
+}: {
+	open: (id: string) => void;
+	repeat: (g: State) => void;
+}) {
 	const [plans, setPlans] = useState<State[]>([]);
+	const [removing, remove] = useState<string>();
+	const [removeError, setRemoveError] = useState(false);
+	function forget(id: string) {
+		if (!remember(id, true)) {
+			setRemoveError(true);
+			return;
+		}
+		setPlans((saved) => saved.filter((g) => g.id !== id));
+		remove(undefined);
+	}
 	const [today, setToday] = useState(() => day());
 	const [retry, refresh] = useState(0);
 	const [failed, fail] = useState(false);
@@ -127,7 +146,11 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 						}
 					}),
 				);
-				if (active) setPlans([...found]);
+				if (active) {
+					// A history entry may have been removed while the next batch loaded.
+					const saved = new Set(recent());
+					setPlans(found.filter((g) => saved.has(g.id)));
+				}
 			}
 		}
 		load();
@@ -135,54 +158,158 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 			active = false;
 		};
 	}, [retry]);
-	const upcoming = plans
-		.map((g) => {
-			const plan = g.plans[g.chosen];
-			const dates = (plan ? [plan.date] : g.setup.dates).filter(
-				(d) => d >= today,
-			);
-			return { g, plan, dates };
-		})
+	const entries = plans.map((g) => {
+		const plan = g.plans[g.chosen];
+		const allDates = plan ? [plan.date] : g.setup.dates;
+		return { g, plan, allDates, dates: allDates.filter((d) => d >= today) };
+	});
+	const upcoming = entries
 		.filter(({ dates }) => dates.length)
 		.sort((a, b) => a.dates[0].localeCompare(b.dates[0]));
-	if (!upcoming.length && !failed) return null;
+	const past = entries
+		.filter(({ dates }) => !dates.length)
+		.sort((a, b) =>
+			b.allDates[b.allDates.length - 1].localeCompare(
+				a.allDates[a.allDates.length - 1],
+			),
+		);
 	return (
-		<section className="my-plans stack">
-			<div className="row">
-				<h2>Your plans</h2>
-				<small>On this browser</small>
-			</div>
-			<div className="plan-list">
-				{upcoming.map(({ g, plan, dates }) => {
-					const agreed = plan && g.lockedVersion === g.version;
-					const activities = plan
-						? plan.stops.map((s) => s.venue.activity)
-						: [g.setup.anchor, ...g.setup.optional];
-					return (
-						<button type="button" key={g.id} onClick={() => open(g.id)}>
-							<span>
-								<CalendarCheck /> {dates.map(dateText).join(" / ")} ·{" "}
-								{agreed ? "Agreed" : plan ? "Proposed" : "Collecting replies"}
-							</span>
-							<strong>{activities.join(" + ")}</strong>
-							<small>
-								{[
-									plan?.stops[0]?.venue.name || g.setup.area,
-									g.names.join(", ") || g.setup.expected + " invited",
-								]
-									.filter(Boolean)
-									.join(" · ")}
-							</small>
+		<>
+			{(upcoming.length > 0 || failed) && (
+				<section className="my-plans stack">
+					<div className="row">
+						<h2>Your plans</h2>
+						<small>On this browser</small>
+					</div>
+					<div className="plan-list">
+						{upcoming.map(({ g, plan, dates }) => {
+							const agreed = plan && g.lockedVersion === g.version;
+							const activities = plan
+								? plan.stops.map((s) => s.venue.activity)
+								: [g.setup.anchor, ...g.setup.optional];
+							return (
+								<button type="button" key={g.id} onClick={() => open(g.id)}>
+									<span>
+										<CalendarCheck /> {dates.map(dateText).join(" / ")} ·{" "}
+										{agreed
+											? "Agreed"
+											: plan
+												? "Proposed"
+												: "Collecting replies"}
+									</span>
+									<strong>{activities.join(" + ")}</strong>
+									<small>
+										{[
+											plan?.stops[0]?.venue.name || g.setup.area,
+											g.names.join(", ") || g.setup.expected + " invited",
+										]
+											.filter(Boolean)
+											.join(" · ")}
+									</small>
+								</button>
+							);
+						})}
+					</div>
+					{failed && (
+						<button type="button" onClick={() => refresh(retry + 1)}>
+							Couldn’t load all plans · Retry
 						</button>
-					);
-				})}
-			</div>
-			{failed && (
-				<button type="button" onClick={() => refresh(retry + 1)}>
-					Couldn’t load all plans · Retry
-				</button>
+					)}
+				</section>
 			)}
-		</section>
+			{past.length > 0 && (
+				<details className="past-plans">
+					<summary>
+						<RotateCcw /> Past plans ({past.length})
+					</summary>
+					<p>On this browser · Available for up to 65 days from creation.</p>
+					<div className="history-list">
+						{past.map(({ g, plan, allDates }) => (
+							<article className="panel stack" key={g.id}>
+								<small className="history-date">
+									<CalendarCheck /> {allDates.map(dateText).join(" / ")} ·{" "}
+									{!plan
+										? "No itinerary"
+										: g.lockedVersion === g.version
+											? "Agreed"
+											: "Proposed"}
+								</small>
+								<h3>
+									{plan
+										? plan.stops.map((s) => s.venue.name).join(" → ")
+										: [g.setup.anchor, ...g.setup.optional].join(" + ")}
+								</h3>
+								<p>
+									{plan && <>{g.required} included · </>}
+									{g.names.length
+										? "Replies from " + g.names.join(", ")
+										: "No replies"}
+								</p>
+								{plan && (
+									<div className="history-costs">
+										<div>
+											<small>Your estimate</small>
+											<strong>
+												{plan.mine ? money(plan.mine.total) : "Not included"}
+											</strong>
+										</div>
+										<div>
+											<small>Group estimate</small>
+											<strong>{money(plan.total)}</strong>
+										</div>
+									</div>
+								)}
+								{removing === g.id ? (
+									<div className="history-actions">
+										<p>
+											Remove from this browser? The group plan will stay
+											available to others.
+										</p>
+										{removeError && (
+											<p role="alert">
+												Couldn’t update browser storage. Please retry.
+											</p>
+										)}
+										<div className="chips">
+											<button type="button" onClick={() => remove(undefined)}>
+												Keep
+											</button>
+											<button
+												type="button"
+												className="destructive"
+												onClick={() => forget(g.id)}
+											>
+												Remove
+											</button>
+										</div>
+									</div>
+								) : (
+									<div className="chips history-actions">
+										<button
+											type="button"
+											className="primary"
+											onClick={() => repeat(g)}
+										>
+											<RotateCcw /> Plan again
+										</button>
+										<button
+											type="button"
+											className="destructive"
+											onClick={() => {
+												setRemoveError(false);
+												remove(g.id);
+											}}
+										>
+											Remove from history
+										</button>
+									</div>
+								)}
+							</article>
+						))}
+					</div>
+				</details>
+			)}
+		</>
 	);
 }
 function Theme() {
@@ -229,6 +356,7 @@ function Theme() {
 function App() {
 	const [navigation] = useState(() => new PageHistory(initialScreen));
 	const [screen, setScreen] = useState<Screen>(initialScreen);
+	const [draft, setDraft] = useState<Setup>();
 	const [g, group] = useState<State>(),
 		[venues, store] = useState<Venue[]>([]),
 		[initial, pick] = useState<Venue>();
@@ -471,9 +599,50 @@ function App() {
 		(g && g.setup.dates.length > 1 ? " · " + inviteDates : "") +
 		". Reply privately on SceneOn.\n" +
 		invite;
-	function start(v?: Venue) {
+	function start(v?: Venue, prefill?: Setup) {
+		setDraft(prefill);
 		pick(v);
 		go("start");
+	}
+	function repeat(previous: State) {
+		const {
+			expected,
+			anchor,
+			optional,
+			start: time,
+			area,
+			branchId,
+			itemIndex,
+			dates,
+		} = previous.setup;
+		const plan = previous.plans[previous.chosen];
+		const main = plan?.stops.find((stop) => stop.venue.activity === anchor);
+		const preferredId = main?.venue.id ?? branchId;
+		const venue = venues.find(
+			(v) => v.id === preferredId && v.activity === anchor,
+		);
+		const selectedId = venues.length ? venue?.id : preferredId;
+		const weekday = new Date(plan?.date ?? dates[0]).getUTCDay();
+		const offset = (weekday - new Date(day()).getUTCDay() + 7) % 7 || 7;
+		// Only copy planning preferences. Replies, confirmations and prices belong to the old outing.
+		start(undefined, {
+			expected,
+			anchor,
+			optional: plan
+				? plan.stops.map((s) => s.venue.activity).filter((a) => a !== anchor)
+				: optional,
+			start: time,
+			area,
+			dates: [day(offset)],
+			branchId: selectedId,
+			itemIndex:
+				selectedId &&
+				selectedId === branchId &&
+				itemIndex !== undefined &&
+				(!venue || venue.items[itemIndex])
+					? itemIndex
+					: undefined,
+		});
 	}
 	return (
 		<>
@@ -640,7 +809,7 @@ function App() {
 								</div>
 							</div>
 						</section>
-						<MyPlans open={(id) => act("read", null, id)} />
+						<MyPlans open={(id) => act("read", null, id)} repeat={repeat} />
 						<section className="how">
 							{[
 								[
@@ -686,6 +855,7 @@ function App() {
 				{(screen === "start" || screen === "edit") && (
 					<SetupForm
 						initial={initial}
+						draft={draft}
 						order={order}
 						existing={screen === "edit" ? g?.setup : undefined}
 						act={act}

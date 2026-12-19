@@ -1,3 +1,53 @@
+.past-plans {
+	margin: 26px 0;
+}
+.past-plans summary {
+	font-size: 1.12rem;
+}
+.history-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(370px, 100%), 1fr));
+	gap: 14px;
+}
+.history-list .panel {
+	padding: 18px;
+	gap: 12px;
+}
+.history-date {
+	color: var(--secondary);
+	letter-spacing: 0.04em;
+}
+.history-list h3 {
+	font-size: 1.12rem;
+	line-height: 1.3;
+}
+.history-list p {
+	margin: 0;
+	font-size: 0.93rem;
+}
+.history-costs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 20px;
+	border-top: 1px solid var(--hair);
+	padding-top: 12px;
+}
+.history-costs small {
+	display: block;
+	color: var(--soft);
+	letter-spacing: 0;
+	font-size: 0.75rem;
+	margin-bottom: 4px;
+}
+.history-actions {
+	margin-top: auto;
+}
+.history-actions p {
+	margin-bottom: 10px;
+}
+.history-actions button {
+	flex: 1 0 auto;
+}
 .split-link {
 	color: var(--secondary);
 	margin-top: 10px;
@@ -734,6 +784,7 @@ button.theme:focus:not(:focus-visible) {
 	--opt-out-hover-ink: #ffe1dd;
 }
 :root button.destructive,
+:root[data-theme="dark"] .history-actions .destructive,
 :root p[role="alert"],
 :root .toast.danger {
 	color: var(--danger-ink);

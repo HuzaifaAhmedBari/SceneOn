@@ -96,6 +96,11 @@ try {
 	await page.getByTestId("create").click();
 	await page.getByLabel("Number of people").fill("1");
 	const outing = await page.getByLabel("First date").inputValue();
+	await page.getByText("Choose a branch or add a quote").click();
+	await page
+		.getByRole("combobox", { name: "Branch", exact: true })
+		.selectOption("kababjees-do-darya");
+	await page.getByLabel("All-in price per person").fill("1100");
 	await page.getByTestId("create-submit").click();
 	await page.getByTestId("name").fill("Solo");
 	await page.getByTestId("save").click();
@@ -137,15 +142,83 @@ try {
 	await page.clock.fastForward(61000);
 	await saved.waitFor({ state: "hidden" });
 	assert.doesNotMatch(await pending.innerText(), / \/ /);
+	const history = page.locator(".past-plans");
+	const summary = history.locator("summary");
+	await summary.waitFor();
+	assert.equal(await history.getAttribute("open"), null);
 	await page.reload();
 	await pending.waitFor();
 	assert.equal(await saved.count(), 0);
 	await page.clock.fastForward(86400000);
 	await page.locator(".my-plans").waitFor({ state: "hidden" });
 	assert.equal(await ids(), originalIds);
+	await summary.click();
+	const solo = history.locator("article").filter({ hasText: "Solo" });
+	assert.match(await solo.innerText(), /Kababjees/);
+	assert.deepEqual(
+		await solo.locator(".history-costs strong").allTextContents(),
+		["Rs 1,100", "Rs 1,100"],
+	);
+	assert.match(
+		await history.locator("article").first().innerText(),
+		/No itinerary/i,
+	);
+	await page.setViewportSize({ width: 320, height: 780 });
+	assert.ok(
+		await page.evaluate(
+			() => document.documentElement.scrollWidth <= innerWidth,
+		),
+	);
+	await solo.getByText("Plan again").click();
+	assert.equal(
+		await page
+			.getByRole("button", { name: "Gaming", exact: true })
+			.getAttribute("aria-pressed"),
+		"false",
+	);
+	assert.equal(await page.getByLabel("Number of people").inputValue(), "1");
+	assert.equal(
+		await page.getByLabel("First date").inputValue(),
+		new Date(Date.parse(outing) + 7 * 86400000).toISOString().slice(0, 10),
+	);
+	assert.equal(
+		await page
+			.getByRole("combobox", { name: "Branch", exact: true })
+			.inputValue(),
+		"kababjees-do-darya",
+	);
+	assert.equal(
+		await page.getByLabel("All-in price per person").inputValue(),
+		"",
+	);
+	assert.equal(await ids(), originalIds);
+	await page.getByTestId("create-submit").click();
+	await page.getByTestId("name").waitFor();
+	assert.equal(await page.getByTestId("name").inputValue(), "");
+	const newId = page.url().split("/").at(-1);
+	assert.ok(!JSON.parse(originalIds).includes(newId));
+	await back().click();
+	await home();
+	await summary.click();
+	await solo.getByText("Remove from history").click();
+	await solo.getByText("Keep", { exact: true }).click();
+	const beforeRemoval = JSON.parse(await ids());
+	await solo.getByText("Remove from history").click();
+	await solo.getByText("Remove", { exact: true }).click();
+	await solo.waitFor({ state: "detached" });
+	const remaining = JSON.parse(await ids());
+	assert.equal(remaining.length, beforeRemoval.length - 1);
+	assert.ok(remaining.includes(newId));
+	await page.reload();
+	await summary.waitFor();
+	assert.equal(await history.getAttribute("open"), null);
+	await summary.click();
+	assert.equal(await solo.count(), 0);
+	await page.getByTestId("create").click();
+	assert.equal(await page.getByLabel("Number of people").inputValue(), "5");
 	assert.deepEqual(errors, []);
 	console.log(
-		"Navigation passed: demo, nested venues, browser Back, editing and saved plans",
+		"Navigation passed: demo, nested venues, browser Back, editing, saved plans, Plan again and browser history removal",
 	);
 } finally {
 	await browser.close();
