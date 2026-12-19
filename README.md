@@ -50,4 +50,4 @@ Codex implemented the interface, planner, tests and source checks with AI assist
 
 Your plans lists active outings in this browser after a membership check. Only group IDs are stored in the local list. The session cookie is required to reopen them. Leaving a group removes its entry. There is no account sync.
 
-The host can change an individual stop from the itinerary. Nearby options show menu prices and estimated driving times. Applying a change recalculates the group bill and resets approvals. Changes that cannot fit the current time or hard spending limits are rejected.
+The host can change an individual stop from the itinerary. Nearby options show menu prices and estimated driving times. Changing a stop recalculates everyone’s share. Approval is automatic by default. Participants still confirm spending above their preferred budget, tentative attendance or covering a card payment. Changes that cannot fit the current time or hard spending limits are rejected.

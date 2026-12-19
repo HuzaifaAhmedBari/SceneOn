@@ -305,8 +305,8 @@ function ChangeStop({
 					</label>
 					<BankListings branch={choice.id} />
 					<p>
-						Listed price before unconfirmed charges. Applying a change updates
-						the whole group’s bill and requires fresh approval.
+						Changing this stop updates the itinerary and recalculates everyone’s
+						share. Extra charges may apply.
 					</p>
 					<button
 						type="button"
@@ -401,8 +401,8 @@ function QuickQuote({
 				for {g.setup.dates.length === 1 ? "our date" : "all proposed dates"}.
 			</label>
 			<p>
-				Everyone will see this quote. The plan will update and need fresh
-				approval.
+				Everyone will see this quote. We’ll use it to recalculate the group
+				bill.
 			</p>
 			<button type="submit" className="primary">
 				Apply {venue.activity.toLowerCase()} quote
@@ -763,7 +763,7 @@ export function PlanView({
 										money(Math.abs(mine.total - g.locked.mine.total))}
 							</strong>
 						)}
-						<p>Changes need fresh approval. Recheck any offer.</p>
+						<p>Check that any card offers still apply to the updated plan.</p>
 						<p>
 							{g.locked.why} {money(g.locked.mine?.total)}
 						</p>
