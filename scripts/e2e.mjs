@@ -135,7 +135,10 @@ try {
 		.filter({ hasText: "Kababjees" })
 		.first();
 	await place.locator("summary").first().click();
+	assert.match(await place.locator(".price-tag").innerText(), /1,189/);
+	assert.doesNotMatch(await place.innerText(), /\b0% up to/);
 	await place.getByLabel("Listed order").selectOption("1");
+	assert.match(await place.locator(".price-tag").innerText(), /985/);
 	await snap(split, "search");
 	await place.getByText("Split bill").click();
 	await receipt.filter({ hasText: "4,925" }).waitFor();
@@ -179,6 +182,10 @@ try {
 	);
 	await click(p, "why");
 	await click(p, "route");
+	const directions = new URL(await p.locator(".map a").getAttribute("href"));
+	assert.match(directions.searchParams.get("origin"), /Kababjees/);
+	assert.match(directions.searchParams.get("waypoints"), /Panda Gaming/);
+	assert.match(directions.searchParams.get("destination"), /Soft Swirl/);
 	await p.getByRole("button", { name: "Bill", exact: true }).click();
 	await p.getByText("Everyone included has approved").waitFor();
 	await p.getByRole("button", { name: "Share", exact: true }).first().click();
@@ -275,10 +282,15 @@ try {
 	await host.getByText("Optional · gaming quote").click();
 	assert.equal(await amount.inputValue(), "625.5");
 	await gamingChip.click();
+	const nextDay = new Date(Date.parse(await first.inputValue()) + 86400000);
+	await last.fill(nextDay.toISOString().slice(0, 10));
 	await click(host, "create-submit");
 	await click(host, "copy-invite");
 	const message = (await clip(host)).replaceAll("\r\n", "\n");
 	const invite = message.split("\n").at(-1);
+	const dates = message.match(/\d{2} [A-Z][a-z]{2} '\d{2}/g);
+	assert.equal(dates?.length, 2);
+	await host.getByText("Karachi · " + dates.join(" / ")).waitFor();
 	assert.equal(
 		new URL(
 			await host.locator(".share-actions a").getAttribute("href"),
@@ -292,6 +304,7 @@ try {
 	});
 	await friend.goto(invite);
 	await friend.getByTestId("name").fill("Sana");
+	await friend.getByRole("button", { name: dates[0] }).click();
 	await friend.locator("#budget").fill("3781");
 	await snap(friend, "small-answer");
 	await friend.context().setOffline(true);
@@ -320,6 +333,19 @@ try {
 	await quotes.getByText("Add my private reply").click();
 	try {
 		await quotes.getByTestId("name").fill("Test");
+		await quotes.getByText("Any card discounts we can use?").click();
+		await quotes.getByText("Add a card type").click();
+		await quotes
+			.getByLabel("Product and tier")
+			.selectOption("Visa Platinum Debit");
+		await quotes.getByLabel("I could cover").check();
+		await quotes.getByText(/No confirmed discount/).waitFor();
+		assert.equal(await quotes.getByLabel(/I confirmed this offer/).count(), 0);
+		await quotes
+			.locator("details")
+			.filter({ hasText: "Any card discounts" })
+			.getByRole("button", { name: "Skip", exact: true })
+			.click();
 
 		await click(quotes, "save");
 		await quotes.getByText("Update estimates · optional").click();
@@ -347,6 +373,9 @@ try {
 		await stop.getByText("Change this stop").click();
 		const nearby = stop.getByLabel("Nearby venue");
 		await nearby.selectOption("nandos-dha-dinner");
+		const travel = await stop.getByText(/From current venue/).innerText();
+		assert.doesNotMatch(travel, /previous stop/);
+		assert.match(travel, /next stop/);
 		const order = stop.getByLabel("Menu and price per person");
 		assert.match(
 			await order.locator("option:checked").innerText(),
@@ -380,6 +409,14 @@ try {
 		await order.selectOption("1");
 		await stop.getByText("Apply stop change").click();
 		await cost(quotes, "1,685");
+		await quotes.getByText("Approved by default").waitFor();
+		await quotes.getByText("Edit my reply").click();
+		await quotes.locator("#budget").fill("1500");
+		await click(quotes, "save");
+		await quotes.getByLabel(/I accept going over/).check();
+		await click(quotes, "approve");
+		await quotes.getByText("You approved this plan").waitFor();
+		assert.equal(await quotes.getByText("Approved by default").count(), 0);
 	} finally {
 		await clean(quotes);
 	}

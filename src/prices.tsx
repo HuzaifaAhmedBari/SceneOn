@@ -16,6 +16,15 @@ import { paisa, splitReceipt } from "../core/split.ts";
 import { rate } from "../core/money.ts";
 import { money, dateText } from "./types.ts";
 
+export const eligibleOffers = offers.filter(
+	(o) =>
+		o.status === "potential" &&
+		o.issuerBps != null &&
+		o.issuerBps > 0 &&
+		o.issuerBps === o.merchantBps &&
+		o.issuerCapPaisa === o.merchantCapPaisa,
+);
+
 export function BankListings({
 	branch,
 	card,
@@ -35,11 +44,8 @@ export function BankListings({
 				: o.bank === card?.bank && o.product === card.product),
 	);
 	const matched = branch
-		? offers.filter(
-				(o) =>
-					o.status === "potential" &&
-					o.branches.includes(branch) &&
-					o.through >= today,
+		? eligibleOffers.filter(
+				(o) => o.branches.includes(branch) && o.through >= today,
 			)
 		: [];
 	if (!active.length && !matched.length) return null;
@@ -594,8 +600,9 @@ export function Split({
 						)}
 					</section>
 					<p>
-						Changing attendance or an order clears the affected receipt. Any
-						spare paisa go to the first participating friends in order.
+						Changing attendance keeps the receipt and recalculates each share.
+						Changing the source or order clears that receipt. Any spare paisa go
+						to the first participating friends in order.
 					</p>
 				</div>
 			</div>

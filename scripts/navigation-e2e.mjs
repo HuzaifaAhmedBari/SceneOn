@@ -62,6 +62,15 @@ try {
 	await page.getByRole("button", { name: "Edit my reply" }).click();
 	await back().click();
 	await page.getByRole("button", { name: "Edit my reply" }).waitFor();
+	await page.getByRole("button", { name: "Edit my reply" }).click();
+	await page.locator("#budget").fill("1200");
+	await page.getByRole("button", { name: "Strict" }).click();
+	await page.getByTestId("save").click();
+	const gaming = page.getByTestId("gaming");
+	await gaming.waitFor();
+	assert.equal(await gaming.getAttribute("aria-checked"), "false");
+	assert.ok(await gaming.isDisabled());
+	assert.match(await gaming.innerText(), /Not included/);
 	await back().click();
 	await home();
 
@@ -81,6 +90,26 @@ try {
 	await page.getByRole("button", { name: "Update quote or hours" }).waitFor();
 	await page.goBack();
 	await home();
+	await page.getByTestId("create").click();
+	await page.getByLabel("Number of people").fill("1");
+	await page.getByTestId("create-submit").click();
+	await page.getByTestId("name").fill("Solo");
+	await page.getByTestId("save").click();
+	await page.getByText("Everyone included has approved").waitFor();
+	await page.getByRole("button", { name: "Edit my reply" }).click();
+	await page
+		.getByRole("group", { name: "Gaming", exact: true })
+		.getByRole("button", { name: "Skip" })
+		.click();
+	await page.locator("#budget").fill("100");
+	await page.getByTestId("save").click();
+	await page.getByTestId("approve").waitFor();
+	await back().click();
+	await home();
+	const saved = page.locator(".plan-list button").filter({ hasText: "Solo" });
+	await saved.waitFor();
+	assert.match(await saved.innerText(), /Proposed/);
+	assert.equal(await saved.locator("strong").textContent(), "Dinner");
 	assert.deepEqual(errors, []);
 	console.log(
 		"Navigation passed: demo, nested venues, browser Back, editing and saved plans",

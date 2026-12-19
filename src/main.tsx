@@ -24,7 +24,7 @@ import "@fontsource-variable/bricolage-grotesque/index.css";
 import "./style.css";
 import "./prices.css";
 import type { Venue } from "../core/types.ts";
-import { venueMatcher } from "../core/venues.ts";
+import { defaultItemIndex, venueMatcher } from "../core/venues.ts";
 import { type State, activities, dateText } from "./types.ts";
 import { PlanView, VenueInfo, wa } from "./plan.tsx";
 import { SetupForm, ResponseForm } from "./forms.tsx";
@@ -91,7 +91,7 @@ function remember(id: string, remove = false) {
 }
 
 function planDate(g: State) {
-	return (g.locked || g.plans[g.chosen])?.date || g.setup.dates[0];
+	return g.plans[g.chosen]?.date || g.setup.dates[0];
 }
 function MyPlans({ open }: { open: (id: string) => void }) {
 	const [plans, setPlans] = useState<State[]>([]);
@@ -139,7 +139,11 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 			</div>
 			<div className="plan-list">
 				{plans.map((g) => {
-					const plan = g.locked || g.plans[g.chosen];
+					const plan = g.plans[g.chosen];
+					const agreed = plan && g.lockedVersion === g.version;
+					const activities = plan
+						? plan.stops.map((s) => s.venue.activity)
+						: [g.setup.anchor, ...g.setup.optional];
 					return (
 						<button type="button" key={g.id} onClick={() => open(g.id)}>
 							<span>
@@ -147,12 +151,9 @@ function MyPlans({ open }: { open: (id: string) => void }) {
 								{plan
 									? dateText(plan.date)
 									: g.setup.dates.map(dateText).join(" / ")}{" "}
-								·{" "}
-								{g.locked ? "Agreed" : plan ? "Proposed" : "Collecting replies"}
+								· {agreed ? "Agreed" : plan ? "Proposed" : "Collecting replies"}
 							</span>
-							<strong>
-								{[g.setup.anchor, ...g.setup.optional].join(" + ")}
-							</strong>
+							<strong>{activities.join(" + ")}</strong>
 							<small>
 								{[
 									plan?.stops[0]?.venue.name || g.setup.area,
@@ -229,6 +230,8 @@ function App() {
 	const [search, find] = useState("");
 	const [orders, setOrders] = useState<Record<string, number>>({});
 	const order = initial ? orders[initial.id] : undefined;
+	const listedOrder = (v: Venue) =>
+		orders[v.id] ?? (v.items.length ? defaultItemIndex(v.items) : 0);
 	const matchesSearch = venueMatcher(search);
 	const matches = venues.filter(
 		(v) => (filter === "All" || v.activity === filter) && matchesSearch(v),
@@ -449,10 +452,13 @@ function App() {
 				.replaceAll("/", "_")
 				.slice(0, 22)
 		: "";
+	const inviteDates = g?.setup.dates.map(dateText).join(" / ") ?? "";
 	const share =
 		"Join our " +
 		g?.setup.anchor.toLowerCase() +
-		" plan in Karachi. Reply privately on SceneOn.\n" +
+		" plan in Karachi" +
+		(g && g.setup.dates.length > 1 ? " · " + inviteDates : "") +
+		". Reply privately on SceneOn.\n" +
 		invite;
 	function start(v?: Venue) {
 		pick(v);
@@ -680,7 +686,7 @@ function App() {
 						<div>
 							<small>
 								<CalendarCheck />
-								Karachi · {dateText(g.setup.dates[0])}
+								Karachi · {inviteDates}
 							</small>
 							<h1>
 								{g.setup.anchor} for {g.setup.expected}
@@ -794,7 +800,7 @@ function App() {
 						<Split
 							venues={venues}
 							initial={initial}
-							order={order}
+							order={initial ? listedOrder(initial) : undefined}
 							copy={copy}
 						/>
 					) : (
@@ -849,22 +855,24 @@ function App() {
 									</h2>
 
 									<div className="price-tag">
-										<b>
-											{money(
-												Math.min(
-													...v.items.map((a) => Math.round(a.rupees * 100)),
-												),
-											)}
-										</b>{" "}
-										{v.items.length > 1
-											? "lowest listed choice"
-											: "listed per person"}
+										{v.items.length ? (
+											<>
+												<b>
+													{money(
+														Math.round(v.items[listedOrder(v)].rupees * 100),
+													)}
+												</b>{" "}
+												listed per person
+											</>
+										) : (
+											"Price not listed"
+										)}
 									</div>
 									<details>
 										<summary>Menu & directions</summary>
 										<VenueInfo
 											v={v}
-											initial={orders[v.id]}
+											initial={listedOrder(v)}
 											onOrder={(index) =>
 												setOrders({ ...orders, [v.id]: index })
 											}

@@ -1,4 +1,3 @@
-import offers from "../data/offers.json";
 import { MapLink } from "./controls.tsx";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -22,7 +21,7 @@ import {
 import { dateText, human, money, type State, type SafePlan } from "./types.ts";
 import type { Venue } from "../core/types.ts";
 import { defaultItemIndex } from "../core/venues.ts";
-import { BankListings, MenuChooser } from "./prices.tsx";
+import { BankListings, MenuChooser, eligibleOffers } from "./prices.tsx";
 import { planShareText } from "./share.ts";
 function DeclineDialog({
 	onClose,
@@ -196,6 +195,19 @@ function calendar(p: SafePlan, g: State) {
 function MapView({ p }: { p: SafePlan }) {
 	const [idx, set] = useState(0),
 		v = p.stops[idx]?.venue || p.stops[0].venue;
+	const locations = p.stops.map(
+		({ venue }) => venue.name + ", " + venue.address,
+	);
+	const directions = new URL(route(p.stops[p.stops.length - 1].venue));
+	if (locations.length > 1) {
+		directions.searchParams.set("origin", locations[0]);
+		directions.searchParams.set("travelmode", "driving");
+		if (locations.length > 2)
+			directions.searchParams.set(
+				"waypoints",
+				locations.slice(1, -1).join("|"),
+			);
+	}
 	return (
 		<div className="map">
 			<div className="chips">
@@ -210,17 +222,9 @@ function MapView({ p }: { p: SafePlan }) {
 					</button>
 				))}
 			</div>
-			<a
-				href={
-					route(v) +
-					(idx > 0 && p.stops[idx - 1]
-						? "&origin=" + encodeURIComponent(p.stops[idx - 1].venue.address)
-						: "")
-				}
-				target="_blank"
-				rel="noreferrer"
-			>
-				<MapPinned /> Open {v.name} in Google Maps
+			<a href={directions.href} target="_blank" rel="noreferrer">
+				<MapPinned /> Open {locations.length > 1 ? "full route" : v.name} in
+				Google Maps
 			</a>
 			<p>{v.address} · Check traffic before leaving</p>
 		</div>
@@ -230,10 +234,14 @@ type Act = (a: string, v?: unknown) => Promise<void>;
 function ChangeStop({
 	stop,
 	currentIndex,
+	hasPrevious,
+	hasNext,
 	act,
 }: {
 	stop: SafePlan["stops"][number];
 	currentIndex: number;
+	hasPrevious: boolean;
+	hasNext: boolean;
 	act: Act;
 }) {
 	const [selected, select] = useState("");
@@ -285,9 +293,11 @@ function ChangeStop({
 				<div className="stack">
 					{selected !== current.id && (
 						<p>
-							From current venue about {choice.near ?? "unknown"} min · previous
-							stop {choice.from ?? "unknown"} min · next stop{" "}
-							{choice.to ?? "unknown"} min
+							From current venue about {choice.near ?? "unknown"} min
+							{hasPrevious && (
+								<> · previous stop {choice.from ?? "unknown"} min</>
+							)}
+							{hasNext && <> · next stop {choice.to ?? "unknown"} min</>}
 						</p>
 					)}
 					<label>
@@ -481,11 +491,10 @@ export function PlanView({
 	};
 	const demoOffer =
 		g.demo &&
-		offers.find(
+		eligibleOffers.find(
 			(o) =>
 				o.id === "bahl-kababjees-signature" &&
 				o.through >= p.date &&
-				o.status === "potential" &&
 				o.branches.includes(p.stops[0].venue.id),
 		);
 	const summary = planShareText(p, locked, g.demo);
@@ -496,7 +505,8 @@ export function PlanView({
 			interests: {
 				...safe.interests,
 				[activity]:
-					reply.interests[activity as keyof typeof reply.interests] === "skip"
+					(reply.interests[activity as keyof typeof reply.interests] ??
+						"skip") === "skip"
 						? "yes"
 						: "skip",
 			},
@@ -699,26 +709,31 @@ export function PlanView({
 						</>
 					)}
 					{!g.declined &&
-						g.setup.optional.map((a) => (
-							<button
-								type="button"
-								key={a}
-								className="switch"
-								data-testid={a.toLowerCase()}
-								role="switch"
-								aria-checked={reply.interests[a] !== "skip"}
-								onClick={() => toggle(a)}
-							>
-								<span>
-									<ActivityIcon activity={a} />{" "}
-									{p.stops.some((x) => x.venue.activity === a)
-										? "Join"
-										: "Interested in"}{" "}
-									{a.toLowerCase()}
-								</span>
-								<i />
-							</button>
-						))}
+						g.setup.optional.map((a) => {
+							const stop = p.stops.find((s) => s.venue.activity === a);
+							const interested = (reply.interests[a] ?? "skip") !== "skip";
+							const excluded = !!stop && !stop.going && interested;
+							return (
+								<button
+									type="button"
+									key={a}
+									className="switch"
+									data-testid={a.toLowerCase()}
+									role="switch"
+									aria-checked={stop ? stop.going : interested}
+									disabled={excluded}
+									onClick={() => toggle(a)}
+								>
+									<span>
+										<ActivityIcon activity={a} />{" "}
+										{excluded
+											? a + " · Not included"
+											: (stop ? "Join " : "Interested in ") + a.toLowerCase()}
+									</span>
+									<i />
+								</button>
+							);
+						})}
 				</section>
 				{g.demo && p.exampleSplit && (
 					<section
@@ -878,7 +893,10 @@ export function PlanView({
 								)}
 							{g.approved && (
 								<strong>
-									<Check /> Approved by default
+									<Check />{" "}
+									{mine?.over || mine?.tentative || mine?.advance
+										? "You approved this plan"
+										: "Approved by default"}
 								</strong>
 							)}
 							<p>
@@ -980,6 +998,8 @@ export function PlanView({
 										key={s.venue.id + g.version}
 										stop={s}
 										currentIndex={index}
+										hasPrevious={i > 0}
+										hasNext={i + 1 < p.stops.length}
 										act={act}
 									/>
 								)}

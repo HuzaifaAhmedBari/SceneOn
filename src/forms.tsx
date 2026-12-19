@@ -1,4 +1,3 @@
-import offers from "../data/offers.json";
 import { People, Area, DateField, areas } from "./controls.tsx";
 import { useState } from "react";
 import {
@@ -11,7 +10,7 @@ import {
 } from "lucide-react";
 import type { Activity, Reply, Venue } from "../core/types.ts";
 import { defaultItemIndex, inArea } from "../core/venues.ts";
-import { MenuLines, BankListings } from "./prices.tsx";
+import { MenuLines, BankListings, eligibleOffers } from "./prices.tsx";
 import {
 	activities,
 	day,
@@ -544,9 +543,8 @@ export function ResponseForm({ g, act }: { g: State; act: Act }) {
 			"Visa Infinite Credit",
 		],
 	};
-	const matchingOffer = offers.find(
+	const matchingOffer = eligibleOffers.find(
 		(o) =>
-			o.status === "potential" &&
 			r.card?.bank === o.bank &&
 			r.card.product === o.product &&
 			s.dates.some((d) => d <= o.through) &&
