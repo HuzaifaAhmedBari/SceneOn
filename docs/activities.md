@@ -1,28 +1,32 @@
-# Karachi games and activities · December 18, 2026
+# Karachi games and activities
 
-The review covers 16 listings. Eight per-person choices at six sites have line items. Another 31 amounts describe shared equipment, separate extras, alternative durations or conditional prices. Keep those rates separate from per-person estimates. No reservation or actual receipt was verified. Except for free museum entry, no charge is complete enough here for automatic approval.
+The [catalogue](../data/catalogue.json) includes **12 listings at 11 distinct address strings** across eight areas. Nine gaming listings provide 17 choices. Three other activity listings provide three choices. Another 22 rate entries describe equipment, packages or different durations and sit outside the 20 per-person choices.
 
-## The five-friend example
+## Priced choices
 
-[Zaib Gaming in Clifton](https://www.zaibgaming.com/rates) quotes Rs 750 for **one PS5 with three controllers for one hour**. If only three of five friends play and divide that listed rate equally, those three would each add Rs 250. The two dinner-only friends would add zero. Use the final total with confirmed charges when settling. The general rate excludes the separately priced special game package. Three independent one-controller stations would instead be Rs 450 each, subject to available consoles.
+The amounts below come from the 18 December 2026 catalogue. Times are the planner’s allowances. Check capacity, availability and final charges with the venue.
 
-## Branch checks
+| Listing and source | Planned time | Listed choices in Rs |
+| --- | ---: | --- |
+| [DriveHaus](https://drivehaus.pk/) | 30 min | Static simulator 1,500 or motion simulator 2,000 |
+| [Zaib Gaming Zone](https://www.zaibgaming.com/rates) | 60 min | PS4 with one controller 350 or PS5 with one controller 450 |
+| [Arcadium by ViderGG](https://arcadium.pk/pricing/) | 60 min | PS5 with one controller 400 |
+| [Man Cave](https://mancaveclub.pk/rates/) | 60 min | Standard PC 230 |
+| [OG Gaming](https://oggaming.pk/) | 60 min | PC 200 or individual PS5 console 600 |
+| [ZeroOne Cue & Play](https://cueandplay.pk/) | 60 min | PS5 station 600 or car simulator 900 |
+| [Panda Gaming Zone](https://pandagamingzone.vercel.app/) | 60 min | Standard PC 250, Pro PC 300 or individual PS5 console 500 |
+| [Level X Gaming Arena](https://www.levelxgamingarena.com/) | 60 min | PC 200 or individual PS5 console 700 |
+| [O2 Esports](https://o2esportsgamingarena.com/) | 60 min | Mid Tier PC 200 or Platinum Lounge PC 400 |
+| [ZeroOne simulator](https://cueandplay.pk/) | 30 min | Car simulator 500 |
+| [State Bank Museum & Art Gallery](https://www.sbp.org.pk/museum/) | 90 min | Free admission. Reserve ahead for groups. |
+| [TDF Ghar](https://www.dawoodfoundation.org/tdf-ghar) | 60 min | Single admission 150. Check [group conditions](https://www.dawoodfoundation.org/doc/terms-and-conditions-for-tdf-ghar-entry.pdf) for ten or more visitors. |
 
-| Place | Evidence and limits |
-| --- | --- |
-| [DriveHaus](https://drivehaus.pk/) | The 30-minute static and motion prices remain Rs 1,500 and Rs 2,000. One hour costs Rs 3,000 or Rs 4,000. The site identifies DHA, 15 static rigs and three motion rigs. [SimCenter](https://simcenter.gg/centers/drivehaus) corroborates the street address. [Contact](https://drivehaus.pk/contact-us/) to check the slot. |
-| [Nueplex The Place and Askari 4](https://www.nueplex.com/contact.html) | The [terms](https://www.nueplex.com/termsandconditions.html) list standard and clip-on 3D glasses at Rs 450 and Rs 550. These amounts do not cover a ticket. Check the exact show and running time. |
-| [Sports Reserve, Sunset Club](https://www.sportsreserve.pk/visit) | Online hourly court rates are Rs 3,750 before 4 pm and Rs 6,000 after, between 6 am and 4 am. Confirm access, number of courts and equipment. |
-| [Arena Hit Zone](https://arena.net.pk/bowlingalley/) | The venue lists 16 lanes and free shoes. Adult entry is Rs 1,200 on the [entrance page](https://arena.net.pk/entrance-fee/) and Rs 1,300 on the [games page](https://arena.net.pk/games/). Neither is a reliable lane charge. Use a conservative common window of 3–11 pm. |
-| [MagnifiScience](https://www.magnifiscience.org/visit-info/) | Monday to Thursday and weekend prices differ. Limited entry costs Rs 800 or Rs 900, while a full pass costs Rs 1,300 or Rs 1,400. A guide costs an additional Rs 2,500 for up to ten people. Closed Fridays. |
-| [State Bank Museum](https://www.sbp.org.pk/museum) | The official indexed FAQ confirms free admission and advance group reservations. [Archived contact information](https://archive.sbp.org.pk/Museum/SiteMap.htm) supports the address and phone. Morning visits avoid the 1:30–2:30 pm break. Direct page loading failed in this review. |
-| [Zaib Gaming](https://www.zaibgaming.com/rates) | Open around the clock. One-controller PS4 and PS5 rates are Rs 350 and Rs 450. Multiple controllers on a single console have a separate rate table. Confirm advance, availability and any mandatory charges. |
-| [Arcadium](https://arcadium.pk/pricing/) | Open around the clock. PS5 hourly rates are Rs 400, Rs 700 and Rs 1,000 for one, two and four controllers respectively. Room rates and equipment are listed, but tax treatment is not explicit. |
-| [Man Cave](https://mancaveclub.pk/rates/) | A standard PC hour is Rs 230. The daytime reduction is conditional. Verify the time window and [advance](https://mancaveclub.pk/) directly. PS5 lobby and private rooms use separate rates. |
-| [RUSH Arcade](https://rusharcade.pk/games/) | Four duckpin lanes accommodate up to four each. The [FAQ](https://rusharcade.pk/faq/) states age, supervision and payment rules. The common daily interval is noon to 1 am. Confirm lane rate and available lanes. [Merchant offer list](https://rusharcade.pk/bank-discounts/) alone cannot establish eligibility. |
-| [TDF Ghar](https://www.dawoodfoundation.org/tdf-ghar) | Jamshed Quarters is the published neighbourhood. Follow the venue's map, as the footer lists the foundation office. Admission is listed at Rs 150 per person, Tuesday–Sunday, 2–10 pm. The [group reservation food minimum](https://www.dawoodfoundation.org/doc/terms-and-conditions-for-tdf-ghar-entry.pdf) applies at ten or more, above the app's group limit. |
-| [Mohatta Palace Museum](https://mohattapalacemuseum.com/Visite%20the%20Museum.html) | An older page quotes Rs 30. The [current site](https://mohattapalacemuseum.org/) supports the address but does not confirm that rate, so no ticket price enters the calculation. Check the older Tuesday–Sunday 11 am–6 pm schedule before leaving. |
-| [First Karting Centre](https://www.firstkartingcentre.com/pricing.html) | The indexed official rate sheet shows 10, 30 and 60 minute sessions at Rs 1,000, Rs 3,000 and Rs 5,000 by day, or Rs 1,200, Rs 3,200 and Rs 5,400 at night. Direct loading failed and the indexed copy was two months old. Confirm the tariff and the start of evening pricing. The listed 11 am opening overrides the earlier tariff boundary. |
-| [Chunky Monkey Sea View and Phase 4](https://chunkymonkey.com.pk/contact-us/) | The park lists distinct branch addresses and phone numbers, 4 pm to midnight daily. Ask about the exact rides, height rules and admission before planning. |
+ZeroOne’s gaming and simulator listings share a site. The State Bank Museum and TDF Ghar use date-specific windows through 31 December 2026. Both withhold 25 December from scheduling. Confirm holiday service independently.
 
-Date-specific schedules cover the rest of December. December 25 is withheld where holiday service needs confirmation. A withheld date makes no claim about the venue's actual holiday opening. Visits to museums, cinemas, parks and traditional bowling use planning allowances. Confirm the time required for a particular programme or game. No customer receipt, purchase, booking, provider call or card redemption was used.
+## Paying per player or per console
+
+The [outing demo](https://sceneon-ten.vercel.app/demo) uses individual standard PC hours at Panda Gaming Zone. Three people playing at Rs 250 each add Rs 750 in total. If one skips gaming, the other two still pay Rs 250 each.
+
+The [bill splitter](https://sceneon-ten.vercel.app/split) illustrates a shared PS5 at Zaib Gaming Zone. One hour with three controllers is listed at Rs 750 for the console, or Rs 250 per player. With two controllers the listed rate becomes Rs 650, or Rs 325 each. Enter a final receipt to replace the estimate. Once entered, the receipt stays fixed when the attendees change.
+
+Only the museum’s free admission is marked as including all charges. The other prices are estimates. No booking, equipment availability or actual bill has been verified.

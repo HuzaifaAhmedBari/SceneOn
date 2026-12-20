@@ -1,53 +1,119 @@
 # SceneOn
 
-[Open SceneOn](https://sceneon-ten.vercel.app) · [Try the 60-second demo](https://sceneon-ten.vercel.app/demo) · [Split a bill](https://sceneon-ten.vercel.app/split) · [Karachi sources](docs/catalogue.md) · [Test and release log](docs/release.md)
+**Plan a night out in Karachi without asking anyone to post their budget in the group chat.**
 
-Five friends can agree on dinner without telling the group how much each of them can spend. SceneOn collects private replies, compares times and costs in Karachi, and gives each person a bill for the stops they choose.
+SceneOn is a web app for 1–25 people. Friends use one invite link to say when they’re free, what they’d like to do and how much they can spend. SceneOn suggests an itinerary and shows each person an estimate for the stops they’ll join. No account or app installation is required.
 
+[Open SceneOn](https://sceneon-ten.vercel.app/) · [Try the 60-second demo](https://sceneon-ten.vercel.app/demo) · [Browse Karachi venues](https://sceneon-ten.vercel.app/venues) · [Split a bill](https://sceneon-ten.vercel.app/split)
 
-## Try it
+[How it works](#how-it-works) · [Data and privacy](#data-and-privacy) · [Run locally](#run-locally) · [Deploy](#deploy-on-vercel-with-supabase) · [Design and credits](#design-and-credits)
 
-**Demo.** Join four sample friends for Kababjees Do Darya, Panda Gaming Zone and Soft Swirl in DHA. Before card savings the listed order is Rs 1,729 per participant joining all three stops. The demo assumes one guest confirms the Bank AL Habib Visa Signature Debit offer for the dinner order. Toggle it off to compare. Maps, menu sources and estimates use real listings. Replies and card eligibility are simulated.
+## What SceneOn does for you
 
-**Real outing.** Plan for 1–25 people. Choose a time, area and activity. Share the short invite privately. Each friend joins from a separate browser. Prices start with listed amounts, with optional all-in quotes. Strict caps use the full amount before discounts. Eligible Bank AL Habib cardholders can confirm a matching Kababjees offer before applying it to an estimate. Review the bill, itinerary and sharing tools separately. Check final charges and timing with each venue.
+- **Organizing the outing?** Propose dates and activities, collect private replies and share one plan with times, a route and a group estimate.
+- **Joining friends?** Set a spending limit, choose which stops to join and see your own share. You can sit out the plan, keep viewing it and rejoin later.
+- **Settling up?** Enter the final receipt for each stop in the separate bill splitter. Only the people who joined that stop share its cost.
 
-**Split a bill.** Start with [five friends](https://sceneon-ten.vercel.app/split) or a blank receipt. Five burger meals at Rs 1,189 plus a three-controller hour at Rs 750 come to Rs 6,695 before unconfirmed charges. Two people owe Rs 1,189 each and three owe Rs 1,439 each. Change the participants at any stop or add separate orders. Enter each final receipt after tax, service and discounts to settle the exact amount. This calculator runs in your tab. Sharing the copied list reveals the names and amounts you entered.
+### Try it with five friends
 
-**[Karachi catalogue](https://sceneon-ten.vercel.app/venues).** The December 18 source check covers 96 priced listings in 31 areas, with 396 orders and activities. Chain and delivery menus are estimates. Check local prices and branch availability before leaving. Explore [food](docs/food.md), [activities](docs/activities.md) and [card terms](docs/offers.md). Only free museum admission met the complete-price threshold. For paid outings, listed prices are leads. Use the contact and question provided, then enter the branch's confirmed all-in quote. Two matching issuer and merchant rate/cap pairs can appear privately as potential savings for a willing attendee with the corresponding product. Additional bank listings for Xander’s, Del Frio, Espresso and Nando’s show caps and expiry dates without reducing estimates. No payment is processed. [Coverage](docs/coverage.md) · [Price checks](docs/pricing.md) · [Scoring and constraints](docs/optimizer.md)
+In the [demo](https://sceneon-ten.vercel.app/demo), join four sample friends for dinner at Kababjees Do Darya, gaming at Panda Gaming Zone and dessert at Soft Swirl. Keep the default choices to start, then switch off gaming. Your estimate drops by **Rs 250**. The other players still pay for their own gaming sessions.
+
+| Your stops | Dinner | Gaming | Dessert | Your estimate |
+| --- | ---: | ---: | ---: | ---: |
+| All three | Rs 951.20 | Rs 250 | Rs 290 | **Rs 1,491.20** |
+| Dinner and dessert | Rs 951.20 | — | Rs 290 | **Rs 1,241.20** |
+
+The demo uses listed Karachi prices and simulated replies. It assumes a friend confirms a 20% dinner discount. Switch off the offer and the full three-stop estimate becomes **Rs 1,729**. Final charges depend on the venue.
+
+## How it works
+
+1. **Make a plan.** Choose one main activity and up to two more. Pick a date or a range of up to seven days, a preferred start time and, optionally, an area or branch.
+2. **Invite friends.** Share the link privately through WhatsApp, copy it or use your device’s share menu. Each person replies in their own browser and chooses a spending limit.
+3. **Review the suggestion.** SceneOn compares attendance, timing, spending limits and travel between stops. It explains when an activity won’t fit. The host can swap a stop, compare nearby prices and travel estimates, or enter a confirmed quote. The schedule and shares update together.
+4. **Agree and share.** Participants are included by default when the plan fits. Spending above a preference, tentative attendance and advancing a card payment require confirmation. Review **Bill**, **Itinerary** and **Share** to see the costs, open the full route in Google Maps, copy the plan or export a personal calendar file. Group agreement doesn’t reserve a venue.
+5. **Plan again.** Today’s and upcoming outings appear under **Your plans**. After an outing’s date passes in Karachi, find it under **Past plans**. Select **Plan again** for an editable draft on the next occurrence of the same weekday. It reuses the group size, activities, preferred time and available main branch. Friends reply again, and previous quotes and approvals stay with the old plan.
+
+### Choose a spending limit
+
+| Setting | What happens if you prefer to spend Rs 2,000 |
+| --- | --- |
+| **Strict** | The planner keeps your estimate within Rs 2,000. |
+| **Custom** | You can set a higher ceiling, such as Rs 2,400. You still confirm anything over Rs 2,000. |
+| **Flexible** | You can review suggestions above Rs 2,000 without setting a maximum. You decide whether to accept. |
+
+### How estimates work
+
+SceneOn uses a confirmed group quote first, then a chosen menu order. Otherwise it sorts the branch’s listed choices by price and picks the **30th percentile**. With eight choices, that means the third cheapest actual order. You can see the order behind the estimate. Strict limits use the price before conditional savings.
+
+The planner estimates driving time from local area and venue coordinates. Check traffic, opening hours and final charges before leaving. For exact splits after the outing, use [the bill splitter](https://sceneon-ten.vercel.app/split). It runs in the current tab and divides each receipt down to the last paisa.
+
+[How plans are ranked](docs/optimizer.md) · [Pricing examples](docs/pricing.md) · [Card eligibility](docs/offers.md)
+
+## Data and privacy
+
+### Karachi catalogue
+
+The [catalogue](data/catalogue.json) contains **96 priced listings** across **31 areas**, with **84 distinct addresses as written** and **396 menu orders, tickets or activity rates**. One place can have several listings, such as dinner and dessert. A chain menu can appear at multiple branches. The area picker offers 90 choices because a trip can start in a neighbourhood that has no listed venue.
+
+| Category | Listings | Priced choices |
+| --- | ---: | ---: |
+| Dinner | 31 | 126 |
+| Coffee | 20 | 126 |
+| Dessert | 33 | 124 |
+| Gaming | 9 | 17 |
+| Other activities | 3 | 3 |
+| **Total** | **96** | **396** |
+
+The source records are dated **18 December 2026**. Published menus and delivery prices can differ from a final bill. Only the State Bank Museum’s free admission is marked as including all charges. Paid stops can use listed estimates without a quote.
+
+Of five bank and merchant comparisons, two Kababjees card products have matching rates and caps. A willing cardholder must confirm eligibility before an offer can reduce a group estimate. Seven additional bank listings are informational. SceneOn does not accept payments or verify cards with a bank.
+
+[Coverage and counting rules](docs/coverage.md) · [Source ledger](docs/catalogue.md) · [Food and drinks](docs/food.md) · [Games and activities](docs/activities.md)
+
+### What gets stored
+
+| Where | What it holds |
+| --- | --- |
+| Your browser | Group IDs, a theme preference and a session cookie that identifies your seat. History is specific to this browser. **Remove from history** forgets the entry here and leaves the group intact. |
+| Group database | Setup, participant replies, approvals and plan changes. Real groups expire 65 days after creation. Demo groups expire after two hours. |
+| Bill splitter | Names, attendance and receipts in the open tab. Copying the split includes names and amounts. |
+
+Friends can see nicknames, attendance counts, stops and group totals. Each person receives their own budget and share privately. Small groups may still be able to infer individual costs. Keep invite links private. Participants can leave and the host can delete the group.
 
 ## Run locally
 
-Use Node 24 and a Git checkout. Install Chrome for browser tests. There is no account or paid integration requirement for the default flow.
+Use **Node.js 24**, npm and a Git checkout. Local development uses SQLite and needs no Supabase or Google Maps credentials.
 
 ```sh
+git clone https://github.com/HuzaifaAhmedBari/SceneOn.git
+cd SceneOn
 npm ci
-npm run verify
+npm run build
 npm start
 ```
 
-Open http://localhost:4173. The server creates an ignored SQLite file and applies [the migration](drizzle/0000_groups.sql) on startup. Set DB_FILE for a separate database. The catalogue is a build-time seed and demo records are created per session. Rebuild after edits. In a second terminal run the following checks.
+Open [localhost:4173](http://localhost:4173). The server applies the [SQLite schema](drizzle/0000_groups.sql) and creates an ignored `private.sqlite` file. Set `DB_FILE` or `PORT` to change those defaults. Rebuild after edits, or use `npm run dev` to build and start together.
 
-```sh
-npm run test:e2e
-npm run audit:data
-```
+| Check | Command |
+| --- | --- |
+| Build, type checking, lint, automated tests and data audit | `npm run verify` |
+| Catalogue counts and pricing checks only | `npm run audit:data` |
+| Chrome checks with the local server running | `npm run test:e2e` and `npm run test:navigation` |
 
-Use CHROME_CHANNEL to change the test browser. For deployed checks set BASE_URL to the HTTPS origin without a trailing slash. Run npm run test:live to check the deployed commit and catalogue. Its second part intentionally fails closed until LIVE_MAPS=1, MAPS_SERVER_KEY and MAPS_REQUEST_LIMIT are set. This separate server-side diagnostic accepts 1–12 calls including retries. A full two-branch probe needs at least five requests. Configure billing, quotas, key restrictions and alerts before enabling it. No Maps credentials are shipped. [Google Text Search](https://developers.google.com/maps/documentation/places/web-service/text-search), [Place Details](https://developers.google.com/maps/documentation/places/web-service/place-details), [route matrix](https://developers.google.com/maps/documentation/routes/compute_route_matrix) and [data policies](https://developers.google.com/maps/documentation/places/web-service/policies) govern that experiment. The app opens [Google directions links](https://developers.google.com/maps/documentation/urls/get-started) and labels the fictional route illustration.
+Run browser checks from a second terminal with Chrome installed. Use a disposable local database for navigation tests. See the [release and test guide](docs/release.md) for deployment checks and the optional Maps diagnostic.
 
-## Privacy and deployment
+## Deploy on Vercel with Supabase
 
-Vercel builds the Vite frontend and bundles the server API with npm run build:vercel. Only production functions use DATABASE_URL. Use a dedicated Supabase transaction pooler login with the permissions in [supabase.sql](supabase.sql) and the public Supabase root certificate. Keep credentials in Vercel Secrets. The app does not use the Supabase Data API. Local development uses SQLite.
-
-Membership is checked against a hashed, HttpOnly browser session. Invite tokens are kept in URL fragments. The group row is updated atomically against its revision. Groups expire after 65 days, demos after two hours. Owners can delete groups. Participants can remove their own responses. Shared totals can reveal individual amounts in small groups.
-
-The health endpoint checks database access and reports the Git revision. Verify a new release by creating, reading and deleting an isolated test plan. Set BASE_URL to the production origin for deployed browser checks.
+1. Create a Supabase project and a dedicated PostgreSQL login named `sceneon_app` with a generated password. Run [supabase.sql](supabase.sql) once as the database owner to create the schema, tables and access policies.
+2. Import the repository into Vercel. Set `DATABASE_URL` in the server environment to the Supabase transaction pooler connection string for that login. Keep credentials out of Git and browser variables. Use a separate database for previews if you enable them.
+3. Deploy from the repository root. [vercel.json](vercel.json) runs `npm run build:vercel`, serves `dist/client` and includes the server bundle from `dist/function`. The API connects directly to PostgreSQL over TLS.
+4. Check [production health](https://sceneon-ten.vercel.app/api/health) or the equivalent path on your deployment. Look for the deployed Git revision and `"storage": "supabase"`. Check `/api/catalogue` and try the demo in a fresh browser.
 
 ## Design and credits
 
-The main interface uses deep plum (#261832) for text and primary actions, red-orange (#C63B18) for emphasis, and lime (#D4F376) for selected states and savings. Warm paper and white provide neutral surfaces. A Karachi rooftop illustration and itemized receipt connect the outing to its cost.
+SceneOn uses deep plum (`#261832`) for its primary light-theme controls, red-orange (`#C63B18`) for emphasis and lime (`#D4F376`) for selections and savings. It follows the device theme initially and offers a one-click toggle. The bill, route and sharing controls are separated so friends can check one decision at a time on a phone.
 
-Codex implemented the interface, planner, tests and source checks with AI assistance. The rooftop illustration was generated for SceneOn. DM Sans and Bricolage Grotesque are bundled via Fontsource. Icons are from Lucide. No pilot, receipt, human review or merchant partnership is implied.
-
-Your plans lists active outings in this browser after a membership check. Only group IDs are stored in the local list. The session cookie is required to reopen them. Leaving a group removes its entry. There is no account sync.
-
-The host can change an individual stop from the itinerary. Nearby options show menu prices and estimated driving times. Changing a stop recalculates everyone’s share. Approval is automatic by default. Participants still confirm spending above their preferred budget, tentative attendance or covering a card payment. Changes that cannot fit the current time or hard spending limits are rejected.
+- **Type and icons** — [Bricolage Grotesque](https://fontsource.org/fonts/bricolage-grotesque) and [DM Sans](https://fontsource.org/fonts/dm-sans) via Fontsource, with [Lucide](https://lucide.dev/) icons.
+- **Illustration and development** — The rooftop illustration was generated for SceneOn. Codex assisted with research, implementation, interface design, testing and documentation.
+- **Location data** — Approximate starting points adapted from [pak-geodata](https://github.com/sohaibbinmohsin/pak-geodata/blob/main/data/areas/sindh/karachi.json), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Prices and offers** — Venue, menu and bank sources are credited in the [source ledger](docs/catalogue.md). Listings do not imply a commercial partnership.

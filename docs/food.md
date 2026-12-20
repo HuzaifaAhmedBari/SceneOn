@@ -1,6 +1,35 @@
-# Karachi food menu review · December 18, 2026
+# Karachi food and drinks
 
-Codex reviewed the publishers below in the 04:12–04:18 PKT window. No branch was called. These are **27 food locations and 172 location/order combinations**. Repeated brand menus count at each relevant location. The count does not establish 172 independently priced bills. Items represent one order of each line per person. Sharing large portions or changing add-ons will change the total. Conservative hours use the common daily window across the published schedule. Recheck holidays, last orders, access and availability.
+[Browse the menus](https://sceneon-ten.vercel.app/venues) · [All source records](../data/catalogue.json) · [Pricing checks](pricing.md)
+
+The 18 December 2026 snapshot contains **84 food and drink listings at 73 distinct address strings**. Together they offer **376 priced orders** across 30 venue areas.
+
+| Category | Listings | Orders |
+| --- | ---: | ---: |
+| Dinner | 31 | 126 |
+| Coffee | 20 | 126 |
+| Dessert | 33 | 124 |
+
+An order can contain several menu lines. A repeated chain menu counts once for each listed branch. Prices can come from a branch menu, a chain’s ordering site, a delivery platform or a menu directory. Check the source and branch before relying on a dine-in price. Tax, service, size upgrades and availability may vary.
+
+## Expanded catalogue
+
+These 57 listings add 204 choices to the original source review below. The linked pages are examples. Each listing carries its own source URL and notes.
+
+| Source or brand | Listings | Orders | What is included |
+| --- | ---: | ---: | --- |
+| [Soft Swirl](https://softswirlpk.com/category/Swirls-432475) | 12 | 48 | Four swirl choices per branch |
+| [Sweet Creme on Foodpanda](https://www.foodpanda.pk/restaurant/axi1/sweet-creme-dha-phase-6) | 8 | 24 | Delivery starting prices, with branch and size differences possible |
+| [Nando’s](https://www.nandos.pk/eat/menu) | 10 | 35 | Dinner and dessert at five branches |
+| [Loop Coffee Co.](https://menumoment.com/2104/loop-coffee-co-menu-in-karachi/) | 4 | 20 | Five choices per location from a menu directory |
+| [Melbrew](https://order.melbrewcoffee.com/) and [Espresso](https://orders.espresso.pk/product/espresso) | 6 | 12 | Three listings for each brand |
+| [The Dera](https://thederarestaurant.com/), [Cafe Nu](https://cafenuofficial.com/menu), [Saltanat](https://saltanatrestaurant.com/menu/) and [Karachi Fried House](https://karachifriedhouse.pk/branches/burns-road) | 9 | 28 | Several activities at the same restaurant |
+| [Mr. Cone](https://mrcone.pk/), [Melado](https://melado.com.pk/branches/karachi) and [Superger](https://superger.pk/menu/) | 4 | 22 | Two Mr. Cone branches, one dessert listing and one burger listing |
+| [Chipy](https://chipyeat.com/), [Sufraq](https://sufraq.com/best-bbq-in-karachi/), [Hot n Roll](https://hotnrollgulshanofficial.wordpress.com/) and [Mario’s](https://www.foodpanda.pk/restaurant/c3mx/marios-burger-and-noodles-c3mx) | 4 | 15 | Four dinner menus |
+
+## Original source review
+
+The initial review covered 27 listings and 172 orders. The notes below describe that batch. Codex checked published material without calling branches or collecting receipts.
 
 | Publisher | Locations and evidence | Findings |
 |---|---|---|
@@ -14,4 +43,6 @@ Codex reviewed the publishers below in the 04:12–04:18 PKT window. No branch w
 | Rangoli | [Arena buffet](https://arena.net.pk/rangolibuffet/) | Rs 3,513.89 per adult plus tax. Only the early 7:30–9:30 pm sitting was used. No coupon was applied. |
 | Cheese O’Clock | [Counter menu](https://www.cheeseoclock.net/menu) | Rs 900 time-limited combo and student slice options of Rs 350 or Rs 450 with drink. Listed prices include tax. Verify pickup, eligibility and availability. No dine-in seating assumed. |
 
-All 172 order totals reconciled to the component amounts in integer paisa. Exact prices paid remain unmeasured. No automatic discount, all-in branch claim, live inventory or human validation is implied.
+## How to use the prices
+
+A listing starts with its 30th-percentile order. At Kababjees Do Darya, the third cheapest of eight listed orders is Rs 1,189. A different menu choice or a group quote can change the estimate. The [bill splitter](https://sceneon-ten.vercel.app/split) accepts final receipts when the group knows the actual charges.

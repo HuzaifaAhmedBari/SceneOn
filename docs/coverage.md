@@ -1,35 +1,35 @@
-# Karachi coverage · 18 December 2026
+# Karachi coverage
 
-The [source ledger](catalogue.md) covers **43 listings at 42 addresses**. Rangoli and Hit Zone share a site in Karsaz. A location can have several prices, and some branches share a menu. These are checks of published material by Codex. Availability, last orders, holidays and final bills require direct confirmation.
+[Browse venues](https://sceneon-ten.vercel.app/venues) · [Source ledger](catalogue.md) · [Pricing checks](pricing.md)
 
-| Evidence | Coverage |
-|---|---|
-| Location supplied by the publisher | 43 of 43, including some approximate addresses |
-| Common opening window | 34 of 43 |
-| Per-person options | 33 of 43 |
-| Food | 172 orders across 27 listings |
-| Activities | 8 tickets or individual rates at 6 of 16 listings, plus 31 alternative or conditional rates |
-| Complete for automatic pricing | Free State Bank Museum admission only. Confirm group reservations. |
-| Discounts | Five comparisons, two rate and cap matches, zero active for real checkout |
-| Consented receipts | Zero. Checkout accuracy is unmeasured. |
+The catalogue dated **18 December 2026** has **96 listings**, **84 distinct address strings**, **31 venue areas** and **396 priced choices**. All 96 listings have at least one price, including free admission. The published catalogue matched the [repository data](../data/catalogue.json) at app revision `b9cc96c`.
 
-[See price checks](pricing.md) and [try the editable split](https://sceneon.shibi-4474.chatgpt.site/split).
+| Category | Listings | Priced choices | Listings with regular hours |
+| --- | ---: | ---: | ---: |
+| Dinner | 31 | 126 | 21 |
+| Coffee | 20 | 126 | 11 |
+| Dessert | 33 | 124 | 6 |
+| Gaming | 9 | 17 | 7 |
+| Other activities | 3 | 3 | 1 |
+| **Total** | **96** | **396** | **46** |
 
-Nearby candidates include [Bar.B.Q Tonight](https://www.barbq-tonight.com/branches) and [Coffee Wagera](https://coffeewagera.com/locations/) at Boat Basin, and Bar.B.Q Tonight and [Ideas Cafe](https://ideascafe.com/pages/reservation) at Dolmen Mall Clifton. In DHA Phase 8, [DriveHaus](https://drivehaus.pk/) and [Nueplex](https://www.nueplex.com/contact.html) are candidates for a second stop. Location names do not establish walking times or accessible routes.
+## How to read these figures
 
-## Live provider experiment
+- A **listing** is one catalogue ID. Café Nu, for instance, has dinner, coffee and dessert listings at the same address. Nando’s has separate dinner and dessert listings for five branches. Several businesses may also share a broad address.
+- A **priced choice** is one entry in a listing’s `items` array. A meal with a burger and drink counts once. A chain order repeated at five locations counts five times. The 22 additional shared, conditional or alternative activity rates in `rates` are counted separately.
+- **Regular hours** count records with a stored `hours` interval. Two further listings have date-specific schedules for December 2026. Hours can be unknown, out of date or overridden by holiday exceptions. Check with the branch.
+- The [area picker](../src/controls.tsx) offers 90 starting or search areas. Only 31 distinct `area` values occur in the venue catalogue. Being able to choose a starting area does not guarantee a venue there.
 
-**Blocked.** No restricted Google server key or approved billing allowance was available in the development environment. Zero Places searches, zero place-detail requests and zero matrix elements were attempted for this report. The catalogue is independently maintained. It contains no Google ratings, location IDs, photographs, cached directions or Google price data.
+## What the app can estimate
 
-| Planned measurement | Observed sample | Finding |
-|---|---:|---|
-| Search name, address, map position and ambiguous matches | 0 | Unmeasured |
-| Price range, currency, price level and basket comparison | 0 | Unmeasured |
-| Current and regular hours, website and rating | 0 | Unmeasured |
-| Ordered route pairs, status, distance and duration | 0 | Unmeasured |
+**Prices.** The [food and drink guide](food.md) covers 376 orders across 84 listings. The [activities guide](activities.md) covers 20 choices across 12 listings. Free admission to the State Bank Museum is the only record marked as including every charge. Paid outings can use listed estimates or optional all-in quotes.
 
-Absence, invalid currencies, malformed JSON fields, partial fields and unmatched branches are separate future counts. All are undefined with a zero denominator. Do not report 0% missing or 100% service success. With authorization, use a production-scoped quota and expense alert, start with Kababjees Do Darya and the two Clifton Bar.B.Q Tonight branches, and manually check ambiguous map positions. Record only permitted operational aggregates and approved place identifiers. Compare returned ranges to [the actual basket definitions](pricing.md). Never promote a price level into a rupee estimate. Review the current [Places policies](https://developers.google.com/maps/documentation/places/web-service/policies), [fields](https://developers.google.com/maps/documentation/places/web-service/data-fields) and [matrix contract](https://developers.google.com/maps/documentation/routes/compute_route_matrix) before enabling a new field.
+**Card savings.** Five comparisons include two matching rate and cap pairs. Seven additional bank listings offer information only. See [card terms](offers.md) for confirmation requirements and expiry dates.
 
-## What works without paid services
+**Travel.** The planner estimates time between stops using local coordinates. Google Maps opens the route on request. The app does not fetch live traffic, ratings or branch inventory. An unknown connection gets a 30-minute planning allowance.
 
-The local list, source links and branch-specific estimates remain available without Places. Use the timeline, branch address and external directions link when mapping is unavailable. Unverified transfers require a user-supplied buffer or a new route check. The planner needs an all-in organizer quote for incomplete paid stops. A group quote applies only to that outing and carries no new endorsement of that branch. Bank leads stay out of real checkout. The synthetic demo keeps separate venues and a fictional capped card. Structured scheduling and arithmetic need no language model.
+## Evidence limits
+
+The audit checks listed amounts and simulated discounts. There are no comparable customer receipts in the dataset, so final-bill accuracy remains unmeasured. A proposed [pilot](pilot.md) describes how to collect evidence with consent.
+
+The initial provider experiment made zero paid requests. No live Places or route-matrix quality metrics are available. The separate [provider diagnostic](release.md#optional-maps-diagnostic) is unnecessary for normal planning.

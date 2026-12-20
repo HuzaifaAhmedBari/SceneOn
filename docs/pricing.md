@@ -1,10 +1,20 @@
-# Pricing validation · Karachi
+# Pricing and validation
 
-**Scope.** Fifteen arithmetic checks passed on 18 December 2026. These are listed-price comparisons against calculations made separately from the application, using the same public menus. No independent human reviewer or receipt was available. **Actual checkout accuracy is unmeasured.**
+## How a price is chosen
+
+The catalogue, main recommendation and alternatives use the same [menu selection rule](../core/venues.ts). SceneOn sorts each listing’s orders by price, keeps menu order for ties and selects rank `ceil(0.30 × number of choices)`, counting from one. This always selects an actual listed order. With one to three choices, the first rank is the lowest price.
+
+For example, Kababjees Do Darya has eight orders. The three lowest prices are Rs 985, Rs 1,045 and Rs 1,189. The suggested order is the third, a Zinger meal and drink at Rs 1,189. Selecting the Rs 985 tikka order changes the estimate. An all-in organizer quote for that branch takes precedence over either menu price.
+
+The planner uses the same order for everyone attending a stop. The separate bill splitter can use different rows for different orders. Receipt amounts stay fixed when attendance changes. Changing the price source or menu order clears the affected receipt.
+
+## What has been checked
+
+The [data audit](../scripts/audit.ts) checks the line arithmetic across 396 listed choices, then compares 15 selected subtotals with saved references. It also runs 25 simulated card checks. No independent human reviewer or comparable receipt was available. **Actual checkout accuracy is unmeasured.**
 
 ## Frozen calculations
 
-The original ten rows of the [reference file](../data/validation.json) were written before the catalogue and the validator at 22:18 PKT. Its original SHA-256 is `30a164c2ea57c1d9ae620747816cc867824cd2507f6d115b8497c5bcb6410f68` with LF line endings. The initial set covers ten unique branch and basket combinations at five venues. The two Kababjees branches share a menu. Those six cases exercise quantities and branch binding, with only three independent recipes.
+The first ten rows of the [reference file](../data/validation.json) form the original arithmetic test set. The initial set covers ten unique branch and basket combinations at five venues. The two Kababjees branches share a menu. Those six cases exercise quantities and branch binding, with only three independent recipes.
 
 | Branch and basket | Calculation in Rs | Reference | Observed |
 |---|---:|---:|---:|
@@ -31,9 +41,9 @@ Five December 18 regression cases were added after the source review. A repeated
 
 Run `npm run audit:data` to check individual integer-paisa lines, sums and the frozen totals. Every example assumes one order or ticket per person without discounts. Estimates omit transport, optional tips, upgrades and extras. Where tax or a required fee is unresolved, values in this table are **subtotals only**. No arithmetic discrepancies appeared on the first run. Preserve the original evidence and record failures before modifying any expectations.
 
-- [Kababjees restaurant menu](https://kababjees.com/Layout-karachi-%28Do-Darya-Millat-Falcon.pdf) PDF pages 4, 8, 11 and 12. The lighter basket uses a quarter chicken tikka, plain naan and small water. The middle choice uses a Zinger burger with its included fries and slaw plus a soft drink. The higher basket uses Karachi malai boti, garlic naan and fresh lime. Each side is individual. The [separate Highway menu](https://kababjees.com/Layout-karachi-Highway.pdf) was visually checked on the same pages. These are order alternatives, with no statistical range implied.
+- [Kababjees restaurant menu](https://kababjees.com/Layout-karachi-%28Do-Darya-Millat-Falcon.pdf) PDF pages 4, 8, 11 and 12. The lighter basket uses a quarter chicken tikka, plain naan and small water. The burger example uses a Zinger burger with its included fries and slaw plus a soft drink. The higher basket uses Karachi malai boti, garlic naan and fresh lime. Each side is individual. The [separate Highway menu](https://kababjees.com/Layout-karachi-Highway.pdf) was visually checked on the same pages. These are order alternatives, with no statistical range implied.
 - [DriveHaus](https://drivehaus.pk/) lists 15 static and three motion machines. A simulator is reserved for each player in the 30-minute calculation. The example uses two motion machines. Confirm simultaneous inventory, hours and fees.
-- [LalQila](https://lalqila.com/karachi/dinner-menu/) includes taxes. Drinks and service policy still need a check for the selected sitting. [Rangoli](https://arena.net.pk/rangolibuffet/) lists tax separately. Its two game coupons have conditions, so they never reduce a separate bowling estimate automatically.
+- [LalQila](https://lalqila.com/karachi/dinner-menu/) includes taxes. Drinks and service policy still need a check for the selected sitting. [Rangoli](https://arena.net.pk/rangolibuffet/) lists tax separately. The listed price excludes any value from conditional game coupons.
 - [Cheese O’Clock](https://www.cheeseoclock.net/menu) shows a tax-inclusive Rs 900 Nashville combo. Counter pickup, limited duration and unverified seating prevent a dine-in claim. The [State Bank Museum](https://www.sbp.org.pk/museum/) explicitly offers free admission, with advance group reservations. Its zero admission has no meaningful percentage-error denominator.
 
 ## Offer checks
@@ -48,7 +58,7 @@ Issuer and merchant links, caps and unresolved terms are in [the review ledger](
 | Bar.B.Q Tonight Visa Signature debit | 20% | 800 | 2,000 | 2,000 | 0 | 0 |
 | Bar.B.Q Tonight Visa Platinum debit | 15% | 600 | 1,500 | 1,500 | 0 | 0 |
 
-All 25 results matched the table. For instance, Rs 12,000 at 20% gives Rs 2,400 before the Rs 2,000 ceiling. These tests provide no evidence about tax order, minimum spend, remaining frequency limits or merchant acceptance.
+All 25 results matched the table. Only two matching products qualify for a user-confirmed estimate in the app. See [card savings](offers.md). For instance, Rs 12,000 at 20% gives Rs 2,400 before the Rs 2,000 ceiling. These tests provide no evidence about tax order, minimum spend, remaining frequency limits or merchant acceptance.
 
 ## What remains unmeasured
 

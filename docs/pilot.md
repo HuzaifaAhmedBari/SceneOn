@@ -1,7 +1,17 @@
-# Consent-based trial
+# Proposed group trial
 
-Ask 5–10 groups who already want to plan a real outing to opt in. Request separate permission before recording or quoting anyone. Give the organizer the public home link, with no instructions on which venue to choose. Each organizer creates a unique group. Exclude developers, demos and resets.
+This is a study plan. SceneOn has no published pilot results or verified customer receipts.
 
-For each consenting group, record an anonymous study ID, whether they started, whether at least two friends replied, whether they approved and locked, whether someone opted out of a stop and any volunteered reason for abandonment. Time from first form display to saved response and from creation to lock. Report medians with the number of completed observations. Use all consenting real groups that started as the denominator for lock rate. Never record invitation secrets, budgets, card types or raw private replies.
+## Recruit and observe
 
-Afterward ask “What would you still need to ask in WhatsApp?” and “Would you use this for your next outing?” Obtain consent for every anonymized quote and describe a specific resulting change. Label projected savings separately from discounts on receipts. Without a matching receipt, leave actual spending accuracy unmeasured.
+Invite 5–10 groups who already want to plan a real outing. Ask each group for consent and request separate permission before recording or quoting anyone. Give each organizer the [home link](https://sceneon-ten.vercel.app/) and let them choose their own venues. Exclude developers, demos and resets.
+
+Use an anonymous study ID for each group. Record whether planning started, at least two friends replied, a proposal appeared, the plan reached **Plan agreed**, or anyone skipped a stop or opted out. Record a reason for abandonment only if volunteered.
+
+## Measure outcomes
+
+- Measure time from opening the reply form to saving a response and from creating the outing to group agreement. Report medians alongside sample sizes.
+- Divide agreed plans by all consenting real groups that started. Record explicit confirmations separately because routine approval is automatic.
+- Distinguish group agreement from a visit or booking. Only compare estimates with final amounts when participants volunteer a comparable receipt. [Pricing validation](pricing.md) describes the comparison.
+
+Ask “What would you still need to ask in WhatsApp?” and “Would you use this for your next outing?” Obtain permission for each anonymized quote. Keep names, invitation secrets, budgets, card types and private replies out of the study log.

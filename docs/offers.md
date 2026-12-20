@@ -1,6 +1,19 @@
-# Card discounts · 18 December 2026
+# Card savings in SceneOn
 
-**Five comparisons, two matching rate and cap pairs, zero confirmed redemptions.** At 04:15 PKT Codex compared Bank AL Habib publications with restaurant sheets. Approval and group totals exclude every card saving from this batch. The first two offers support private estimates for willing, matching cardholders only. One unverified percentage and two historical conflicts stay hidden.
+The [comparison file](../data/offers.json) contains five Bank AL Habib comparisons. Two have matching rates and caps. A separate [issuer file](../data/issuer-listings.json) contains seven information-only listings. No card has been charged and no redemption has been verified as part of this dataset.
+
+## When savings appear
+
+1. A guest chooses the bank and exact product in their private reply and indicates whether they can cover the eligible payment. SceneOn never asks for a card number, PIN or banking credentials.
+2. A matching dinner offer may be shown privately as a potential saving. This preview checks a seven-day source window and does not affect anyone’s bill.
+3. For an eligible guest who confirms that the offer covers the whole order, the planner can apply one matching, unexpired rate and cap to a listed dinner estimate. The person must attend that stop. A group quote already includes charges and does not get another discount.
+4. The planner tests hard spending limits against the full price. The person advancing the payment must confirm that commitment. Check the actual receipt before settling up.
+
+For example, five Rs 1,189 Kababjees orders total Rs 5,945. A confirmed 20% estimate saves Rs 1,189, below the Rs 2,000 cap. That brings dinner to Rs 4,756, or Rs 951.20 each. The [demo](https://sceneon-ten.vercel.app/demo) simulates the cardholder’s confirmation.
+
+## Bank and restaurant comparisons
+
+The 18 December 2026 review found two matches at Kababjees. The Visa Platinum Debit entry lacks an issuer percentage, so the app offers no confirmation checkbox for it. The two conflicting Bar.B.Q Tonight records also stay out of estimates.
 
 Restaurant and bank rows below give the percentage and maximum discount in rupees. Dates are issuer-listed end dates. No campaign start date is assumed.
 
@@ -19,6 +32,22 @@ Restaurant and bank rows below give the percentage and maximum discount in rupee
 - Compare the hypothetical saving with the full-price exposure. On Rs 11,000 of entirely eligible spend, 20% reaches Rs 2,200 before the Rs 2,000 cap. A 15% offer gives Rs 1,650 before the Rs 1,500 cap. Actual eligible spend, taxes and service, minimum order, valid days, party size, cardholder history and successful redemption remain unverified. Do not request payment credentials.
 - The Bar.B.Q Tonight overlap covers Boat Basin and Dolmen Mall Clifton. The historic restaurant sheet limited those terms to Friday through Sunday. It no longer reliably opens at the original address. Its indexed contents document a historical discrepancy only.
 - Some direct requests for the bank's product-specific pages were rejected. The review used indexed issuer publications for those branch lists and the Mastercard offer, and separately checked the bank's [Kababjees Signature page](https://www.bankalhabib.com/discounts/kababjees_restaurant_signature) and [Bar.B.Q Tonight Signature page](https://www.bankalhabib.com/discounts/bar_bq_tonight_signature). The two debit pages and the Kababjees regional PDF opened directly. The card issuer may revise its terms. No venue, bank or customer was contacted.
+
+## Bank-only listings
+
+These terms are stored for reference and do not reduce the estimated bill. Open the issuer link to check eligible branches and restrictions. The app filters by the listed expiry date.
+
+| Brand | Bank AL Habib product | Rate | Cap | Listed through |
+| --- | --- | ---: | ---: | --- |
+| Xander’s | [Visa Signature Debit](https://www.bankalhabib.com/signature-discount/xander_s_signature) | 30% | Rs 3,000 | 31 Mar 2027 |
+| Xander’s | [Visa Platinum Debit](https://www.bankalhabib.com/discounts-platinum/xanders) | 20% | Rs 2,000 | 31 Mar 2027 |
+| Del Frio | [Visa Signature Debit](https://www.bankalhabib.com/signature-discount/del_frio_signature) | 30% | Rs 3,000 | 28 Feb 2027 |
+| Del Frio | [Visa Platinum Debit](https://www.bankalhabib.com/discounts-platinum/del_frio) | 20% | Rs 2,000 | 28 Feb 2027 |
+| Espresso | [Visa Signature Debit](https://www.bankalhabib.com/signature-discount/espresso_signature) | 25% | Rs 2,500 | 28 Feb 2027 |
+| Espresso | [Visa Platinum Debit](https://www.bankalhabib.com/discounts-platinum/espresso) | 20% | Rs 2,000 | 28 Feb 2027 |
+| Nando’s | [Mastercard Platinum Credit](https://www.bankalhabib.com/discounts/nandos_platinum_creditcard) | 25% | Rs 2,500 | 31 Dec 2026 |
+
+The Nando’s record specifies Monday to Thursday at a point-of-sale terminal, one transaction per card per day, excluding government taxes.
 
 ## Other leads excluded
 
